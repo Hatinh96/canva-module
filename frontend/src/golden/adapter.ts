@@ -9,14 +9,19 @@ import { CmsError, type DesignStore } from './api'
 import { catalogElements, catalogFonts, catalogTemplates, resolveCatalogSrc } from './catalog'
 import { installOfflineApi } from './offline'
 import { setMaxInlineDataBytes } from '@/editor/engine/assets'
+import { libraryTakes, sendToLibrary } from './library'
+import { listLibraryPictures, mediaSrc, resolveLibrarySrc } from './media'
 
 // The parts of the editor that ask Doory's server directly are answered in the page (see `offline.ts`).
 installOfflineApi()
-// The CMS keeps a design of up to 1.5 MB, pictures included, until pictures go to the CMS library.
+// The CMS keeps a design of up to 1.5 MB. A picture lives in the CMS library and the design holds its address;
+// only a picture the library cannot take (SVG, GIF) or a login without a channel keeps a small copy inside.
 setMaxInlineDataBytes(420 * 1024)
 
-/** The largest picture kept inside a design until pictures go to the CMS library: 300 KB. */
+/** The largest picture kept inside a design when it cannot go to the library: 300 KB. */
 export const MAX_INLINE_IMAGE_BYTES = 300 * 1024
+/** The largest picture sent to the library from the editor: 25 MB (what the CMS reads back for a design). */
+const MAX_LIBRARY_IMAGE_BYTES = 25 * 1024 * 1024
 /** A thumbnail is sent at most this often; the CMS keeps the last one. */
 const THUMBNAIL_INTERVAL_MS = 15_000
 
@@ -74,20 +79,42 @@ export function createGoldenAdapter({ store, designId, getRevision, onRevision }
     requireAccount: async () => true,
     async uploadAsset(file, opts): Promise<AssetRef> {
       const name = opts?.name ?? (file instanceof File ? file.name : 'Ảnh')
-      if (!file.type.startsWith('image/')) throw new Error('Bản thử Designer mới nhận ảnh (PNG, JPG, WebP, SVG).')
-      if (file.size > MAX_INLINE_IMAGE_BYTES) throw new Error('Ảnh tối đa 300 KB trong bản thử. Thu nhỏ ảnh rồi thêm lại.')
-      const url = await readAsDataUrl(file)
-      const size = await imageSize(url)
-      return { id: crypto.randomUUID(), url, thumbUrl: url, width: size.width, height: size.height, name, kind: file.type === 'image/svg+xml' ? 'svg' : 'image' }
+      if (!file.type.startsWith('image/')) throw new Error('Designer nhận ảnh PNG, JPG, WebP, GIF hoặc SVG.')
+      const local = URL.createObjectURL(file)
+      try {
+        const size = await imageSize(local)
+        // A photo goes into the library like any upload of the CMS, and the design keeps its address.
+        if (libraryTakes(file) && file.size <= MAX_LIBRARY_IMAGE_BYTES) {
+          try {
+            const id = await sendToLibrary(store.advertiserId, file, name)
+            return { id, url: mediaSrc(id), thumbUrl: mediaSrc(id), width: size.width, height: size.height, name, kind: 'image' }
+          } catch (error) {
+            // No channel to put it in (the CMS shows "Tất cả kênh"): a small picture can still stay inside the design.
+            if (!(error instanceof CmsError && error.status === 400) || file.size > MAX_INLINE_IMAGE_BYTES) throw error
+          }
+        }
+        if (file.size > MAX_INLINE_IMAGE_BYTES) throw new Error('Ảnh SVG, GIF tối đa 300 KB. Ảnh chụp lớn hơn: dùng PNG, JPG hoặc WebP.')
+        const url = await readAsDataUrl(file)
+        return { id: crypto.randomUUID(), url, thumbUrl: url, width: size.width, height: size.height, name, kind: file.type === 'image/svg+xml' ? 'svg' : 'image' }
+      } finally {
+        URL.revokeObjectURL(local)
+      }
     },
-    // Pictures are inside the design, except the starter photos of a template, which are files of the catalogue.
-    resolveSrc: async (src) => resolveCatalogSrc(src),
+    // A picture of the library is read through the CMS; the starter photos of a template are files of the catalogue.
+    resolveSrc: async (src) => (await resolveLibrarySrc(store.advertiserId, src)) ?? resolveCatalogSrc(src),
     services: {
       // The catalogues are static files shipped with the Designer (`catalog/`, see `catalog.ts`), not the CMS.
       fonts: catalogFonts,
       elements: catalogElements,
       templates: catalogTemplates,
-      assets: { list: async () => emptyPage(), remove: async () => undefined },
+      // "Your images" is the CMS library; a file leaves the library from the CMS only, never from a design.
+      assets: {
+        list: async (query) => (query.kind && query.kind !== 'image' ? emptyPage() : listLibraryPictures(store.advertiserId, query.page ?? 1, query.q)),
+        remove: async () => {
+          throw new Error('Xóa tệp trong Kho tệp của CMS.')
+        },
+        canRemove: false,
+      },
       brand: null,
       stock: null,
       versions: null,

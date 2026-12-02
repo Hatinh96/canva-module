@@ -121,7 +121,7 @@ function UploadsTab({ close }: PanelProps) {
             {t.drawers.yourImages}
           </p>
           {images.map((img) => (
-            <Thumb key={img.id} asset={img} onPlace={() => place(img)} onDelete={library.items.some((a) => a.id === img.id) || sessionIds.has(img.id) ? () => void remove(img) : undefined} />
+            <Thumb key={img.id} asset={img} onPlace={() => place(img)} onDelete={editor.adapter.services.assets.canRemove !== false && (library.items.some((a) => a.id === img.id) || sessionIds.has(img.id)) ? () => void remove(img) : undefined} />
           ))}
         </>
       ) : null}

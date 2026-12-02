@@ -177,6 +177,8 @@ export interface EditorServices {
   assets: {
     list(q: AssetQuery): Promise<Page<Asset>>
     remove(id: string): Promise<void>
+    /** false: the files are kept elsewhere (a host's own library) and the editor offers no delete. */
+    canRemove?: boolean
   }
   /** null when unavailable (e.g. guests). The editor then shows a "sign up to use this" prompt. */
   brand: { list(): Promise<BrandKit[]>; save(kit: BrandKit): Promise<BrandKit>; remove(id: string): Promise<void> } | null
