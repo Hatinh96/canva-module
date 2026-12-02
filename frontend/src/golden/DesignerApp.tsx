@@ -11,7 +11,7 @@ import { createBlankDocument } from '@/lib/document'
 import { setExportSink } from '@/editor/engine/export/exporter'
 import type { ExportFile } from '@/editor/engine/export/registry'
 import { createGoldenAdapter } from './adapter'
-import { libraryTakes, sendToLibrary } from './library'
+import { channelsToChoose, libraryTakes, sendToLibrary, type Channel } from './library'
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
 import './designer.css'
 
@@ -288,11 +288,27 @@ const LIBRARY = advertiserId ? 'Tệp của tôi' : 'Kho tệp'
 function Exported({ files, download, close }: { files: readonly ExportFile[]; download(): void; close(): void }) {
   const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done' } | { step: 'failed'; message: string }>({ step: 'ask' })
   const fit = files.filter((file) => libraryTakes(file.blob))
+  // With "Tất cả kênh" selected in the CMS the file still goes into one channel: the person picks it here.
+  const [channels, setChannels] = useState<Channel[]>([])
+  const [channel, setChannel] = useState('')
+  useEffect(() => {
+    if (advertiserId) return
+    let gone = false
+    void channelsToChoose().then((found) => {
+      if (gone) return
+      setChannels(found)
+      if (found.length === 1) setChannel(found[0].id)
+    })
+    return () => {
+      gone = true
+    }
+  }, [])
+  const needChannel = channels.length > 0 && !channel
   async function send() {
     try {
       for (const [index, file] of fit.entries()) {
         setState({ step: 'sending', done: index, fraction: 0 })
-        await sendToLibrary(advertiserId, file.blob, file.filename, (fraction) => setState({ step: 'sending', done: index, fraction }))
+        await sendToLibrary(advertiserId, file.blob, file.filename, (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null)
       }
       setState({ step: 'done' })
     } catch (e) {
@@ -307,9 +323,20 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
         {state.step === 'sending' && <p role="status">Đang lưu vào {LIBRARY}… {fit.length > 1 ? `${state.done + 1}/${fit.length} · ` : ''}{Math.round(state.fraction * 100)}%</p>}
         {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}. Mở CMS để phát lên màn.</p>}
         {state.step === 'failed' && <p className="gd-alert" role="alert">{state.message}</p>}
+        {channels.length > 1 && state.step !== 'done' && (
+          <label className="gd-field">
+            Kênh
+            <select value={channel} disabled={busy} onChange={(e) => setChannel(e.target.value)}>
+              <option value="">Chọn kênh…</option>
+              {channels.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </label>
+        )}
         <div className="gd-actions">
           {state.step !== 'done' && (
-            <button type="button" className="gd-primary" disabled={busy || fit.length === 0} title={fit.length === 0 ? `${LIBRARY} nhận PNG, JPG, WebP, MP4, WebM.` : fit.length < files.length ? `${fit.length}/${files.length} tệp hợp với ${LIBRARY}` : undefined} onClick={() => void send()}>
+            <button type="button" className="gd-primary" disabled={busy || fit.length === 0 || needChannel} title={needChannel ? 'Chọn kênh để lưu tệp' : fit.length === 0 ? `${LIBRARY} nhận PNG, JPG, WebP, MP4, WebM.` : fit.length < files.length ? `${fit.length}/${files.length} tệp hợp với ${LIBRARY}` : undefined} onClick={() => void send()}>
               Lưu vào {LIBRARY}
             </button>
           )}

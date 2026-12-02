@@ -58,3 +58,5 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 .gd-actions button { height: 32px; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-bg); color: var(--color-text); font: 600 13px var(--font-sans); cursor: pointer; }
 .gd-actions button:disabled { opacity: 0.5; cursor: default; }
 .gd-actions .gd-primary { border-color: #1780ff; background: #1780ff; color: #fff; }
+.gd-field { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; color: var(--color-text-muted); }
+.gd-field select { flex: 1; height: 32px; padding: 0 8px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-bg); color: var(--color-text); font: inherit; }
