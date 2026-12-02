@@ -51,12 +51,12 @@ try {
   for (const t of templates) {
     const doc = tidy(t.document)
     writeFileSync(join(root, 'documents', `${t.slug}.json`), `${JSON.stringify(doc)}\n`)
-    let quality = 0.9
+    let quality = 0.82
     let thumb
     do {
-      thumb = bytes(await page.evaluate(([d, q]) => window.__golden.render(d, 720, 'image/webp', q), [doc, quality]))
+      thumb = bytes(await page.evaluate(([d, q]) => window.__golden.render(d, 520, 'image/webp', q), [doc, quality]))
       quality -= 0.08
-    } while (thumb.length > 80 * 1024 && quality > 0.3)
+    } while (thumb.length > 26 * 1024 && quality > 0.3)
     writeFileSync(join(root, 'thumbs', `${t.slug}.webp`), thumb)
     if (shots) writeFileSync(join(resolve(shots), `${t.slug}.png`), bytes(await page.evaluate((d) => window.__golden.render(d, 1600, 'image/png'), doc)))
   }

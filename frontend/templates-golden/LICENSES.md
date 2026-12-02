@@ -15,8 +15,7 @@ root of the repository. The documents are written by Doory's engine.
 
 ## Photos
 
-`photos/` holds photographs from Wikimedia Commons (resized to 1920 px wide, saved as WebP). The licence is the one
-stated on each file page, read through the Commons API on 2026-12-02; check the page before publishing, and note
+`photos/` holds photographs from Wikimedia Commons (resized to 1600 px wide, saved as WebP). Licence: as stated on each file page, read through the Commons API on 2026-12-02; check the page before publishing, and note
 that CC0 / public domain does not cover trade marks or the rights of people shown.
 
 | File | Source page | Licence |
@@ -28,7 +27,7 @@ that CC0 / public domain does not cover trade marks or the rights of people show
 
 One template also uses Doory's bundled starter photo `sale-bags.webp` ([People Girl](https://stocksnap.io/photo/people-girl-R33KBON2SV),
 Porapak Apichodilok, StockSnap, CC0-1.0; StockSnap's licence page https://stocksnap.io/license states that all its
-images are CC0, read 2026-12-02).
+images are CC0, and the photo's own page says the same; both read in a browser 2026-12-02).
 
 ## Fonts
 

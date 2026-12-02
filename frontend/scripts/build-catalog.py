@@ -422,8 +422,8 @@ def licenses_text(packs: list[dict], templates: list[dict], fonts: list[dict], p
     lines = [
         "# Licences of the Designer catalogue",
         "",
-        "This folder is written by `frontend/scripts/build-catalog.py` from data of the Doory repository",
-        f"({DOORY_URL}); nothing in it was downloaded. Doory itself (the editor these files are",
+        "This folder is written by `frontend/scripts/build-catalog.py`. The sections up to \"Golden templates\" come from data of the Doory repository",
+        f"({DOORY_URL}) and nothing in them was downloaded. Doory itself (the editor these files are",
         "shown in) is under the Attribution Assurance License: see `LICENSE` and `NOTICE` at the root of the repository,",
         "which this folder does not replace. Details of every row below are in the repository's `THIRD_PARTY.md`.",
         "",
@@ -537,7 +537,12 @@ def main() -> int:
         },
     )
 
+    # The Golden templates, fonts and element packs (`templates-golden/`), listed before Doory's.
+    golden = load_module("golden_catalogue", FRONTEND / "templates-golden" / "tools" / "integrate.py")
+    summary = golden.add(out)
+
     print(f"Catalogue written to {out}")
+    print(f"  with Golden: {summary}")
     print(f"  elements : {len(items)} in {len(packs)} packs")
     for pack in packs:
         print(f"    {pack['slug']:<22}{pack['kind']:<9}{pack['element_count']}")

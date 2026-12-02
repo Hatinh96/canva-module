@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Add the Golden templates, fonts and stickers to a built Designer catalogue.
+"""The Golden templates, fonts and element packs of the Designer catalogue.
 
-    python -I templates-golden/tools/integrate.py public/catalog
-
-Run it after `scripts/build-catalog.py` (which writes the folder afresh). Rows with the same id are replaced, so running
-it twice gives the same result. Golden templates are listed before the others. Standard library only.
+`scripts/build-catalog.py` calls `add(catalog)` after it has written Doory's files. Golden rows are listed first. Rows
+with the same id are replaced, so running it twice gives the same result. Standard library only.
 """
 from __future__ import annotations
 
@@ -43,7 +41,8 @@ def templates(catalog: Path) -> int:
     for photo in (ROOT / "photos").glob("*.webp"):
         shutil.copyfile(photo, catalog / "templates" / "photos" / photo.name)
     ids = {row["id"] for row in rows}
-    index["templates"] = rows + [row for row in index["templates"] if row["id"] not in ids]
+    others = [dict(row, is_featured=False) for row in index["templates"] if row["id"] not in ids]
+    index["templates"] = rows + others
     categories = {c["slug"]: c for c in index["categories"]}
     for category in ours["categories"]:
         categories.setdefault(category["slug"], dict(category, sort_order=len(categories)))
@@ -71,44 +70,58 @@ def fonts(catalog: Path) -> int:
     return len(ours)
 
 
-def stickers(catalog: Path) -> int:
-    source = ROOT / "stickers"
-    if not (source / "items.json").is_file():
-        return 0
-    packs, items = read(source / "packs.json"), read(source / "items.json")
-    for item in items:
-        match = re.fullmatch(r"elements/((?:golden-[a-z0-9-]+)/(?:[a-z0-9-]+/)*[a-z0-9-]+\.svg)", item["svg_url"])
-        if not match:
-            raise SystemExit(f"Bad sticker address {item['svg_url']!r}")
-        target = catalog / "elements" / match[1]
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source / match[1], target)
+def element_packs(catalog: Path) -> tuple[list[dict], int]:
+    """The sticker packs drawn for Golden, then the open-licence packs (`open-packs/`, when present)."""
+    packs: list[dict] = []
+    items: list[dict] = []
+    for folder, prefix in (("stickers", "golden-"), ("open-packs", "open-")):
+        source = ROOT / folder
+        if not (source / "items.json").is_file():
+            continue
+        found_packs, found_items = read(source / "packs.json"), read(source / "items.json")
+        for item in found_items:
+            match = re.fullmatch(rf"elements/(({prefix}[a-z0-9-]+)/(?:[a-z0-9-]+/)*[a-z0-9-]+\.svg)", item["svg_url"])
+            if not match:
+                raise SystemExit(f"Bad element address {item['svg_url']!r}")
+            target = catalog / "elements" / match[1]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / match[1], target)
+        for pack in found_packs:
+            licence = source / pack["slug"] / "LICENSE.txt"
+            if licence.is_file():
+                shutil.copyfile(licence, catalog / "elements" / pack["slug"] / "LICENSE.txt")
+        packs += found_packs
+        items += found_items
     pack_ids = {pack["id"] for pack in packs}
     item_ids = {item["id"] for item in items}
     elements = catalog / "elements"
     write(elements / "packs.json", packs + [p for p in read(elements / "packs.json") if p["id"] not in pack_ids])
     write(elements / "items.json", items + [i for i in read(elements / "items.json") if i["id"] not in item_ids])
-    return len(items)
+    return packs, len(items)
 
 
-def main() -> None:
-    catalog = Path(sys.argv[1]).resolve()
-    if not (catalog / "index.json").is_file():
-        raise SystemExit(f"{catalog} is not a built catalogue (no index.json)")
-    counts = {"templates": templates(catalog), "fonts": fonts(catalog), "stickers": stickers(catalog)}
+def licence_section(packs: list[dict]) -> str:
+    """The part of the catalogue's LICENSES.md about everything this module adds."""
+    text = (ROOT / "LICENSES.md").read_text(encoding="utf-8").replace("\n## ", "\n### ").replace("# Licences of the Golden templates", "## Golden templates, fonts and element packs")
+    rows = "".join(f"| {p['name']} (`{p['slug']}`) | {p['element_count']} | {p['license']} | {p.get('source_url') or 'Golden CMS'} |\n" for p in packs)
+    return f"\n{text}\n### Golden and open-licence element packs\n\n| Pack | Files | Licence | Source |\n|------|-------|---------|--------|\n{rows}"
+
+
+def add(catalog: Path) -> dict:
+    """Adds everything to a freshly built catalogue and brings `index.json` and `LICENSES.md` up to date."""
+    templates(catalog)
+    fonts(catalog)
+    packs, _ = element_packs(catalog)
     summary = read(catalog / "index.json")
+    index = read(catalog / "templates" / "index.json")
     summary.update(
-        templates=len(read(catalog / "templates" / "index.json")["templates"]),
-        templateCategories=len(read(catalog / "templates" / "index.json")["categories"]),
+        templates=len(index["templates"]),
+        templateCategories=len(index["categories"]),
         fonts=len(read(catalog / "fonts" / "index.json")),
         elements=len(read(catalog / "elements" / "items.json")),
         packs=len(read(catalog / "elements" / "packs.json")),
     )
     write(catalog / "index.json", summary)
-    licences = catalog / "LICENSES-golden.md"
-    shutil.copyfile(ROOT / "LICENSES.md", licences)
-    print(f"added {counts}; catalogue now {summary}")
-
-
-if __name__ == "__main__":
-    main()
+    licences = catalog / "LICENSES.md"
+    licences.write_text(licences.read_text(encoding="utf-8") + licence_section(packs), encoding="utf-8", newline="\n")
+    return summary
