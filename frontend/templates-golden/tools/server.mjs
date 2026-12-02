@@ -49,6 +49,7 @@ export async function startServer(port) {
             const own = join(root, 'fonts', name)
             send(res, 'font/woff2', readFileSync(existsSync(own) ? own : join(catalog, 'fonts', name)))
           })
+          s.middlewares.use('/media/templates/photos', files(join(root, 'photos'), /^[a-z0-9-]+\.webp$/, 'image/webp'))
           s.middlewares.use('/media/templates/photos', files(join(app, '..', 'backend', 'data', 'templates', 'photos'), /^[a-z0-9-]+\.webp$/, 'image/webp'))
           s.middlewares.use('/__documents', files(join(root, 'documents'), /^[a-z0-9-]+\.json$/, 'application/json'))
           s.middlewares.use('/__page', (req, res, next) => {

@@ -64,6 +64,38 @@
       "icon": "receipt-text",
       "sort_order": 7,
       "template_count": 6
+    },
+    {
+      "id": "welcome",
+      "slug": "welcome",
+      "name": "Chào mừng",
+      "icon": "hand",
+      "sort_order": 8,
+      "template_count": 8
+    },
+    {
+      "id": "featured",
+      "slug": "featured",
+      "name": "Sản phẩm nổi bật",
+      "icon": "star",
+      "sort_order": 9,
+      "template_count": 14
+    },
+    {
+      "id": "qr",
+      "slug": "qr",
+      "name": "Quét mã QR",
+      "icon": "qr-code",
+      "sort_order": 10,
+      "template_count": 8
+    },
+    {
+      "id": "industry",
+      "slug": "industry",
+      "name": "Ngành nghề",
+      "icon": "building-2",
+      "sort_order": 11,
+      "template_count": 12
     }
   ],
   "templates": [
@@ -1740,6 +1772,1558 @@
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/price-list.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-cafe-open-door-portrait",
+      "slug": "welcome-cafe-open-door-portrait",
+      "title": "Quán cà phê – Mời vào",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "quán cà phê",
+        "mở cửa",
+        "tiệm",
+        "cafe",
+        "open"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-cafe-open-door-portrait.json",
+      "thumbnail_url": "thumbs/welcome-cafe-open-door-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Mái hiên sọc, cửa kính treo biển Đang mở và hai chậu cây.",
+      "fonts": [
+        "Pacifico",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-clinic-care-square",
+      "slug": "welcome-clinic-care-square",
+      "title": "Phòng khám – Ân cần đón tiếp",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "phòng khám",
+        "nha khoa",
+        "y tế",
+        "sức khỏe",
+        "clinic"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-clinic-care-square.json",
+      "thumbnail_url": "thumbs/welcome-clinic-care-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Trái tim và ống nghe trên nền xanh bạc hà, kèm hướng dẫn lấy số.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-hotel-arch-landscape",
+      "slug": "welcome-hotel-arch-landscape",
+      "title": "Khách sạn – Cửa vòm chiều tà",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "khách sạn",
+        "resort",
+        "lễ tân",
+        "welcome",
+        "hotel"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-hotel-arch-landscape.json",
+      "thumbnail_url": "thumbs/welcome-hotel-arch-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Cửa vòm nhìn ra biển lúc hoàng hôn bên lời chào mừng quý khách.",
+      "fonts": [
+        "Great Vibes",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-office-partners-banner",
+      "slug": "welcome-office-partners-banner",
+      "title": "Văn phòng – Chào mừng đối tác",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "đối tác",
+        "văn phòng",
+        "công ty",
+        "doanh nghiệp",
+        "banner"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-office-partners-banner.json",
+      "thumbnail_url": "thumbs/welcome-office-partners-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải ngang trắng xanh với cụm toà nhà và tên đoàn đối tác dễ sửa.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-restaurant-table-portrait",
+      "slug": "welcome-restaurant-table-portrait",
+      "title": "Nhà hàng – Bàn tiệc đã sẵn",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "nhà hàng",
+        "quán ăn",
+        "đặt bàn",
+        "restaurant"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-restaurant-table-portrait.json",
+      "thumbnail_url": "thumbs/welcome-restaurant-table-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bàn ăn nhìn từ trên xuống với đĩa sứ, dao nĩa và cành lá trên nền đất nung.",
+      "fonts": [
+        "Dancing Script",
+        "Lora"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-school-first-day-2k",
+      "slug": "welcome-school-first-day-2k",
+      "title": "Trường học – Ngày đầu đến lớp",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "trường học",
+        "mầm non",
+        "tiểu học",
+        "khai giảng",
+        "học sinh"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-school-first-day-2k.json",
+      "thumbnail_url": "thumbs/welcome-school-first-day-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Ngôi trường mái đỏ, dây cờ và bút chì màu chào các bé đến lớp.",
+      "fonts": [
+        "Baloo 2",
+        "Patrick Hand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-showroom-furniture-wide",
+      "slug": "welcome-showroom-furniture-wide",
+      "title": "Showroom nội thất – Dải rộng",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "showroom",
+        "nội thất",
+        "trưng bày",
+        "màn ghép"
+      ],
+      "width": 3840,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "wide",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-showroom-furniture-wide.json",
+      "thumbnail_url": "thumbs/welcome-showroom-furniture-wide.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải màn ghép với góc phòng khách gồm sofa, đèn cây, tranh treo và chậu cây.",
+      "fonts": [
+        "Oswald",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "welcome-vip-guests-deco-landscape",
+      "slug": "welcome-vip-guests-deco-landscape",
+      "title": "Đón khách quý – Quạt vàng",
+      "category": {
+        "id": "welcome",
+        "slug": "welcome",
+        "name": "Chào mừng"
+      },
+      "tags": [
+        "chào mừng",
+        "khách quý",
+        "đại biểu",
+        "hội nghị",
+        "sự kiện",
+        "vip"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/welcome-vip-guests-deco-landscape.json",
+      "thumbnail_url": "thumbs/welcome-vip-guests-deco-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Hoạ tiết quạt vàng đối xứng trên nền rượu vang, giữa là tên đoàn khách.",
+      "fonts": [
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/welcome.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-breakfast-combo-banner",
+      "slug": "featured-breakfast-combo-banner",
+      "title": "Combo bữa sáng",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "combo",
+        "bữa sáng",
+        "cà phê",
+        "bánh mì",
+        "trứng",
+        "banner"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-breakfast-combo-banner.json",
+      "thumbnail_url": "thumbs/featured-breakfast-combo-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải ngang vàng nắng với trứng ốp la, bánh mì và ly cà phê.",
+      "fonts": [
+        "Anton",
+        "Dancing Script"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-combo-burger-square",
+      "slug": "featured-combo-burger-square",
+      "title": "Combo burger giòn",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "combo",
+        "burger",
+        "khoai tây chiên",
+        "đồ ăn nhanh",
+        "fast food"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-combo-burger-square.json",
+      "thumbnail_url": "thumbs/featured-combo-burger-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Burger nhiều tầng, khoai chiên và giá combo trên nền tia nổ vàng đỏ.",
+      "fonts": [
+        "Bangers",
+        "Be Vietnam Pro"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-fresh-bakery-landscape",
+      "slug": "featured-fresh-bakery-landscape",
+      "title": "Bánh mới ra lò",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "bánh mì",
+        "bánh sừng bò",
+        "tiệm bánh",
+        "mới ra lò",
+        "bakery"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-fresh-bakery-landscape.json",
+      "thumbnail_url": "thumbs/featured-fresh-bakery-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bánh sừng bò vàng ruộm trên thớt gỗ, khung giờ ra lò trong ngày.",
+      "fonts": [
+        "Dancing Script",
+        "Lora"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-happy-hour-banner",
+      "slug": "featured-happy-hour-banner",
+      "title": "Happy hour đèn neon",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "happy hour",
+        "giờ vàng",
+        "quán bar",
+        "bia",
+        "cocktail",
+        "banner"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-happy-hour-banner.json",
+      "thumbnail_url": "thumbs/featured-happy-hour-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải neon tím với ly cocktail, cốc bia và khung giờ vàng.",
+      "fonts": [
+        "Oswald",
+        "Pacifico"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-ice-cream-flavors-portrait",
+      "slug": "featured-ice-cream-flavors-portrait",
+      "title": "Kem ba vị mùa hè",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "kem",
+        "vị mới",
+        "mùa hè",
+        "tráng miệng",
+        "ice cream"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-ice-cream-flavors-portrait.json",
+      "thumbnail_url": "thumbs/featured-ice-cream-flavors-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Cây kem ba tầng khổng lồ trên nền xanh bạc hà, ghi rõ từng vị.",
+      "fonts": [
+        "Baloo 2",
+        "Pacifico"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-new-peach-tea-portrait",
+      "slug": "featured-new-peach-tea-portrait",
+      "title": "Món mới – Trà đào cam sả",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "món mới",
+        "trà đào",
+        "đồ uống",
+        "trà trái cây",
+        "cà phê"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-new-peach-tea-portrait.json",
+      "thumbnail_url": "thumbs/featured-new-peach-tea-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Ly trà đào cao với đá, lát cam và nhánh sả trên nền san hô nhạt.",
+      "fonts": [
+        "Lobster",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-new-serum-2k",
+      "slug": "featured-new-serum-2k",
+      "title": "Ra mắt serum dưỡng da",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "sản phẩm mới",
+        "mỹ phẩm",
+        "serum",
+        "dưỡng da",
+        "spa",
+        "ra mắt"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-new-serum-2k.json",
+      "thumbnail_url": "thumbs/featured-new-serum-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Chai serum trên bục trụ, vòm tím nhạt và ba điểm nổi bật.",
+      "fonts": [
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-new-sneaker-wide",
+      "slug": "featured-new-sneaker-wide",
+      "title": "Giày mới về – Dải rộng",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "sản phẩm mới",
+        "giày",
+        "thể thao",
+        "thời trang",
+        "màn ghép"
+      ],
+      "width": 3840,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "wide",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-new-sneaker-wide.json",
+      "thumbnail_url": "thumbs/featured-new-sneaker-wide.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Chiếc giày chạy lớn lao qua vệt tốc độ, chữ khổng lồ cho màn ghép.",
+      "fonts": [
+        "Anton",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-photo-burger-portrait",
+      "slug": "featured-photo-burger-portrait",
+      "title": "Burger nướng (ảnh thật)",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "burger",
+        "ảnh thật",
+        "đồ ăn nhanh"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-photo-burger-portrait.json",
+      "thumbnail_url": "thumbs/featured-photo-burger-portrait.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Burger trên nền đen, chữ tiêu đề rất lớn và giá.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Oswald"
+      ],
+      "photos": [
+        "pd-burger-black.webp"
+      ],
+      "source": "Original work made for Golden CMS (designs/photo.ts)",
+      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+    },
+    {
+      "id": "featured-photo-coffee-landscape",
+      "slug": "featured-photo-coffee-landscape",
+      "title": "Cà phê sáng (ảnh thật)",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "cà phê",
+        "ảnh thật",
+        "quán",
+        "cappuccino"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-photo-coffee-landscape.json",
+      "thumbnail_url": "thumbs/featured-photo-coffee-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Ảnh ly cà phê tràn màn, tên món cỡ lớn và hai mức giá.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Playfair Display"
+      ],
+      "photos": [
+        "cc0-cappuccino.webp"
+      ],
+      "source": "Original work made for Golden CMS (designs/photo.ts)",
+      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+    },
+    {
+      "id": "featured-photo-grill-banner",
+      "slug": "featured-photo-grill-banner",
+      "title": "Dải quảng cáo món nướng (ảnh thật)",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "dải ngang",
+        "ảnh thật",
+        "món nướng"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-photo-grill-banner.json",
+      "thumbnail_url": "thumbs/featured-photo-grill-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải ngang: ảnh bên trái, một câu và số điện thoại bên phải.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Dancing Script",
+        "Playfair Display"
+      ],
+      "photos": [
+        "cc0-burger-wide.webp"
+      ],
+      "source": "Original work made for Golden CMS (designs/photo.ts)",
+      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+    },
+    {
+      "id": "featured-photo-lunch-2k",
+      "slug": "featured-photo-lunch-2k",
+      "title": "Suất trưa (ảnh thật)",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "suất trưa",
+        "ảnh thật",
+        "nhà hàng",
+        "combo"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-photo-lunch-2k.json",
+      "thumbnail_url": "thumbs/featured-photo-lunch-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Ảnh đĩa ăn chiếm hơn nửa màn, cột chữ giấy kem bên phải.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [
+        "cc0-burger-plate.webp"
+      ],
+      "source": "Original work made for Golden CMS (designs/photo.ts)",
+      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+    },
+    {
+      "id": "featured-signature-bun-cha-landscape",
+      "slug": "featured-signature-bun-cha-landscape",
+      "title": "Món đặc trưng – Bún chả than hoa",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "món đặc trưng",
+        "bún chả",
+        "quán ăn",
+        "ẩm thực",
+        "signature"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-signature-bun-cha-landscape.json",
+      "thumbnail_url": "thumbs/featured-signature-bun-cha-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Mâm bún chả nhìn từ trên xuống trên nền than, chữ vàng cam nổi bật.",
+      "fonts": [
+        "Charm",
+        "Paytone One"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "featured-weekly-bouquet-square",
+      "slug": "featured-weekly-bouquet-square",
+      "title": "Bó hoa của tuần",
+      "category": {
+        "id": "featured",
+        "slug": "featured",
+        "name": "Sản phẩm nổi bật"
+      },
+      "tags": [
+        "hoa tươi",
+        "bó hoa",
+        "tiệm hoa",
+        "quà tặng",
+        "sản phẩm của tuần"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/featured-weekly-bouquet-square.json",
+      "thumbnail_url": "thumbs/featured-weekly-bouquet-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bó hoa vẽ tay trong giấy gói, khung kép thanh lịch trên nền xanh lá đậm.",
+      "fonts": [
+        "Great Vibes",
+        "Lora"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/featured.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-dang-ky-thanh-vien-2k",
+      "slug": "qr-dang-ky-thanh-vien-2k",
+      "title": "Đăng ký thành viên",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "thành viên",
+        "tích điểm",
+        "đăng ký",
+        "ưu đãi",
+        "member"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-dang-ky-thanh-vien-2k.json",
+      "thumbnail_url": "thumbs/qr-dang-ky-thanh-vien-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Thẻ thành viên và hộp quà vẽ lớn, ba quyền lợi và mã đăng ký trên nền hồng phấn.",
+      "fonts": [
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-danh-gia-sao-landscape",
+      "slug": "qr-danh-gia-sao-landscape",
+      "title": "Quét mã đánh giá quán",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "đánh giá",
+        "góp ý",
+        "review",
+        "sao",
+        "khách hàng"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-danh-gia-sao-landscape.json",
+      "thumbnail_url": "thumbs/qr-danh-gia-sao-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Năm ngôi sao lớn và lời mời đánh giá bên trái, mã QR trên mảng nâu đỏ bên phải.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Paytone One"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-goi-mon-tai-ban-banner",
+      "slug": "qr-goi-mon-tai-ban-banner",
+      "title": "Gọi món tại bàn",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "gọi món",
+        "tại bàn",
+        "quán nước",
+        "băng ngang",
+        "order"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-goi-mon-tai-ban-banner.json",
+      "thumbnail_url": "thumbs/qr-goi-mon-tai-ban-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Băng ngang màu cam với ly nước, tô mì và mã QR gọi món ở bên phải.",
+      "fonts": [
+        "Paytone One",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-gop-y-dich-vu-landscape",
+      "slug": "qr-gop-y-dich-vu-landscape",
+      "title": "Góp ý dịch vụ",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "góp ý",
+        "khảo sát",
+        "hài lòng",
+        "dịch vụ",
+        "survey"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-gop-y-dich-vu-landscape.json",
+      "thumbnail_url": "thumbs/qr-gop-y-dich-vu-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Trang giấy kẻ viết tay với ba khuôn mặt cảm xúc và mã QR dán băng keo.",
+      "fonts": [
+        "Montserrat",
+        "Patrick Hand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-quan-tam-zalo-portrait",
+      "slug": "qr-quan-tam-zalo-portrait",
+      "title": "Quan tâm trang Zalo",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "zalo",
+        "quan tâm",
+        "theo dõi",
+        "tin nhắn",
+        "follow"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-quan-tam-zalo-portrait.json",
+      "thumbnail_url": "thumbs/qr-quan-tam-zalo-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Các bóng thoại vui trên nền xanh, mã QR lớn ở giữa để khách quan tâm trang.",
+      "fonts": [
+        "Baloo 2",
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-thanh-toan-tai-quay-portrait",
+      "slug": "qr-thanh-toan-tai-quay-portrait",
+      "title": "Thanh toán tại quầy",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "thanh toán",
+        "quầy thu ngân",
+        "chuyển khoản",
+        "pay"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-thanh-toan-tai-quay-portrait.json",
+      "thumbnail_url": "thumbs/qr-thanh-toan-tai-quay-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Mã QR mẫu, ba bước thanh toán đánh số lớn và điện thoại đang quét trên nền vàng.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-theo-doi-ba-kenh-wide",
+      "slug": "qr-theo-doi-ba-kenh-wide",
+      "title": "Theo dõi ba kênh",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "mạng xã hội",
+        "theo dõi",
+        "video ngắn",
+        "social",
+        "màn hình ghép"
+      ],
+      "width": 3840,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "wide",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-theo-doi-ba-kenh-wide.json",
+      "thumbnail_url": "thumbs/qr-theo-doi-ba-kenh-wide.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải rộng nền tím đêm với ba thẻ mã QR cho trang tin, video ngắn và nhóm trò chuyện.",
+      "fonts": [
+        "Dancing Script",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "qr-xem-thuc-don-square",
+      "slug": "qr-xem-thuc-don-square",
+      "title": "Quét mã xem thực đơn",
+      "category": {
+        "id": "qr",
+        "slug": "qr",
+        "name": "Quét mã QR"
+      },
+      "tags": [
+        "qr",
+        "thực đơn",
+        "menu",
+        "nhà hàng",
+        "quán ăn",
+        "gọi món"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/qr-xem-thuc-don-square.json",
+      "thumbnail_url": "thumbs/qr-xem-thuc-don-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bàn ăn nhìn từ trên với đĩa, dao nĩa và mã QR đặt giữa đĩa, nền xanh rêu.",
+      "fonts": [
+        "Playfair Display",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/qr.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-bao-duong-xe-may-landscape",
+      "slug": "industry-bao-duong-xe-may-landscape",
+      "title": "Bảo dưỡng xe máy",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "xe máy",
+        "sửa xe",
+        "bảo dưỡng",
+        "thay nhớt",
+        "garage"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-bao-duong-xe-may-landscape.json",
+      "thumbnail_url": "thumbs/industry-bao-duong-xe-may-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Chiếc xe tay ga vẽ lớn trên sàn xưởng, bốn hạng mục bảo dưỡng và băng cảnh báo.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Oswald"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-can-ho-mo-ban-wide",
+      "slug": "industry-can-ho-mo-ban-wide",
+      "title": "Giới thiệu căn hộ",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "bất động sản",
+        "căn hộ",
+        "dự án",
+        "nhà mẫu",
+        "real estate"
+      ],
+      "width": 3840,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "wide",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-can-ho-mo-ban-wide.json",
+      "thumbnail_url": "thumbs/industry-can-ho-mo-ban-wide.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Toàn cảnh các tòa tháp bên sông lúc hoàng hôn, chữ lớn và lịch xem nhà mẫu.",
+      "fonts": [
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-cua-hang-thu-cung-square",
+      "slug": "industry-cua-hang-thu-cung-square",
+      "title": "Cửa hàng thú cưng",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "thú cưng",
+        "chó mèo",
+        "tắm tỉa",
+        "pet shop",
+        "chăm sóc"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-cua-hang-thu-cung-square.json",
+      "thumbnail_url": "thumbs/industry-cua-hang-thu-cung-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Chú chó và mèo ngồi cạnh nhau, dấu chân rải quanh trên nền tím nhạt.",
+      "fonts": [
+        "Baloo 2",
+        "Montserrat",
+        "Patrick Hand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-khach-san-bien-landscape",
+      "slug": "industry-khach-san-bien-landscape",
+      "title": "Khách sạn nghỉ biển",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "khách sạn",
+        "nghỉ dưỡng",
+        "biển",
+        "đặt phòng",
+        "du lịch",
+        "hotel"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-khach-san-bien-landscape.json",
+      "thumbnail_url": "thumbs/industry-khach-san-bien-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Hoàng hôn trên biển nhìn qua khung vòm cửa sổ, chữ viết tay và nút đặt phòng.",
+      "fonts": [
+        "Dancing Script",
+        "Lora",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-lich-lop-gym-portrait",
+      "slug": "industry-lich-lop-gym-portrait",
+      "title": "Lịch lớp phòng tập",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "gym",
+        "phòng tập",
+        "lịch lớp",
+        "yoga",
+        "thể hình",
+        "fitness"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-lich-lop-gym-portrait.json",
+      "thumbnail_url": "thumbs/industry-lich-lop-gym-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Lịch sáu lớp trong ngày dạng bảng trên nền đen, vạch chéo vàng chanh và tạ đòn.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-ngan-hang-tiet-kiem-2k",
+      "slug": "industry-ngan-hang-tiet-kiem-2k",
+      "title": "Thông báo quầy tiết kiệm",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "ngân hàng",
+        "tiết kiệm",
+        "quỹ",
+        "giao dịch",
+        "thông báo",
+        "bank"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-ngan-hang-tiet-kiem-2k.json",
+      "thumbnail_url": "thumbs/industry-ngan-hang-tiet-kiem-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Heo đất và chồng đồng xu mọc mầm, giờ giao dịch trong hai ô lớn.",
+      "fonts": [
+        "Lora",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-nha-thuoc-portrait",
+      "slug": "industry-nha-thuoc-portrait",
+      "title": "Nhà thuốc gần nhà",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "nhà thuốc",
+        "dược",
+        "tư vấn",
+        "giao tận nơi",
+        "pharmacy"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-nha-thuoc-portrait.json",
+      "thumbnail_url": "thumbs/industry-nha-thuoc-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Kệ thuốc, chai lọ và cối giã trên nền xanh lá, giờ mở cửa rõ ràng.",
+      "fonts": [
+        "Montserrat",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-phong-kham-landscape",
+      "slug": "industry-phong-kham-landscape",
+      "title": "Phòng khám đa khoa",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "phòng khám",
+        "bác sĩ",
+        "sức khỏe",
+        "đặt lịch",
+        "y tế",
+        "clinic"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-phong-kham-landscape.json",
+      "thumbnail_url": "thumbs/industry-phong-kham-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bác sĩ vẽ trên vòng tròn xanh ngọc, ba tiện ích và số đặt lịch khám.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Lora",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-sieu-thi-rau-tuoi-banner",
+      "slug": "industry-sieu-thi-rau-tuoi-banner",
+      "title": "Siêu thị rau quả tươi",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "siêu thị",
+        "rau củ",
+        "trái cây",
+        "thực phẩm tươi",
+        "băng ngang",
+        "fresh"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-sieu-thi-rau-tuoi-banner.json",
+      "thumbnail_url": "thumbs/industry-sieu-thi-rau-tuoi-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Giỏ rau củ đầy màu sắc bên phải băng ngang xanh đậm, chữ lớn bên trái.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Paytone One"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-tiem-giat-ui-portrait",
+      "slug": "industry-tiem-giat-ui-portrait",
+      "title": "Tiệm giặt ủi",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "giặt ủi",
+        "giặt sấy",
+        "giao nhận",
+        "laundry",
+        "tiệm giặt"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-tiem-giat-ui-portrait.json",
+      "thumbnail_url": "thumbs/industry-tiem-giat-ui-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Máy giặt lồng ngang và bong bóng xà phòng, ba bước gửi đồ trên nền xanh nước.",
+      "fonts": [
+        "Dancing Script",
+        "Montserrat",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-trung-tam-ngoai-ngu-square",
+      "slug": "industry-trung-tam-ngoai-ngu-square",
+      "title": "Trung tâm ngoại ngữ",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "ngoại ngữ",
+        "tiếng Anh",
+        "khóa học",
+        "học thử",
+        "trung tâm",
+        "english"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-trung-tam-ngoai-ngu-square.json",
+      "thumbnail_url": "thumbs/industry-trung-tam-ngoai-ngu-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Các bóng thoại chào hỏi nhiều thứ tiếng xếp chồng trên nền san hô.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Paytone One"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "industry-tuyen-sinh-truong-2k",
+      "slug": "industry-tuyen-sinh-truong-2k",
+      "title": "Trường tuyển sinh năm học mới",
+      "category": {
+        "id": "industry",
+        "slug": "industry",
+        "name": "Ngành nghề"
+      },
+      "tags": [
+        "tuyển sinh",
+        "trường học",
+        "mầm non",
+        "tiểu học",
+        "nhập học",
+        "school"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/industry-tuyen-sinh-truong-2k.json",
+      "thumbnail_url": "thumbs/industry-tuyen-sinh-truong-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Ngôi trường, mặt trời và các bé đeo cặp trên nền trời, thông tin tuyển sinh bên trái.",
+      "fonts": [
+        "Baloo 2",
+        "Montserrat",
+        "Quicksand"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/industry.ts)",
       "license": "Original (Golden); no third-party artwork"
     }
   ]

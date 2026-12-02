@@ -10,6 +10,10 @@ export const CATEGORIES = {
   event: 'Sự kiện',
   holiday: 'Lễ Tết',
   'price-list': 'Bảng giá',
+  welcome: 'Chào mừng',
+  featured: 'Sản phẩm nổi bật',
+  qr: 'Quét mã QR',
+  industry: 'Ngành nghề',
 } as const
 
 export type CategorySlug = keyof typeof CATEGORIES
@@ -19,6 +23,8 @@ export const SIZES = {
   portrait: { width: 1080, height: 1920 },
   '2k': { width: 2560, height: 1440 },
   square: { width: 1080, height: 1080 },
+  banner: { width: 1920, height: 540 },
+  wide: { width: 3840, height: 1080 },
 } as const
 
 export type SizeKey = keyof typeof SIZES

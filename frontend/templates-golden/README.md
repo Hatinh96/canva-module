@@ -23,7 +23,7 @@ Rules:
 - **Original work only.** Nothing copied, traced or closely imitated from Canva or any other product or site. All art
   is drawn here from shapes and paths. The only pictures allowed are the CC0 starter photos of
   `backend/data/templates/photos` (`sale-bags.webp`, `rooftop-friends.webp`), used through `p.photo`.
-- Fonts: `inter`, `jakarta`, `nunito`, `fraunces` only (`tools/fonts.ts`). No emoji and no symbol glyphs (stars,
+- Fonts: the keys of `tools/fonts.ts` only (static families have only the listed weights). No emoji and no symbol glyphs (stars,
   ticks, hearts): draw them as shapes.
 - Vietnamese sample text with correct diacritics. Invented business names; phone numbers like `0900 000 000`; web
   addresses on `.example`; no real brands, people or places of business.

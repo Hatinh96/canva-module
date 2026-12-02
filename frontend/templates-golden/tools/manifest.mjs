@@ -12,6 +12,10 @@ const CATEGORIES = [
   ['event', 'Sự kiện', 'calendar-days'],
   ['holiday', 'Lễ Tết', 'gift'],
   ['price-list', 'Bảng giá', 'receipt-text'],
+  ['welcome', 'Chào mừng', 'hand'],
+  ['featured', 'Sản phẩm nổi bật', 'star'],
+  ['qr', 'Quét mã QR', 'qr-code'],
+  ['industry', 'Ngành nghề', 'building-2'],
 ]
 
 export function writeManifest(templates) {
