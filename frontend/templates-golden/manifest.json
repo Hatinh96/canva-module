@@ -7,7 +7,7 @@
       "name": "Khuyến mãi",
       "icon": "badge-percent",
       "sort_order": 0,
-      "template_count": 6
+      "template_count": 10
     },
     {
       "id": "menu",
@@ -55,7 +55,7 @@
       "name": "Lễ Tết",
       "icon": "gift",
       "sort_order": 6,
-      "template_count": 7
+      "template_count": 14
     },
     {
       "id": "price-list",
@@ -96,9 +96,94 @@
       "icon": "building-2",
       "sort_order": 11,
       "template_count": 12
+    },
+    {
+      "id": "office",
+      "slug": "office",
+      "name": "Văn phòng",
+      "icon": "briefcase",
+      "sort_order": 12,
+      "template_count": 6
+    },
+    {
+      "id": "residence",
+      "slug": "residence",
+      "name": "Chung cư, toà nhà",
+      "icon": "building",
+      "sort_order": 13,
+      "template_count": 6
+    },
+    {
+      "id": "health",
+      "slug": "health",
+      "name": "Y tế",
+      "icon": "heart-pulse",
+      "sort_order": 14,
+      "template_count": 5
+    },
+    {
+      "id": "school",
+      "slug": "school",
+      "name": "Trường học",
+      "icon": "graduation-cap",
+      "sort_order": 15,
+      "template_count": 5
+    },
+    {
+      "id": "safety",
+      "slug": "safety",
+      "name": "An toàn",
+      "icon": "shield-alert",
+      "sort_order": 16,
+      "template_count": 5
+    },
+    {
+      "id": "finance",
+      "slug": "finance",
+      "name": "Giá và lãi suất",
+      "icon": "chart-line",
+      "sort_order": 17,
+      "template_count": 4
     }
   ],
   "templates": [
+    {
+      "id": "sale-12-12-square",
+      "slug": "sale-12-12-square",
+      "title": "Ngày hội 12.12",
+      "category": {
+        "id": "sale",
+        "slug": "sale",
+        "name": "Khuyến mãi"
+      },
+      "tags": [
+        "12.12",
+        "ngày đôi",
+        "siêu sale",
+        "cuối năm",
+        "freeship"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/sale-12-12-square.json",
+      "thumbnail_url": "thumbs/sale-12-12-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Hai số 12 chồng nhau chiếm gần hết khung vuông, ba ưu đãi xếp cột bên phải.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/retail.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
     {
       "id": "sale-buy-one-get-one-square",
       "slug": "sale-buy-one-get-one-square",
@@ -207,6 +292,118 @@
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/sale.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "sale-gia-thanh-vien-landscape",
+      "slug": "sale-gia-thanh-vien-landscape",
+      "title": "Giá dành cho hội viên",
+      "category": {
+        "id": "sale",
+        "slug": "sale",
+        "name": "Khuyến mãi"
+      },
+      "tags": [
+        "giá hội viên",
+        "thành viên",
+        "siêu thị",
+        "thực phẩm",
+        "tích điểm"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/sale-gia-thanh-vien-landscape.json",
+      "thumbnail_url": "thumbs/sale-gia-thanh-vien-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "So sánh giá thường và giá hội viên theo từng mặt hàng, cột hội viên được tô nền.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Fraunces",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/retail.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "sale-gio-vang-banner",
+      "slug": "sale-gio-vang-banner",
+      "title": "Giờ vàng mỗi ngày",
+      "category": {
+        "id": "sale",
+        "slug": "sale",
+        "name": "Khuyến mãi"
+      },
+      "tags": [
+        "giờ vàng",
+        "happy hour",
+        "khung giờ",
+        "giảm giá",
+        "banner"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/sale-gio-vang-banner.json",
+      "thumbnail_url": "thumbs/sale-gio-vang-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Mặt đồng hồ tô khung giờ ưu đãi, tên chương trình và mức giảm trên dải ngang màu vàng.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/retail.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "sale-ngay-cuoi-portrait",
+      "slug": "sale-ngay-cuoi-portrait",
+      "title": "Những ngày cuối giảm giá",
+      "category": {
+        "id": "sale",
+        "slug": "sale",
+        "name": "Khuyến mãi"
+      },
+      "tags": [
+        "ngày cuối",
+        "sắp kết thúc",
+        "đếm ngược",
+        "giảm giá",
+        "xả kho"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/sale-ngay-cuoi-portrait.json",
+      "thumbnail_url": "thumbs/sale-ngay-cuoi-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Số ngày còn lại khổng lồ màu đỏ, dải ba ngày cuối với ngày chót được tô đậm.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/retail.ts)",
       "license": "Original (Golden); no third-party artwork"
     },
     {
@@ -1316,6 +1513,42 @@
       "license": "Original (Golden); no third-party artwork"
     },
     {
+      "id": "holiday-1-6-thieu-nhi-portrait",
+      "slug": "holiday-1-6-thieu-nhi-portrait",
+      "title": "Vui Tết Thiếu nhi 1/6",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "1/6",
+        "quốc tế thiếu nhi",
+        "trẻ em",
+        "cánh diều",
+        "quà tặng"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-1-6-thieu-nhi-portrait.json",
+      "thumbnail_url": "thumbs/holiday-1-6-thieu-nhi-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Một cánh diều giấy bốn mảng màu trên nền xanh trời, ngày 1/6 cỡ lớn và quà cho bé.",
+      "fonts": [
+        "Baloo 2",
+        "Be Vietnam Pro"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
       "id": "holiday-2-9-quoc-khanh-landscape",
       "slug": "holiday-2-9-quoc-khanh-landscape",
       "title": "Mừng Quốc khánh 2/9",
@@ -1423,6 +1656,42 @@
       "license": "Original (Golden); no third-party artwork"
     },
     {
+      "id": "holiday-30-4-1-5-landscape",
+      "slug": "holiday-30-4-1-5-landscape",
+      "title": "Mừng lễ 30/4 và 1/5",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "30/4",
+        "1/5",
+        "thống nhất đất nước",
+        "quốc tế lao động",
+        "nghỉ lễ"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-30-4-1-5-landscape.json",
+      "thumbnail_url": "thumbs/holiday-30-4-1-5-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Quốc kỳ đúng tỷ lệ phía trên, hai ngày lễ chia hai cột và lịch phục vụ.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
       "id": "holiday-8-3-tulip-square",
       "slug": "holiday-8-3-tulip-square",
       "title": "Mừng ngày 8/3",
@@ -1459,6 +1728,42 @@
       "license": "Original (Golden); no third-party artwork"
     },
     {
+      "id": "holiday-black-friday-landscape",
+      "slug": "holiday-black-friday-landscape",
+      "title": "Black Friday",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "black friday",
+        "thứ sáu đen",
+        "giảm giá",
+        "khuyến mãi cuối năm"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-black-friday-landscape.json",
+      "thumbnail_url": "thumbs/holiday-black-friday-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Chữ Black Friday khổng lồ trắng và cam trên nền đen, mức giảm bên phải.",
+      "fonts": [
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
       "id": "holiday-giang-sinh-cay-thong-portrait",
       "slug": "holiday-giang-sinh-cay-thong-portrait",
       "title": "Giáng sinh an lành",
@@ -1492,6 +1797,80 @@
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "holiday-gio-to-hung-vuong-portrait",
+      "slug": "holiday-gio-to-hung-vuong-portrait",
+      "title": "Giỗ Tổ Hùng Vương",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "giỗ tổ",
+        "hùng vương",
+        "mùng 10 tháng 3",
+        "uống nước nhớ nguồn",
+        "trống đồng"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-gio-to-hung-vuong-portrait.json",
+      "thumbnail_url": "thumbs/holiday-gio-to-hung-vuong-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Họa tiết vòng tròn gợi mặt trống đồng, lời tưởng niệm trang trọng canh giữa.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "holiday-nam-moi-duong-lich-2k",
+      "slug": "holiday-nam-moi-duong-lich-2k",
+      "title": "Chào năm mới 2027",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "năm mới",
+        "2027",
+        "tết dương lịch",
+        "countdown",
+        "pháo hoa"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-nam-moi-duong-lich-2k.json",
+      "thumbnail_url": "thumbs/holiday-nam-moi-duong-lich-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Số 2027 rất lớn trên nền xanh đêm, một chùm pháo hoa bằng nét thẳng ở góc.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
       "license": "Original (Golden); no third-party artwork"
     },
     {
@@ -1563,6 +1942,78 @@
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "holiday-valentine-square",
+      "slug": "holiday-valentine-square",
+      "title": "Lễ Tình nhân 14/2",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "valentine",
+        "14/2",
+        "tình nhân",
+        "cặp đôi",
+        "quà tặng"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-valentine-square.json",
+      "thumbnail_url": "thumbs/holiday-valentine-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Hai vòng tròn lồng nhau trên nền mận chín, ngày 14.2 và ưu đãi cho cặp đôi.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "holiday-vu-lan-bao-hieu-portrait",
+      "slug": "holiday-vu-lan-bao-hieu-portrait",
+      "title": "Mùa Vu Lan báo hiếu",
+      "category": {
+        "id": "holiday",
+        "slug": "holiday",
+        "name": "Lễ Tết"
+      },
+      "tags": [
+        "vu lan",
+        "báo hiếu",
+        "rằm tháng bảy",
+        "cha mẹ",
+        "hoa đăng"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/holiday-vu-lan-bao-hieu-portrait.json",
+      "thumbnail_url": "thumbs/holiday-vu-lan-bao-hieu-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Một hoa đăng sen trên mặt nước tĩnh, lời nhắn về lòng hiếu thảo.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/season.ts)",
       "license": "Original (Golden); no third-party artwork"
     },
     {
@@ -3337,6 +3788,1138 @@
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "office-birthdays-portrait",
+      "slug": "office-birthdays-portrait",
+      "title": "Sinh nhật trong tháng",
+      "category": {
+        "id": "office",
+        "slug": "office",
+        "name": "Văn phòng"
+      },
+      "tags": [
+        "sinh nhật",
+        "nhân viên",
+        "văn phòng",
+        "chúc mừng",
+        "birthday"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/office-birthdays-portrait.json",
+      "thumbnail_url": "thumbs/office-birthdays-portrait.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Số tháng khổ lớn và danh sách ngày, tên, phòng ban của đồng nghiệp có sinh nhật.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Fraunces"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/office.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "office-employee-month-square",
+      "slug": "office-employee-month-square",
+      "title": "Nhân viên của tháng",
+      "category": {
+        "id": "office",
+        "slug": "office",
+        "name": "Văn phòng"
+      },
+      "tags": [
+        "nhân viên xuất sắc",
+        "khen thưởng",
+        "vinh danh",
+        "văn phòng",
+        "employee of the month"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/office-employee-month-square.json",
+      "thumbnail_url": "thumbs/office-employee-month-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bằng khen kiểu chữ có chân trên nền xanh đêm, khung kẻ đôi màu vàng đồng.",
+      "fonts": [
+        "Lora",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/office.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "office-floor-directory-portrait",
+      "slug": "office-floor-directory-portrait",
+      "title": "Sơ đồ tầng tòa nhà",
+      "category": {
+        "id": "office",
+        "slug": "office",
+        "name": "Văn phòng"
+      },
+      "tags": [
+        "chỉ dẫn",
+        "danh bạ tầng",
+        "tòa nhà văn phòng",
+        "lễ tân",
+        "directory"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/office-floor-directory-portrait.json",
+      "thumbnail_url": "thumbs/office-floor-directory-portrait.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Danh bạ tầng cho sảnh: số tầng lớn bên trái, phòng ban bên phải, tầng hiện tại được tô nổi.",
+      "fonts": [
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/office.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "office-meeting-rooms-2k",
+      "slug": "office-meeting-rooms-2k",
+      "title": "Lịch phòng họp",
+      "category": {
+        "id": "office",
+        "slug": "office",
+        "name": "Văn phòng"
+      },
+      "tags": [
+        "phòng họp",
+        "lịch họp",
+        "đặt phòng",
+        "văn phòng",
+        "meeting room"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/office-meeting-rooms-2k.json",
+      "thumbnail_url": "thumbs/office-meeting-rooms-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Lưới bốn khung giờ theo ba phòng họp, ô đã đặt tô màu, ô trống ghi rõ.",
+      "fonts": [
+        "Inter"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/office.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "office-monthly-figures-landscape",
+      "slug": "office-monthly-figures-landscape",
+      "title": "Số liệu tháng",
+      "category": {
+        "id": "office",
+        "slug": "office",
+        "name": "Văn phòng"
+      },
+      "tags": [
+        "số liệu",
+        "báo cáo tháng",
+        "doanh số",
+        "chỉ tiêu",
+        "dashboard"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/office-monthly-figures-landscape.json",
+      "thumbnail_url": "thumbs/office-monthly-figures-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Một con số chính rất lớn, ba chỉ số phụ và biểu đồ cột sáu tháng dễ sửa.",
+      "fonts": [
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/office.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "office-new-colleague-landscape",
+      "slug": "office-new-colleague-landscape",
+      "title": "Chào đồng nghiệp mới",
+      "category": {
+        "id": "office",
+        "slug": "office",
+        "name": "Văn phòng"
+      },
+      "tags": [
+        "nhân viên mới",
+        "chào mừng",
+        "văn phòng",
+        "đồng nghiệp",
+        "onboarding"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/office-new-colleague-landscape.json",
+      "thumbnail_url": "thumbs/office-new-colleague-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Họ tên khổ lớn, ba thông tin về vị trí, nhóm và chỗ ngồi chia cột phía dưới.",
+      "fonts": [
+        "Fraunces",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/office.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "residence-fee-reminder-square",
+      "slug": "residence-fee-reminder-square",
+      "title": "Nhắc đóng phí quản lý",
+      "category": {
+        "id": "residence",
+        "slug": "residence",
+        "name": "Chung cư, toà nhà"
+      },
+      "tags": [
+        "phí quản lý",
+        "chung cư",
+        "nhắc nộp phí",
+        "thanh toán",
+        "tòa nhà"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/residence-fee-reminder-square.json",
+      "thumbnail_url": "thumbs/residence-fee-reminder-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Hạn nộp phí là con số lớn nhất trang, kèm ba cách đóng phí xếp dòng.",
+      "fonts": [
+        "Fraunces",
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/residence.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "residence-lift-etiquette-portrait",
+      "slug": "residence-lift-etiquette-portrait",
+      "title": "Văn hóa đi thang máy",
+      "category": {
+        "id": "residence",
+        "slug": "residence",
+        "name": "Chung cư, toà nhà"
+      },
+      "tags": [
+        "thang máy",
+        "nội quy",
+        "ứng xử",
+        "chung cư",
+        "văn minh"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/residence-lift-etiquette-portrait.json",
+      "thumbnail_url": "thumbs/residence-lift-etiquette-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bốn điều cần nhớ khi đi thang máy, mỗi điều một khối có số lớn.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Oswald"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/residence.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "residence-meeting-portrait",
+      "slug": "residence-meeting-portrait",
+      "title": "Mời họp cư dân",
+      "category": {
+        "id": "residence",
+        "slug": "residence",
+        "name": "Chung cư, toà nhà"
+      },
+      "tags": [
+        "họp cư dân",
+        "hội nghị",
+        "chung cư",
+        "ban quản trị",
+        "thư mời"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/residence-meeting-portrait.json",
+      "thumbnail_url": "thumbs/residence-meeting-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Thư mời họp với ngày giờ nổi trên khối màu và chương trình đánh số.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Lora"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/residence.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "residence-parcel-pickup-banner",
+      "slug": "residence-parcel-pickup-banner",
+      "title": "Nhận bưu phẩm tại sảnh",
+      "category": {
+        "id": "residence",
+        "slug": "residence",
+        "name": "Chung cư, toà nhà"
+      },
+      "tags": [
+        "bưu phẩm",
+        "nhận hàng",
+        "lễ tân",
+        "chung cư",
+        "giao hàng"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/residence-parcel-pickup-banner.json",
+      "thumbnail_url": "thumbs/residence-parcel-pickup-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Dải ngang nhắc cư dân nhận bưu phẩm, có giờ nhận và thời hạn lưu giữ.",
+      "fonts": [
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/residence.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "residence-waste-sorting-portrait",
+      "slug": "residence-waste-sorting-portrait",
+      "title": "Phân loại rác tại nguồn",
+      "category": {
+        "id": "residence",
+        "slug": "residence",
+        "name": "Chung cư, toà nhà"
+      },
+      "tags": [
+        "phân loại rác",
+        "môi trường",
+        "chung cư",
+        "thùng rác",
+        "tái chế"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/residence-waste-sorting-portrait.json",
+      "thumbnail_url": "thumbs/residence-waste-sorting-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Ba dải màu cho ba loại rác, mỗi dải ghi ví dụ từng dòng và màu thùng.",
+      "fonts": [
+        "Be Vietnam Pro"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/residence.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "residence-water-cut-landscape",
+      "slug": "residence-water-cut-landscape",
+      "title": "Thông báo tạm cắt nước",
+      "category": {
+        "id": "residence",
+        "slug": "residence",
+        "name": "Chung cư, toà nhà"
+      },
+      "tags": [
+        "cắt nước",
+        "cắt điện",
+        "chung cư",
+        "thông báo",
+        "bảo trì"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/residence-water-cut-landscape.json",
+      "thumbnail_url": "thumbs/residence-water-cut-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Giờ cắt nước chữ rất lớn, khu vực ảnh hưởng và việc cần làm; đổi được thành cắt điện.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Oswald"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/residence.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "health-doctor-week-2k",
+      "slug": "health-doctor-week-2k",
+      "title": "Lịch khám của bác sĩ trong tuần",
+      "category": {
+        "id": "health",
+        "slug": "health",
+        "name": "Y tế"
+      },
+      "tags": [
+        "lịch khám",
+        "bác sĩ",
+        "phòng khám",
+        "lịch trực",
+        "doctor schedule"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/health-doctor-week-2k.json",
+      "thumbnail_url": "thumbs/health-doctor-week-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bảng lịch khám từ thứ Hai đến thứ Bảy, chia buổi sáng và buổi chiều, mỗi ô một dòng dễ sửa.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/health.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "health-drink-water-banner",
+      "slug": "health-drink-water-banner",
+      "title": "Nhớ uống đủ nước",
+      "category": {
+        "id": "health",
+        "slug": "health",
+        "name": "Y tế"
+      },
+      "tags": [
+        "uống nước",
+        "sức khỏe",
+        "lời khuyên",
+        "văn phòng",
+        "health tip"
+      ],
+      "width": 1920,
+      "height": 540,
+      "orientation": "landscape",
+      "size": "banner",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/health-drink-water-banner.json",
+      "thumbnail_url": "thumbs/health-drink-water-banner.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Băng ngang một lời khuyên: uống nước đều trong ngày, kèm hình ly nước đơn giản.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/health.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "health-handwash-steps-portrait",
+      "slug": "health-handwash-steps-portrait",
+      "title": "Sáu bước rửa tay",
+      "category": {
+        "id": "health",
+        "slug": "health",
+        "name": "Y tế"
+      },
+      "tags": [
+        "rửa tay",
+        "vệ sinh",
+        "xà phòng",
+        "phòng bệnh",
+        "handwashing"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/health-handwash-steps-portrait.json",
+      "thumbnail_url": "thumbs/health-handwash-steps-portrait.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Sáu bước chà tay đánh số lớn, kèm lời nhắc dùng xà phòng và lau khô tay.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/health.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "health-quiet-please-landscape",
+      "slug": "health-quiet-please-landscape",
+      "title": "Xin giữ yên lặng",
+      "category": {
+        "id": "health",
+        "slug": "health",
+        "name": "Y tế"
+      },
+      "tags": [
+        "yên lặng",
+        "giữ trật tự",
+        "bệnh viện",
+        "phòng khám",
+        "tắt chuông",
+        "quiet"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/health-quiet-please-landscape.json",
+      "thumbnail_url": "thumbs/health-quiet-please-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Nền xanh đêm, ký hiệu loa tắt tiếng và lời nhắc giữ yên lặng cỡ rất lớn.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/health.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "health-vaccine-reminder-portrait",
+      "slug": "health-vaccine-reminder-portrait",
+      "title": "Nhắc lịch tiêm chủng",
+      "category": {
+        "id": "health",
+        "slug": "health",
+        "name": "Y tế"
+      },
+      "tags": [
+        "tiêm chủng",
+        "tiêm phòng",
+        "vắc xin",
+        "nhắc lịch",
+        "trẻ em",
+        "vaccination"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/health-vaccine-reminder-portrait.json",
+      "thumbnail_url": "thumbs/health-vaccine-reminder-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Tờ lịch có ngày được khoanh, nhắc người xem kiểm tra sổ tiêm và hỏi bác sĩ.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Fraunces",
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/health.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "school-canteen-week-portrait",
+      "slug": "school-canteen-week-portrait",
+      "title": "Thực đơn bán trú trong tuần",
+      "category": {
+        "id": "school",
+        "slug": "school",
+        "name": "Trường học"
+      },
+      "tags": [
+        "thực đơn",
+        "bán trú",
+        "căng tin",
+        "trường học",
+        "bữa trưa",
+        "canteen"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/school-canteen-week-portrait.json",
+      "thumbnail_url": "thumbs/school-canteen-week-portrait.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Năm ngày học, mỗi ngày một khối gồm món chính, món canh và tráng miệng.",
+      "fonts": [
+        "Baloo 2",
+        "Be Vietnam Pro"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/school.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "school-exam-timetable-landscape",
+      "slug": "school-exam-timetable-landscape",
+      "title": "Lịch thi học kỳ",
+      "category": {
+        "id": "school",
+        "slug": "school",
+        "name": "Trường học"
+      },
+      "tags": [
+        "lịch thi",
+        "kiểm tra",
+        "học kỳ",
+        "trường học",
+        "exam timetable"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/school-exam-timetable-landscape.json",
+      "thumbnail_url": "thumbs/school-exam-timetable-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bảng lịch thi gồm ngày, môn, giờ bắt đầu và thời gian làm bài.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Playfair Display",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/school.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "school-parent-meeting-square",
+      "slug": "school-parent-meeting-square",
+      "title": "Mời họp phụ huynh",
+      "category": {
+        "id": "school",
+        "slug": "school",
+        "name": "Trường học"
+      },
+      "tags": [
+        "họp phụ huynh",
+        "thư mời",
+        "trường học",
+        "giáo viên chủ nhiệm",
+        "parents meeting"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/school-parent-meeting-square.json",
+      "thumbnail_url": "thumbs/school-parent-meeting-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Thư mời họp phụ huynh với ngày rất lớn, giờ họp và phòng họp.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Lora",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/school.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "school-praise-board-2k",
+      "slug": "school-praise-board-2k",
+      "title": "Bảng tuyên dương học sinh",
+      "category": {
+        "id": "school",
+        "slug": "school",
+        "name": "Trường học"
+      },
+      "tags": [
+        "tuyên dương",
+        "khen thưởng",
+        "học sinh",
+        "bảng vàng",
+        "trường học",
+        "honor board"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/school-praise-board-2k.json",
+      "thumbnail_url": "thumbs/school-praise-board-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Sáu học sinh được tuyên dương trong tháng, mỗi ô có tên, lớp và việc làm tốt.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/school.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "school-rules-portrait",
+      "slug": "school-rules-portrait",
+      "title": "Nội quy trường học",
+      "category": {
+        "id": "school",
+        "slug": "school",
+        "name": "Trường học"
+      },
+      "tags": [
+        "nội quy",
+        "quy định",
+        "học sinh",
+        "trường học",
+        "school rules"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/school-rules-portrait.json",
+      "thumbnail_url": "thumbs/school-rules-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Sáu điều nội quy ngắn gọn, đánh số lớn, dễ đọc ở hành lang.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/school.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "safety-days-without-accident-landscape",
+      "slug": "safety-days-without-accident-landscape",
+      "title": "Số ngày không tai nạn",
+      "category": {
+        "id": "safety",
+        "slug": "safety",
+        "name": "An toàn"
+      },
+      "tags": [
+        "không tai nạn",
+        "an toàn lao động",
+        "nhà máy",
+        "công trường",
+        "bảng đếm ngày",
+        "days without accident"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/safety-days-without-accident-landscape.json",
+      "thumbnail_url": "thumbs/safety-days-without-accident-landscape.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Con số ngày làm việc an toàn rất lớn, kèm kỷ lục trước đó và ngày bắt đầu tính.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Oswald",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/safety.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "safety-exit-assembly-point-2k",
+      "slug": "safety-exit-assembly-point-2k",
+      "title": "Lối thoát hiểm và điểm tập kết",
+      "category": {
+        "id": "safety",
+        "slug": "safety",
+        "name": "An toàn"
+      },
+      "tags": [
+        "thoát hiểm",
+        "điểm tập kết",
+        "sơ tán",
+        "tòa nhà",
+        "phòng cháy",
+        "emergency exit"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/safety-exit-assembly-point-2k.json",
+      "thumbnail_url": "thumbs/safety-exit-assembly-point-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Hai nửa rõ ràng: lối thoát hiểm gần nhất và điểm tập kết, kèm ba lời dặn khi sơ tán.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/safety.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "safety-fire-call-114-portrait",
+      "slug": "safety-fire-call-114-portrait",
+      "title": "Khi có cháy, gọi 114",
+      "category": {
+        "id": "safety",
+        "slug": "safety",
+        "name": "An toàn"
+      },
+      "tags": [
+        "cháy",
+        "phòng cháy chữa cháy",
+        "114",
+        "khẩn cấp",
+        "pccc",
+        "fire"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/safety-fire-call-114-portrait.json",
+      "thumbnail_url": "thumbs/safety-fire-call-114-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Số 114 rất lớn trên nền đỏ, bên dưới là bốn việc cần làm khi phát hiện cháy.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Oswald"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/safety.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "safety-protective-gear-portrait",
+      "slug": "safety-protective-gear-portrait",
+      "title": "Bắt buộc dùng đồ bảo hộ",
+      "category": {
+        "id": "safety",
+        "slug": "safety",
+        "name": "An toàn"
+      },
+      "tags": [
+        "bảo hộ lao động",
+        "mũ bảo hộ",
+        "công trường",
+        "nhà xưởng",
+        "an toàn",
+        "ppe"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/safety-protective-gear-portrait.json",
+      "thumbnail_url": "thumbs/safety-protective-gear-portrait.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bốn món bảo hộ vẽ đơn giản: mũ, kính, găng tay và giày, kèm tên cỡ lớn.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Oswald"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/safety.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "safety-wet-floor-square",
+      "slug": "safety-wet-floor-square",
+      "title": "Cẩn thận sàn ướt",
+      "category": {
+        "id": "safety",
+        "slug": "safety",
+        "name": "An toàn"
+      },
+      "tags": [
+        "sàn ướt",
+        "trơn trượt",
+        "vệ sinh",
+        "cẩn thận",
+        "cảnh báo",
+        "wet floor"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "size": "square",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/safety-wet-floor-square.json",
+      "thumbnail_url": "thumbs/safety-wet-floor-square.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Tam giác cảnh báo với giọt nước và mặt sàn gợn sóng, dòng chữ lớn dễ thấy.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Oswald"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/safety.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "finance-bieu-phi-dich-vu-2k",
+      "slug": "finance-bieu-phi-dich-vu-2k",
+      "title": "Biểu phí dịch vụ tại quầy",
+      "category": {
+        "id": "finance",
+        "slug": "finance",
+        "name": "Giá và lãi suất"
+      },
+      "tags": [
+        "biểu phí",
+        "phí dịch vụ",
+        "giao dịch",
+        "chuyển tiền",
+        "quầy"
+      ],
+      "width": 2560,
+      "height": 1440,
+      "orientation": "landscape",
+      "size": "2k",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/finance-bieu-phi-dich-vu-2k.json",
+      "thumbnail_url": "thumbs/finance-bieu-phi-dich-vu-2k.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Cột tiêu đề màu bên trái, bảng sáu loại phí rõ từng dòng bên phải, số liệu chỉ là ví dụ.",
+      "fonts": [
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/finance.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "finance-gia-vang-portrait",
+      "slug": "finance-gia-vang-portrait",
+      "title": "Bảng giá vàng trong ngày",
+      "category": {
+        "id": "finance",
+        "slug": "finance",
+        "name": "Giá và lãi suất"
+      },
+      "tags": [
+        "giá vàng",
+        "tiệm vàng",
+        "trang sức",
+        "mua vào",
+        "bán ra"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/finance-gia-vang-portrait.json",
+      "thumbnail_url": "thumbs/finance-gia-vang-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Mỗi loại vàng một khối với giá mua vào và bán ra cỡ lớn trên nền nâu đen, số liệu chỉ là ví dụ.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/finance.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "finance-lai-suat-tiet-kiem-portrait",
+      "slug": "finance-lai-suat-tiet-kiem-portrait",
+      "title": "Bảng lãi suất tiết kiệm",
+      "category": {
+        "id": "finance",
+        "slug": "finance",
+        "name": "Giá và lãi suất"
+      },
+      "tags": [
+        "lãi suất",
+        "tiết kiệm",
+        "tiền gửi",
+        "quỹ tín dụng",
+        "kỳ hạn"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "orientation": "portrait",
+      "size": "portrait",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/finance-lai-suat-tiet-kiem-portrait.json",
+      "thumbnail_url": "thumbs/finance-lai-suat-tiet-kiem-portrait.webp",
+      "is_featured": false,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Kỳ hạn và hai mức lãi suất xếp thành bảng dọc trên nền giấy ngà, số liệu chỉ là ví dụ.",
+      "fonts": [
+        "Be Vietnam Pro",
+        "Fraunces",
+        "Montserrat"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/finance.ts)",
+      "license": "Original (Golden); no third-party artwork"
+    },
+    {
+      "id": "finance-ty-gia-ngoai-te-landscape",
+      "slug": "finance-ty-gia-ngoai-te-landscape",
+      "title": "Bảng tỷ giá ngoại tệ",
+      "category": {
+        "id": "finance",
+        "slug": "finance",
+        "name": "Giá và lãi suất"
+      },
+      "tags": [
+        "tỷ giá",
+        "ngoại tệ",
+        "đổi tiền",
+        "usd",
+        "bảng điện tử"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "size": "landscape",
+      "preset": "",
+      "page_count": 1,
+      "document": "documents/finance-ty-gia-ngoai-te-landscape.json",
+      "thumbnail_url": "thumbs/finance-ty-gia-ngoai-te-landscape.webp",
+      "is_featured": true,
+      "use_count": 0,
+      "created_at": "2026-12-02T00:00:00Z",
+      "description": "Bảng tỷ giá nền xanh đêm với ba cột giá canh phải, số liệu chỉ là ví dụ.",
+      "fonts": [
+        "Inter",
+        "Plus Jakarta Sans"
+      ],
+      "photos": [],
+      "source": "Original work made for Golden CMS (designs/finance.ts)",
       "license": "Original (Golden); no third-party artwork"
     }
   ]

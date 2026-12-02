@@ -14,6 +14,12 @@ export const CATEGORIES = {
   featured: 'Sản phẩm nổi bật',
   qr: 'Quét mã QR',
   industry: 'Ngành nghề',
+  office: 'Văn phòng',
+  residence: 'Chung cư, toà nhà',
+  health: 'Y tế',
+  school: 'Trường học',
+  safety: 'An toàn',
+  finance: 'Giá và lãi suất',
 } as const
 
 export type CategorySlug = keyof typeof CATEGORIES
