@@ -57,6 +57,7 @@ export function MarketingHeader() {
             <option value="en">{msg("English")}</option>
             <option value="zh-CN">简体中文</option>
             <option value="zh-TW">繁體中文</option>
+            <option value="vi">Tiếng Việt</option>
           </select>
           {status === 'authenticated' ? (
             <>

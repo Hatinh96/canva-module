@@ -26,6 +26,7 @@ export function AccessibilitySection() {
           { value: 'en', label: msg("English") },
           { value: 'zh-CN', label: '简体中文' },
           { value: 'zh-TW', label: '繁體中文' },
+          { value: 'vi', label: 'Tiếng Việt' },
         ]}
       />
       <RadioGroup legend={msg("Contrast")} options={CONTRAST_OPTIONS.map((option): RadioOption<ContrastPreference> => ({ ...option, label: msg(option.label), description: option.description && msg(option.description) }))} value={preference} onChange={setContrastPreference} />

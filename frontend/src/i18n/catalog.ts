@@ -1,17 +1,24 @@
 import { getLocale, setLocale, type Locale } from './locale'
 
-const catalogs: Record<'zh-CN' | 'zh-TW', Record<string, string>> = { 'zh-CN': {}, 'zh-TW': {} }
-const functions: Record<'zh-CN' | 'zh-TW', Record<string, (...args: never[]) => string>> = { 'zh-CN': {}, 'zh-TW': {} }
+type Translated = Exclude<Locale, 'en'>
+type Messages = Record<string, string>
+type Dynamic = Record<string, (...args: never[]) => string>
+
+const catalogs: Record<Translated, Messages> = { 'zh-CN': {}, 'zh-TW': {}, vi: {} }
+const functions: Record<Translated, Dynamic> = { 'zh-CN': {}, 'zh-TW': {}, vi: {} }
+const loaders: Record<Translated, () => Promise<[{ default: Messages }, { functions: Dynamic }]>> = {
+  'zh-CN': () => Promise.all([import('./zh-CN.json'), import('./functions-zh-CN')]),
+  'zh-TW': () => Promise.all([import('./zh-TW.json'), import('./functions-zh-TW')]),
+  vi: () => Promise.all([import('./vi.json'), import('./functions-vi')]),
+}
 const pending = new Map<Locale, Promise<void>>()
 
-/** The default English bundle never downloads both Chinese catalogs. */
+/** The default English bundle never downloads the translated catalogs; each one loads on first use. */
 export function loadLocale(locale: Locale): Promise<void> {
   if (locale === 'en' || Object.keys(catalogs[locale]).length) return Promise.resolve()
   const existing = pending.get(locale)
   if (existing) return existing
-  const load = (locale === 'zh-CN'
-    ? Promise.all([import('./zh-CN.json'), import('./functions-zh-CN')])
-    : Promise.all([import('./zh-TW.json'), import('./functions-zh-TW')]))
+  const load = loaders[locale]()
     .then(([messages, dynamic]) => {
       catalogs[locale] = messages.default
       functions[locale] = dynamic.functions
@@ -20,9 +27,10 @@ export function loadLocale(locale: Locale): Promise<void> {
   return load
 }
 
-export async function activateLocale(locale: Locale): Promise<void> {
+/** `persist: false` shows the language without saving it as this browser's choice (an embedding app's default). */
+export async function activateLocale(locale: Locale, options: { persist?: boolean } = {}): Promise<void> {
   await loadLocale(locale)
-  setLocale(locale)
+  setLocale(locale, options)
 }
 
 /** Keep existing editor call sites untouched. Read the locale on access, not on import. */

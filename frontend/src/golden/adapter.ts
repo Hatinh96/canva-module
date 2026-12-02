@@ -6,6 +6,14 @@ import type { AssetRef, EditorAdapter } from '@/types/adapter'
 import type { Page } from '@/types/api'
 import { RevisionConflictError } from '@/features/editor/adapters/errors'
 import { CmsError, type DesignStore } from './api'
+import { catalogElements, catalogFonts, catalogTemplates, resolveCatalogSrc } from './catalog'
+import { installOfflineApi } from './offline'
+import { setMaxInlineDataBytes } from '@/editor/engine/assets'
+
+// The parts of the editor that ask Doory's server directly are answered in the page (see `offline.ts`).
+installOfflineApi()
+// The CMS keeps a design of up to 1.5 MB, pictures included, until pictures go to the CMS library.
+setMaxInlineDataBytes(420 * 1024)
 
 /** The largest picture kept inside a design until pictures go to the CMS library: 300 KB. */
 export const MAX_INLINE_IMAGE_BYTES = 300 * 1024
@@ -72,19 +80,13 @@ export function createGoldenAdapter({ store, designId, getRevision, onRevision }
       const size = await imageSize(url)
       return { id: crypto.randomUUID(), url, thumbUrl: url, width: size.width, height: size.height, name, kind: file.type === 'image/svg+xml' ? 'svg' : 'image' }
     },
-    resolveSrc: async (src) => src,
+    // Pictures are inside the design, except the starter photos of a template, which are files of the catalogue.
+    resolveSrc: async (src) => resolveCatalogSrc(src),
     services: {
-      // The catalogues (fonts, elements, templates) are not in the CMS yet: the editor's built-in shapes, text
-      // and the bundled fonts work without them.
-      fonts: { list: async () => emptyPage() },
-      elements: { packs: async () => [], list: async () => emptyPage() },
-      templates: {
-        categories: async () => [],
-        list: async () => emptyPage(),
-        get: async () => {
-          throw new Error('Chưa có mẫu.')
-        },
-      },
+      // The catalogues are static files shipped with the Designer (`catalog/`, see `catalog.ts`), not the CMS.
+      fonts: catalogFonts,
+      elements: catalogElements,
+      templates: catalogTemplates,
       assets: { list: async () => emptyPage(), remove: async () => undefined },
       brand: null,
       stock: null,
