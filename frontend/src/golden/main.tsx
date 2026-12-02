@@ -14,6 +14,14 @@ import { initContrast } from '@/lib/contrast'
 import { activateLocale } from '@/i18n/catalog'
 import { savedLocale, setLocale } from '@/i18n/locale'
 import { DesignerApp } from './DesignerApp'
+import { cmsAddress, isEmbedded } from './embed'
+
+// The Designer lives inside the CMS page: opened on its own (an old link, a new tab) it goes there. The in-memory
+// trial of development (`?mock=1`) still runs alone.
+if (!isEmbedded() && !(import.meta.env.DEV && new URLSearchParams(location.search).has('mock'))) {
+  location.replace(cmsAddress(location.search))
+  await new Promise(() => {})
+}
 
 initContrast()
 // The Designer opens in Vietnamese unless this person saved another language in this browser.

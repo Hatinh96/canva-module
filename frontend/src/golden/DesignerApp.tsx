@@ -11,8 +11,9 @@ import { createBlankDocument } from '@/lib/document'
 import { setExportSink } from '@/editor/engine/export/exporter'
 import type { ExportFile } from '@/editor/engine/export/registry'
 import { createGoldenAdapter } from './adapter'
-import { libraryTakes, sendToLibrary } from './library'
+import { channelsToChoose, libraryTakes, sendToLibrary, type Channel } from './library'
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
+import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
 import './designer.css'
 
 const EditorApp = lazy(() => import('@/editor').then((m) => ({ default: m.EditorApp })))
@@ -47,13 +48,12 @@ function address(id: string | null): string {
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : 'Có lỗi xảy ra.')
 
-function Mark() {
-  return (
-    <span className="gd-mark" aria-label="Golden CMS Designer">
-      <i aria-hidden="true" />
-      <b>Designer</b>
-    </span>
-  )
+/** Inside the CMS page, which draws the logo, the title and the menus: the Designer draws no mark of its own. */
+const embedded = isEmbedded()
+
+/** The page title, only when the Designer runs alone (the in-memory trial of development). */
+function Title() {
+  return embedded ? null : <h1 className="gd-title">Thiết kế</h1>
 }
 
 function Thumb({ design }: { design: DesignSummary }) {
@@ -140,7 +140,7 @@ function Home({ open }: { open(id: string): void }) {
   return (
     <main className="gd-home">
       <header className="gd-head">
-        <Mark />
+        <Title />
         {designs !== null && max > 0 && <span className="gd-count" title={`Tối đa ${max} thiết kế`}>{designs.length}/{max}</span>}
       </header>
       {error && <p className="gd-alert" role="alert">{error}</p>}
@@ -220,6 +220,7 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
         if (gone) return
         revision = answer.design.revision
         setTitle(answer.design.title)
+        openTitle = answer.design.title
         setLoaded({
           document: answer.document,
           revision,
@@ -232,6 +233,19 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
       gone = true
     }
   }, [id])
+
+  // The CMS page is about to show another page: store the last change first, then say it is stored.
+  useEffect(() => {
+    if (!embedded) return
+    const flush = (event: MessageEvent) => {
+      if (!isFlushRequest(event)) return
+      const handle = editor.current
+      if (!handle?.isDirty()) return tell({ dirty: false, busy: false, stuck: false })
+      handle.saveNow().catch(() => tell({ dirty: true, busy: false, stuck: true }))
+    }
+    window.addEventListener('message', flush)
+    return () => window.removeEventListener('message', flush)
+  }, [])
 
   async function leave() {
     // Nothing is lost on the way out: a change still waiting for the autosave is stored first.
@@ -246,7 +260,7 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
   if (error) {
     return (
       <main className="gd-home">
-        <header className="gd-head"><Mark /></header>
+        <header className="gd-head"><Title /></header>
         <p className="gd-alert" role="alert">{error}</p>
         <p><button type="button" className="gd-link" onClick={back}>← Thiết kế của tôi</button></p>
       </main>
@@ -260,7 +274,12 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
         document={loaded.document}
         meta={{ id, title, mode: 'account', revision: loaded.revision }}
         adapter={loaded.adapter}
-        onTitleChange={setTitle}
+        onTitleChange={(next) => {
+          setTitle(next)
+          openTitle = next
+        }}
+        // The CMS page asks before leaving (another page, another channel, closing the tab) while a change is unsaved.
+        onSaveStateChange={(state) => tell(saveNews(state.status))}
         onConflictResolve={(choice) => {
           if (choice === 'reload') reload()
           else {
@@ -269,13 +288,23 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
           }
         }}
         topBarStart={
-          <button type="button" className="gd-back" title="Thiết kế của tôi" onClick={() => void leave()}>
-            <Mark />
+          <button type="button" className="gd-back" title="Về danh sách thiết kế" onClick={() => void leave()}>
+            ← Thiết kế
           </button>
         }
       />
     </Suspense>
   )
+}
+
+/** The title of the design open in this tab: the name its exports get in the CMS library. */
+let openTitle = ''
+
+/** The library name of an exported file: the design's title, Vietnamese kept, numbered when a page export gives several. */
+export function libraryName(filename: string, title: string, index: number, count: number): string {
+  const extension = /\.[a-z0-9]{1,5}$/i.exec(filename)?.[0] ?? ''
+  const base = title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100) || 'Thiết kế'
+  return `${count > 1 ? `${base} (${index + 1})` : base}${extension.toLowerCase()}`
 }
 
 /** Where the CMS keeps what this login makes: the staff's library, or an advertiser's own files. */
@@ -288,13 +317,30 @@ const LIBRARY = advertiserId ? 'Tệp của tôi' : 'Kho tệp'
 function Exported({ files, download, close }: { files: readonly ExportFile[]; download(): void; close(): void }) {
   const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done' } | { step: 'failed'; message: string }>({ step: 'ask' })
   const fit = files.filter((file) => libraryTakes(file.blob))
+  // With "Tất cả kênh" selected in the CMS the file still goes into one channel: the person picks it here.
+  const [channels, setChannels] = useState<Channel[]>([])
+  const [channel, setChannel] = useState('')
+  useEffect(() => {
+    if (advertiserId) return
+    let gone = false
+    void channelsToChoose().then((found) => {
+      if (gone) return
+      setChannels(found)
+      if (found.length === 1) setChannel(found[0].id)
+    })
+    return () => {
+      gone = true
+    }
+  }, [])
+  const needChannel = channels.length > 0 && !channel
   async function send() {
     try {
       for (const [index, file] of fit.entries()) {
         setState({ step: 'sending', done: index, fraction: 0 })
-        await sendToLibrary(advertiserId, file.blob, file.filename, (fraction) => setState({ step: 'sending', done: index, fraction }))
+        await sendToLibrary(advertiserId, file.blob, libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null)
       }
       setState({ step: 'done' })
+      tell({ library: fit.length })
     } catch (e) {
       setState({ step: 'failed', message: messageOf(e) })
     }
@@ -305,12 +351,28 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
       <div className="gd-dialog" role="dialog" aria-modal="true" aria-label="Tệp đã xuất">
         <h2>{files.length === 1 ? files[0].filename : `${files.length} tệp đã xuất`}</h2>
         {state.step === 'sending' && <p role="status">Đang lưu vào {LIBRARY}… {fit.length > 1 ? `${state.done + 1}/${fit.length} · ` : ''}{Math.round(state.fraction * 100)}%</p>}
-        {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}. Mở CMS để phát lên màn.</p>}
+        {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}{embedded ? '.' : '. Mở CMS để phát lên màn.'}</p>}
         {state.step === 'failed' && <p className="gd-alert" role="alert">{state.message}</p>}
+        {channels.length > 1 && state.step !== 'done' && (
+          <label className="gd-field">
+            Kênh
+            <select value={channel} disabled={busy} onChange={(e) => setChannel(e.target.value)}>
+              <option value="">Chọn kênh…</option>
+              {channels.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </label>
+        )}
         <div className="gd-actions">
           {state.step !== 'done' && (
-            <button type="button" className="gd-primary" disabled={busy || fit.length === 0} title={fit.length === 0 ? `${LIBRARY} nhận PNG, JPG, WebP, MP4, WebM.` : fit.length < files.length ? `${fit.length}/${files.length} tệp hợp với ${LIBRARY}` : undefined} onClick={() => void send()}>
+            <button type="button" className="gd-primary" disabled={busy || fit.length === 0 || needChannel} title={needChannel ? 'Chọn kênh để lưu tệp' : fit.length === 0 ? `${LIBRARY} nhận PNG, JPG, WebP, MP4, WebM.` : fit.length < files.length ? `${fit.length}/${files.length} tệp hợp với ${LIBRARY}` : undefined} onClick={() => void send()}>
               Lưu vào {LIBRARY}
+            </button>
+          )}
+          {state.step === 'done' && embedded && (
+            <button type="button" className="gd-primary" onClick={() => tell({ open: 'library' })}>
+              Mở {LIBRARY}
             </button>
           )}
           <button type="button" disabled={busy} onClick={download}>Tải về máy</button>
@@ -333,6 +395,11 @@ export function DesignerApp() {
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
+  // The CMS page keeps its own address (#designer/<id>) and hides its title while a design is open.
+  useEffect(() => {
+    tell(id ? { view: 'editor', id } : { view: 'home' })
+    if (!id) tell({ dirty: false, busy: false, stuck: false })
+  }, [id])
   const go = (next: string | null) => {
     history.pushState(null, '', address(next))
     setId(next)

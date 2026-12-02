@@ -9,6 +9,27 @@ import { CmsError, apiBase, selectionHeaders } from './api'
 const LIBRARY_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'video/mp4', 'video/webm'])
 const PART_BYTES = 4 * 1024 * 1024
 
+export interface Channel {
+  id: string
+  name: string
+}
+
+/**
+ * The channels a staff file can go into, when the CMS needs one chosen: empty when a channel is already selected
+ * (in the CMS or in the address) or the organization has no channels.
+ */
+export async function channelsToChoose(): Promise<Channel[]> {
+  if (selectionHeaders(true)['X-Golden-Channel-Id']) return []
+  try {
+    const response = await fetch(apiBase() + '/v1/channels', { credentials: 'include', headers: { Accept: 'application/json', ...selectionHeaders(false) } })
+    if (!response.ok) return []
+    const answer = (await response.json()) as { channels?: { id?: unknown; name?: unknown }[] }
+    return (answer.channels ?? []).flatMap((c) => (typeof c.id === 'string' && typeof c.name === 'string' ? [{ id: c.id, name: c.name }] : []))
+  } catch {
+    return []
+  }
+}
+
 export const libraryTakes = (blob: Blob): boolean => LIBRARY_TYPES.has(blob.type.split(';')[0])
 
 async function sha256Hex(blob: Blob): Promise<string> {
@@ -17,10 +38,11 @@ async function sha256Hex(blob: Blob): Promise<string> {
 }
 
 /** Sends one exported file to the library and answers the id the CMS gave it. `onProgress` gets 0..1. */
-export async function sendToLibrary(advertiserId: string | null, blob: Blob, name: string, onProgress?: (fraction: number) => void): Promise<string> {
+export async function sendToLibrary(advertiserId: string | null, blob: Blob, name: string, onProgress?: (fraction: number) => void, channelId?: string | null): Promise<string> {
   const root = advertiserId ? '/v1/ad-portal/uploads' : '/v1/uploads'
   const type = blob.type.split(';')[0]
-  const headers = () => selectionHeaders(!advertiserId)
+  // A file of the staff belongs to one channel: the one chosen in the dialog, else the CMS's selection.
+  const headers = () => ({ ...selectionHeaders(!advertiserId), ...(!advertiserId && channelId ? { 'X-Golden-Channel-Id': channelId } : {}) })
 
   async function call(method: string, path: string, body?: unknown, raw?: Blob): Promise<Response> {
     let response: Response
