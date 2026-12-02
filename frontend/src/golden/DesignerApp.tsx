@@ -13,6 +13,7 @@ import type { ExportFile } from '@/editor/engine/export/registry'
 import { createGoldenAdapter } from './adapter'
 import { channelsToChoose, libraryTakes, sendToLibrary, type Channel } from './library'
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
+import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
 import './designer.css'
 
 const EditorApp = lazy(() => import('@/editor').then((m) => ({ default: m.EditorApp })))
@@ -47,13 +48,12 @@ function address(id: string | null): string {
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : 'Có lỗi xảy ra.')
 
-function Mark() {
-  return (
-    <span className="gd-mark" aria-label="Golden CMS Designer">
-      <i aria-hidden="true" />
-      <b>Designer</b>
-    </span>
-  )
+/** Inside the CMS page, which draws the logo, the title and the menus: the Designer draws no mark of its own. */
+const embedded = isEmbedded()
+
+/** The page title, only when the Designer runs alone (the in-memory trial of development). */
+function Title() {
+  return embedded ? null : <h1 className="gd-title">Thiết kế</h1>
 }
 
 function Thumb({ design }: { design: DesignSummary }) {
@@ -140,7 +140,7 @@ function Home({ open }: { open(id: string): void }) {
   return (
     <main className="gd-home">
       <header className="gd-head">
-        <Mark />
+        <Title />
         {designs !== null && max > 0 && <span className="gd-count" title={`Tối đa ${max} thiết kế`}>{designs.length}/{max}</span>}
       </header>
       {error && <p className="gd-alert" role="alert">{error}</p>}
@@ -234,6 +234,19 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
     }
   }, [id])
 
+  // The CMS page is about to show another page: store the last change first, then say it is stored.
+  useEffect(() => {
+    if (!embedded) return
+    const flush = (event: MessageEvent) => {
+      if (!isFlushRequest(event)) return
+      const handle = editor.current
+      if (!handle?.isDirty()) return tell({ dirty: false, busy: false, stuck: false })
+      handle.saveNow().catch(() => tell({ dirty: true, busy: false, stuck: true }))
+    }
+    window.addEventListener('message', flush)
+    return () => window.removeEventListener('message', flush)
+  }, [])
+
   async function leave() {
     // Nothing is lost on the way out: a change still waiting for the autosave is stored first.
     try {
@@ -247,7 +260,7 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
   if (error) {
     return (
       <main className="gd-home">
-        <header className="gd-head"><Mark /></header>
+        <header className="gd-head"><Title /></header>
         <p className="gd-alert" role="alert">{error}</p>
         <p><button type="button" className="gd-link" onClick={back}>← Thiết kế của tôi</button></p>
       </main>
@@ -265,6 +278,8 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
           setTitle(next)
           openTitle = next
         }}
+        // The CMS page asks before leaving (another page, another channel, closing the tab) while a change is unsaved.
+        onSaveStateChange={(state) => tell(saveNews(state.status))}
         onConflictResolve={(choice) => {
           if (choice === 'reload') reload()
           else {
@@ -273,8 +288,8 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
           }
         }}
         topBarStart={
-          <button type="button" className="gd-back" title="Thiết kế của tôi" onClick={() => void leave()}>
-            <Mark />
+          <button type="button" className="gd-back" title="Về danh sách thiết kế" onClick={() => void leave()}>
+            ← Thiết kế
           </button>
         }
       />
@@ -325,6 +340,7 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
         await sendToLibrary(advertiserId, file.blob, libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null)
       }
       setState({ step: 'done' })
+      tell({ library: fit.length })
     } catch (e) {
       setState({ step: 'failed', message: messageOf(e) })
     }
@@ -335,7 +351,7 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
       <div className="gd-dialog" role="dialog" aria-modal="true" aria-label="Tệp đã xuất">
         <h2>{files.length === 1 ? files[0].filename : `${files.length} tệp đã xuất`}</h2>
         {state.step === 'sending' && <p role="status">Đang lưu vào {LIBRARY}… {fit.length > 1 ? `${state.done + 1}/${fit.length} · ` : ''}{Math.round(state.fraction * 100)}%</p>}
-        {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}. Mở CMS để phát lên màn.</p>}
+        {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}{embedded ? '.' : '. Mở CMS để phát lên màn.'}</p>}
         {state.step === 'failed' && <p className="gd-alert" role="alert">{state.message}</p>}
         {channels.length > 1 && state.step !== 'done' && (
           <label className="gd-field">
@@ -352,6 +368,11 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
           {state.step !== 'done' && (
             <button type="button" className="gd-primary" disabled={busy || fit.length === 0 || needChannel} title={needChannel ? 'Chọn kênh để lưu tệp' : fit.length === 0 ? `${LIBRARY} nhận PNG, JPG, WebP, MP4, WebM.` : fit.length < files.length ? `${fit.length}/${files.length} tệp hợp với ${LIBRARY}` : undefined} onClick={() => void send()}>
               Lưu vào {LIBRARY}
+            </button>
+          )}
+          {state.step === 'done' && embedded && (
+            <button type="button" className="gd-primary" onClick={() => tell({ open: 'library' })}>
+              Mở {LIBRARY}
             </button>
           )}
           <button type="button" disabled={busy} onClick={download}>Tải về máy</button>
@@ -374,6 +395,11 @@ export function DesignerApp() {
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
+  // The CMS page keeps its own address (#designer/<id>) and hides its title while a design is open.
+  useEffect(() => {
+    tell(id ? { view: 'editor', id } : { view: 'home' })
+    if (!id) tell({ dirty: false, busy: false, stuck: false })
+  }, [id])
   const go = (next: string | null) => {
     history.pushState(null, '', address(next))
     setId(next)

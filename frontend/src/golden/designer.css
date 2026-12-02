@@ -3,10 +3,10 @@
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
 
-.gd-mark { display: inline-flex; align-items: center; gap: 8px; font: 700 17px var(--font-sans); letter-spacing: -0.01em; color: var(--color-text); }
-.gd-mark i { width: 20px; height: 20px; border-radius: 4px; background: #1780ff; box-shadow: inset 0 0 0 5px #032960; display: inline-block; }
-@media (max-width: 640px) { .gd-mark b { display: none; } }
-.gd-back { display: inline-flex; align-items: center; height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+/* No mark of its own: inside the CMS page the CMS frame carries the Golden Cloud logo and the page title. */
+.gd-title { margin: 0; font: 700 17px var(--font-sans); color: var(--color-text); }
+.gd-head:empty { display: none; }
+.gd-back { display: inline-flex; align-items: center; height: 36px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--color-text); font: 600 14px var(--font-sans); white-space: nowrap; cursor: pointer; }
 .gd-back:hover { background: var(--color-bg-muted); }
 
 .gd-home { max-width: 1120px; margin: 0 auto; padding: 20px 24px 40px; }

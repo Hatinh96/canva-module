@@ -13,7 +13,7 @@ describe('library pictures', () => {
   })
 
   it('lists a page of the staff library as editor assets', async () => {
-    const fetch = vi.fn(async () => new Response(JSON.stringify({ files: [{ id: ID, name: 'Logo.png', contentType: 'image/png', width: 640, height: 360, bytes: 10, createdAt: '2026-12-03T00:00:00Z' }], more: true })))
+    const fetch = vi.fn(async (_input: RequestInfo | URL) => new Response(JSON.stringify({ files: [{ id: ID, name: 'Logo.png', contentType: 'image/png', width: 640, height: 360, bytes: 10, createdAt: '2026-12-03T00:00:00Z' }], more: true })))
     vi.stubGlobal('fetch', fetch)
     const page = await listLibraryPictures(null, 2, ' logo ')
     expect(String(fetch.mock.calls[0][0])).toBe(`/v1/designs/media?offset=${MEDIA_PAGE}&q=logo`)
@@ -22,7 +22,7 @@ describe('library pictures', () => {
   })
 
   it('reads a picture once per tab through the advertiser portal', async () => {
-    const fetch = vi.fn(async () => new Response(new Blob(['x'], { type: 'image/png' })))
+    const fetch = vi.fn(async (_input: RequestInfo | URL) => new Response(new Blob(['x'], { type: 'image/png' })))
     vi.stubGlobal('fetch', fetch)
     vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: () => 'blob:picture' }))
     const advertiser = '00000000-0000-4000-8000-000000000001'
