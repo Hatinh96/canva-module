@@ -220,6 +220,7 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
         if (gone) return
         revision = answer.design.revision
         setTitle(answer.design.title)
+        openTitle = answer.design.title
         setLoaded({
           document: answer.document,
           revision,
@@ -260,7 +261,10 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
         document={loaded.document}
         meta={{ id, title, mode: 'account', revision: loaded.revision }}
         adapter={loaded.adapter}
-        onTitleChange={setTitle}
+        onTitleChange={(next) => {
+          setTitle(next)
+          openTitle = next
+        }}
         onConflictResolve={(choice) => {
           if (choice === 'reload') reload()
           else {
@@ -276,6 +280,16 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
       />
     </Suspense>
   )
+}
+
+/** The title of the design open in this tab: the name its exports get in the CMS library. */
+let openTitle = ''
+
+/** The library name of an exported file: the design's title, Vietnamese kept, numbered when a page export gives several. */
+export function libraryName(filename: string, title: string, index: number, count: number): string {
+  const extension = /\.[a-z0-9]{1,5}$/i.exec(filename)?.[0] ?? ''
+  const base = title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100) || 'Thiết kế'
+  return `${count > 1 ? `${base} (${index + 1})` : base}${extension.toLowerCase()}`
 }
 
 /** Where the CMS keeps what this login makes: the staff's library, or an advertiser's own files. */
@@ -308,7 +322,7 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
     try {
       for (const [index, file] of fit.entries()) {
         setState({ step: 'sending', done: index, fraction: 0 })
-        await sendToLibrary(advertiserId, file.blob, file.filename, (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null)
+        await sendToLibrary(advertiserId, file.blob, libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null)
       }
       setState({ step: 'done' })
     } catch (e) {
