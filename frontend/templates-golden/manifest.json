@@ -126,10 +126,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Hai ly trà sữa vẽ minh hoạ cho chương trình mua một tặng một.",
+      "description": "Hai nửa đảo màu mận và hồng phấn: mua một ở trên, tặng một ở dưới.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/sale.ts)",
@@ -162,17 +162,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ảnh túi mua sắm bên phải, thẻ giá treo và ba mức ưu đãi bên trái.",
+      "description": "Ảnh túi mua sắm bên phải, bảng ba mức ưu đãi bằng chữ bên trái.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [
         "sale-bags.webp"
       ],
       "source": "Original work made for Golden CMS (designs/sale.ts)",
-      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "sale-flash-weekend-landscape",
@@ -200,10 +199,11 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Con số giảm giá lớn trong vòng tròn vàng, tiêu đề và thời gian áp dụng bên trái.",
+      "description": "Con số giảm giá rất lớn trên nền đỏ gạch, tiêu đề và thời gian xếp theo lưới.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Fraunces"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/sale.ts)",
@@ -236,11 +236,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Chai nước hoa trên bục trong khung vàng đen sang trọng, kèm huy hiệu giá và chỗ đặt logo.",
+      "description": "Nền đen ấm, con số giảm giá nét thanh màu vàng và nhiều khoảng trống.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/sale.ts)",
@@ -273,10 +272,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Nền san hô với mặt trời, ba túi mua sắm vẽ tay và mức giảm lớn.",
+      "description": "Chữ xanh cô ban cỡ rất lớn trên nền vàng bơ, bảng mức giảm theo nhóm hàng.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/sale.ts)",
@@ -309,8 +308,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba thẻ sản phẩm với giá cũ, giá mới trên nền xanh đen điểm màu chanh.",
+      "description": "Ba cột sản phẩm chia bằng vạch mảnh, mức giảm màu xanh điện và giá cũ, giá mới.",
       "fonts": [
+        "Anton",
         "Inter",
         "Plus Jakarta Sans"
       ],
@@ -345,10 +345,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ổ bánh mì đầy nhân nằm giữa trang, bốn loại bánh và giá trong bốn ô màu.",
+      "description": "Áp phích chữ: tên món khổ lớn trên nền vàng nghệ, bốn loại bánh trong lưới kẻ ô.",
       "fonts": [
-        "Nunito",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/menu.ts)",
@@ -382,11 +383,11 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ly cà phê phin vẽ lớn bên trái, bảng giá sáu món bên phải trên nền kem.",
+      "description": "Chữ tiêu đề có chân rất lớn bên trái, sáu món kẻ dòng mảnh bên phải trên nền giấy kem.",
       "fonts": [
-        "Inter",
-        "Nunito",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Lora",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/menu.ts)",
@@ -419,10 +420,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Lưới món chia hai nhóm: bốn đĩa cơm tấm và bốn món thêm, nước uống, đều có hình vẽ.",
+      "description": "Bốn đĩa cơm tấm cỡ chữ lớn bên trái, món thêm và nước uống ở cột màu bên phải.",
       "fonts": [
-        "Nunito",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/menu.ts)",
@@ -455,11 +456,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Nồi lẩu hai ngăn bốc khói phía trên và ba combo cho hai, bốn, sáu người.",
+      "description": "Ba combo lẩu đánh số người ăn cỡ lớn, chữ có chân trên nền nâu đậm.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Lora"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/menu.ts)",
@@ -492,12 +492,12 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Tô phở nhìn từ trên xuống bên trái, năm món và giá cỡ lớn trên nền xanh đậm.",
+      "description": "Chữ PHỞ khổ lớn trên mảng đỏ gạch, năm món và giá cỡ to trên nền giấy.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Nunito",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Oswald",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/menu.ts)",
@@ -530,10 +530,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Sáu món chia hai nhóm trà sữa và trà trái cây, mỗi món có hình ly, kèm bảng topping.",
+      "description": "Mảng màu mận phía trên, hai nhóm trà sữa và trà trái cây xếp danh sách, topping ở chân trang.",
       "fonts": [
-        "Nunito",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Fraunces"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/menu.ts)",
@@ -566,11 +566,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba cột ưu đãi theo từng ngày với hộp quà, tiêu đề chạy ngang phía trên.",
+      "description": "Lịch ba ngày với số ngày rất lớn, mỗi cột một ưu đãi.",
       "fonts": [
+        "Anton",
         "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/opening.ts)",
@@ -603,10 +603,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Chữ khai trương lớn bên trái, chùm bóng bay nhiều màu bên phải trên nền kem.",
+      "description": "Chữ khai trương lớn bên trái, ba quả bóng tròn phẳng buộc chung một mối bên phải.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Fraunces",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/opening.ts)",
@@ -639,11 +639,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Dải băng đỏ thắt nơ và chiếc kéo vàng, bố cục trang trọng cho màn dọc.",
+      "description": "Thiệp mời nền giấy với một dải băng đỏ đã cắt đôi chạy ngang màn dọc.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/opening.ts)",
@@ -676,11 +675,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Vòng hoa lá mềm mại trên và dưới, lời đón khách thanh lịch cho spa, tiệm làm đẹp.",
+      "description": "Bố cục tối giản màu xanh xô thơm, chữ nghiêng lớn cho spa và tiệm làm đẹp.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/opening.ts)",
@@ -713,11 +711,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Hình vẽ mặt tiền cửa hàng với mái hiên sọc và cờ treo, lời mời lớn bên trái.",
+      "description": "Mảng xanh lá đậm ghi ngày mở cửa thật lớn, thông tin cửa hàng trên nền giấy bên cạnh.",
       "fonts": [
-        "Inter",
-        "Nunito",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Fraunces",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/opening.ts)",
@@ -750,10 +748,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Pháo hoa rực rỡ trên nền đêm và dãy phố, chữ khai trương nằm chính giữa.",
+      "description": "Hai chùm pháo hoa nét mảnh màu vàng trên nền đêm, chữ khai trương canh trái.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/opening.ts)",
@@ -786,14 +784,17 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Tin tuyển dụng quán cà phê với hình tách cà phê lớn trên nền khung vòm xanh lá.",
+      "description": "Ảnh ly cà phê bên trái, tên vị trí cỡ lớn và bảng quyền lợi kẻ dòng bên phải.",
       "fonts": [
-        "Fraunces",
-        "Inter"
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-cappuccino.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/hiring.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "hiring-delivery-driver-landscape",
@@ -822,10 +823,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Xe máy giao hàng chạy trên dải đường, nền vàng với mức thu nhập nổi bật.",
+      "description": "Mức thu nhập cỡ rất lớn trên nền vàng, điều kiện và số điện thoại ở cột đen.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/hiring.ts)",
@@ -858,10 +860,12 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mũ đầu bếp lớn trên nền đỏ cà chua, thu nhập và số liên hệ ở dải kem phía dưới.",
+      "description": "Chữ PHỤ BẾP thật lớn trên nền đỏ cà chua, thu nhập và ca làm chia hai cột.",
       "fonts": [
-        "Inter",
-        "Nunito"
+        "Anton",
+        "Be Vietnam Pro",
+        "Fraunces",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/hiring.ts)",
@@ -894,10 +898,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Thẻ nhân viên treo dây trên nền xanh dương, quyền lợi và số điện thoại ở nửa dưới.",
+      "description": "Chữ hẹp xếp chồng rất lớn trên nền giấy, quyền lợi kẻ dòng và số điện thoại trên khối đỏ.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/hiring.ts)",
@@ -931,7 +936,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba thẻ vị trí tuyển dụng có biểu tượng riêng và mã QR ứng tuyển trên nền xanh đêm.",
+      "description": "Bảng ba vị trí kẻ dòng gọn gàng, mức lương canh phải và mã QR ứng tuyển.",
       "fonts": [
         "Inter",
         "Plus Jakarta Sans"
@@ -968,9 +973,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Hình cửa thang máy có rào chắn, thời gian bảo trì và hướng đi thang bộ.",
+      "description": "Biển chỉ dẫn: ký hiệu thang B rất lớn, thời gian bảo trì và lối đi thay thế.",
       "fonts": [
-        "Inter",
+        "Be Vietnam Pro",
+        "Montserrat",
         "Plus Jakarta Sans"
       ],
       "photos": [],
@@ -1004,10 +1010,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Biển cấm hút thuốc lớn, rõ ràng với dải đỏ chứa lời nhắc.",
+      "description": "Ký hiệu cấm hút thuốc gọn, đúng kiểu biển chỉ dẫn, cùng dòng chữ lớn.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/notice.ts)",
@@ -1040,11 +1046,11 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mái hiên sọc phía trên và bảng giờ mở cửa từng ngày, dễ sửa từng dòng.",
+      "description": "Bảng giờ mở cửa kiểu thực đơn trên nền kem, mỗi ngày một dòng dễ sửa.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/notice.ts)",
@@ -1078,8 +1084,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba bước lấy số, chờ gọi và đến quầy kèm hình minh họa, cuối trang là dòng ưu tiên.",
+      "description": "Ba cột đánh số lớn cho lấy số, chờ gọi và đến quầy, cuối trang là dòng ưu tiên.",
       "fonts": [
+        "Fraunces",
         "Inter",
         "Plus Jakarta Sans"
       ],
@@ -1114,14 +1121,17 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Tên mạng, mật khẩu cỡ lớn và mã QR kết nối nhanh trên nền xanh bạc hà.",
+      "description": "Ảnh cà phê phía trên, tên mạng và mật khẩu cỡ lớn, mã QR kết nối nhanh.",
       "fonts": [
+        "Fraunces",
         "Inter",
         "Plus Jakarta Sans"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-cappuccino.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/notice.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "event-football-night-2k",
@@ -1150,10 +1160,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Sân cỏ sọc xanh, quả bóng lớn, hai đội và giờ phát sóng.",
+      "description": "Bảng đối đầu hai đội bằng chữ lớn trên nền sân cỏ, giờ phát sóng và ưu đãi.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/event.ts)",
@@ -1186,10 +1197,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bóng bay và hộp quà bên phải, ba quyền lợi thành viên bên trái.",
+      "description": "Ngày diễn ra cỡ rất lớn và ba quyền lợi thành viên chia cột.",
       "fonts": [
-        "Inter",
-        "Nunito"
+        "Anton",
+        "Be Vietnam Pro",
+        "Fraunces"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/event.ts)",
@@ -1222,11 +1234,11 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Cây đàn guitar dưới ánh đèn sân khấu, ngày giờ và giá vé ở phía dưới.",
+      "description": "Áp phích chữ trên nền đất nung với sáu sợi dây đàn, một dây đang rung.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/event.ts)",
@@ -1259,11 +1271,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba bình gốm trong vòm đất nung, lịch học và học phí bên trái.",
+      "description": "Những vòng gốm trên bàn xoay vẽ bằng nét, lịch học và học phí kẻ dòng.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Lora"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/event.ts)",
@@ -1296,10 +1307,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mảng hình học nhiều màu phía trên, chủ đề, thời gian và mã QR đăng ký.",
+      "description": "Lưới chữ rõ ràng trên nền xanh đậm, ngày giờ lớn và mã QR đăng ký.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Inter"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/event.ts)",
@@ -1331,11 +1341,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Quốc kỳ trên cột, con số 2.9 lớn và thông báo giờ mở cửa.",
+      "description": "Quốc kỳ đúng tỷ lệ, con số 2.9 lớn và thông báo giờ mở cửa.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1367,10 +1376,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Đóa sen hồng và lá sen bên trái, lời chúc trên nền xanh ngọc đậm.",
+      "description": "Đóa sen hồng phẳng, đối xứng trên nền xanh ngọc đậm, lời chúc canh trái.",
       "fonts": [
-        "Fraunces",
-        "Inter"
+        "Be Vietnam Pro",
+        "Fraunces"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1389,7 +1398,7 @@
         "20/11",
         "nhà giáo việt nam",
         "thầy cô",
-        "bảng phấn"
+        "vở kẻ ngang"
       ],
       "width": 1080,
       "height": 1080,
@@ -1402,11 +1411,12 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bảng phấn xanh trong khung gỗ, chồng sách, quả táo và lọ hoa.",
+      "description": "Trang vở kẻ ngang với lề đỏ, lời tri ân viết tay màu mực xanh.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Nunito"
+        "Be Vietnam Pro",
+        "Charm",
+        "Patrick Hand",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1438,11 +1448,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bó tulip trên nền hồng phấn, lời chúc và ưu đãi trong ngày.",
+      "description": "Con số 8/3 kiểu chữ có chân rất lớn, một bông tulip nét mảnh và ưu đãi.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1474,11 +1484,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Cây thông trang trí giữa trời tuyết, lời chúc và ưu đãi mùa lễ.",
+      "description": "Cây thông ghép từ những vạch ngang trên nền xanh thẫm, lời chúc và ưu đãi mùa lễ.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1497,7 +1507,6 @@
         "tết",
         "năm mới",
         "hoa mai",
-        "đèn lồng",
         "đinh mùi"
       ],
       "width": 2560,
@@ -1511,11 +1520,12 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Nền đỏ, cành mai vàng và đèn lồng quanh lời chúc năm mới.",
+      "description": "Một cành mai vàng mảnh trên nền đỏ, lời chúc năm mới canh trái.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Lora",
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1533,7 +1543,6 @@
       "tags": [
         "trung thu",
         "bánh trung thu",
-        "đèn ông sao",
         "trăng rằm"
       ],
       "width": 1080,
@@ -1547,11 +1556,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Trăng rằm, đèn ông sao và bánh nướng trên nền trời đêm.",
+      "description": "Vầng trăng lớn cắt bởi những dải mây mảnh, chữ có chân và ưu đãi gọn phía dưới.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Be Vietnam Pro",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/holiday.ts)",
@@ -1583,10 +1591,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Xe vẽ tay giữa bọt xà phòng, bảng giá cho xe 5 chỗ và 7 chỗ.",
+      "description": "Tiêu đề cao nén trên nền xanh dương, bảng giá hai cột cho xe 5 chỗ và 7 chỗ.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Be Vietnam Pro",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/price-list.ts)",
@@ -1619,10 +1628,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba gói tập đặt cạnh nhau, gói 12 tháng nổi bật màu chanh trên nền đen.",
+      "description": "Ba gói tập xếp thành ba hàng, giá cỡ lớn căn phải, gói 12 tháng tô màu chanh.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Inter"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/price-list.ts)",
@@ -1655,11 +1664,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mảng xanh rêu với kéo và lược vẽ tay, hai nhóm dịch vụ trên nền kem.",
+      "description": "Tên tiệm chữ có chân khổ lớn, hai nhóm dịch vụ kẻ dòng mảnh trên nền xanh rêu đậm.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/price-list.ts)",
@@ -1692,11 +1700,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Hàng lọ sơn vẽ tay, bảy dịch vụ và huy hiệu giá combo trên nền hồng phấn.",
+      "description": "Tên tiệm chữ nghiêng, bảy dịch vụ kẻ dòng trên nền phấn hồng, giá combo ở mảng đỏ rượu.",
       "fonts": [
-        "Fraunces",
-        "Inter",
-        "Plus Jakarta Sans"
+        "Lora",
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/price-list.ts)",
@@ -1728,10 +1736,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bảng giá theo dòng máy trên nền than, điện thoại nứt màn và cờ lê vẽ bên trái.",
+      "description": "Con số 30 phút cỡ rất lớn bên trái, bảng giá theo dòng máy trên nền trắng.",
       "fonts": [
-        "Inter",
-        "Plus Jakarta Sans"
+        "Anton",
+        "Inter"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/price-list.ts)",
@@ -1764,10 +1772,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ba nhóm dịch vụ trong khung vòm, trang trí hoa sen và lá trên nền cát.",
+      "description": "Ba cột dịch vụ ngăn bằng đường kẻ mảnh, nhiều khoảng thở, chữ có chân trên nền màu đá.",
       "fonts": [
-        "Fraunces",
-        "Inter",
+        "Lora",
         "Plus Jakarta Sans"
       ],
       "photos": [],
@@ -1802,14 +1809,17 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mái hiên sọc, cửa kính treo biển Đang mở và hai chậu cây.",
+      "description": "Ảnh ly cà phê chiếm phần lớn màn, tên quán và giờ mở cửa trên nền tối.",
       "fonts": [
-        "Pacifico",
-        "Quicksand"
+        "Be Vietnam Pro",
+        "Fraunces",
+        "Montserrat"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-cappuccino.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/welcome.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "welcome-clinic-care-square",
@@ -1839,10 +1849,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Trái tim và ống nghe trên nền xanh bạc hà, kèm hướng dẫn lấy số.",
+      "description": "Lời chào rõ ràng, nhiều khoảng thở, kèm hướng dẫn lấy số và giờ khám.",
       "fonts": [
         "Be Vietnam Pro",
-        "Quicksand"
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/welcome.ts)",
@@ -1876,10 +1886,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Cửa vòm nhìn ra biển lúc hoàng hôn bên lời chào mừng quý khách.",
+      "description": "Một ô vòm mang màu trời chiều và đường chân biển bên lời chào có chân thanh mảnh.",
       "fonts": [
-        "Great Vibes",
-        "Montserrat"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/welcome.ts)",
@@ -1913,10 +1923,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Dải ngang trắng xanh với cụm toà nhà và tên đoàn đối tác dễ sửa.",
+      "description": "Dải ngang chia hai phần: công ty đón tiếp bên trái, tên đoàn khách cỡ lớn bên phải.",
       "fonts": [
         "Be Vietnam Pro",
-        "Montserrat"
+        "Montserrat",
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/welcome.ts)",
@@ -1949,9 +1960,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bàn ăn nhìn từ trên xuống với đĩa sứ, dao nĩa và cành lá trên nền đất nung.",
+      "description": "Kiểu thiệp đặt bàn: đĩa và dao nĩa vẽ nét mảnh, tên quán đặt giữa đĩa.",
       "fonts": [
-        "Dancing Script",
+        "Be Vietnam Pro",
         "Lora"
       ],
       "photos": [],
@@ -1986,7 +1997,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ngôi trường mái đỏ, dây cờ và bút chì màu chào các bé đến lớp.",
+      "description": "Hàng ô chữ cái tiếng Việt nhiều màu dưới lời chào lớn, gọn và vui.",
       "fonts": [
         "Baloo 2",
         "Patrick Hand"
@@ -2022,10 +2033,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Dải màn ghép với góc phòng khách gồm sofa, đèn cây, tranh treo và chậu cây.",
+      "description": "Dải màn ghép: tên showroom cỡ rất lớn và bảng chỉ dẫn các khu trưng bày theo tầng.",
       "fonts": [
-        "Oswald",
-        "Quicksand"
+        "Be Vietnam Pro",
+        "Lora",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/welcome.ts)",
@@ -2059,7 +2071,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Hoạ tiết quạt vàng đối xứng trên nền rượu vang, giữa là tên đoàn khách.",
+      "description": "Một nan quạt vàng mảnh ở chân màn, lời chào trang trọng canh giữa trên nền xanh đêm.",
       "fonts": [
         "Montserrat",
         "Playfair Display"
@@ -2081,8 +2093,7 @@
         "combo",
         "bữa sáng",
         "cà phê",
-        "bánh mì",
-        "trứng",
+        "bánh quy",
         "banner"
       ],
       "width": 1920,
@@ -2096,14 +2107,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Dải ngang vàng nắng với trứng ốp la, bánh mì và ly cà phê.",
+      "description": "Dải ngang: chữ và giá bên trái, ảnh ly cà phê và bánh bên phải.",
       "fonts": [
-        "Anton",
-        "Dancing Script"
+        "Montserrat",
+        "Playfair Display"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-cappuccino.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "featured-combo-burger-square",
@@ -2132,14 +2145,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Burger nhiều tầng, khoai chiên và giá combo trên nền tia nổ vàng đỏ.",
+      "description": "Ảnh đĩa burger khoai chiên phía trên, tên combo và giá trên mảng vàng mù tạt.",
       "fonts": [
-        "Bangers",
+        "Anton",
         "Be Vietnam Pro"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-burger-plate.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "featured-fresh-bakery-landscape",
@@ -2168,10 +2183,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bánh sừng bò vàng ruộm trên thớt gỗ, khung giờ ra lò trong ngày.",
+      "description": "Bảng giờ ra lò trong ngày cạnh tiêu đề chữ có chân trên nền giấy ngà.",
       "fonts": [
-        "Dancing Script",
-        "Lora"
+        "Fraunces",
+        "Lora",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
@@ -2205,10 +2221,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Dải neon tím với ly cocktail, cốc bia và khung giờ vàng.",
+      "description": "Dải tối với một dòng chữ neon hồng, khung giờ lớn và hai ưu đãi.",
       "fonts": [
-        "Oswald",
-        "Pacifico"
+        "Dancing Script",
+        "Montserrat",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
@@ -2241,10 +2258,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Cây kem ba tầng khổng lồ trên nền xanh bạc hà, ghi rõ từng vị.",
+      "description": "Ba dải màu theo ba vị kem, tên vị cỡ lớn và giá một cây.",
       "fonts": [
-        "Baloo 2",
-        "Pacifico"
+        "Fraunces",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
@@ -2277,10 +2294,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ly trà đào cao với đá, lát cam và nhánh sả trên nền san hô nhạt.",
+      "description": "Tên món xếp bốn dòng chữ cao trên nền màu đào, kèm giá hai cỡ ly.",
       "fonts": [
-        "Lobster",
-        "Quicksand"
+        "Anton",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
@@ -2314,7 +2331,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Chai serum trên bục trụ, vòm tím nhạt và ba điểm nổi bật.",
+      "description": "Bố cục mỹ phẩm tối giản: tên sản phẩm bên trái, ba con số nổi bật trên mảng màu đất.",
       "fonts": [
         "Montserrat",
         "Playfair Display"
@@ -2350,7 +2367,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Chiếc giày chạy lớn lao qua vệt tốc độ, chữ khổng lồ cho màn ghép.",
+      "description": "Chữ đen khổng lồ trên nền cam cho màn ghép, thông số và giá ở cột phải.",
       "fonts": [
         "Anton",
         "Montserrat"
@@ -2394,7 +2411,7 @@
         "pd-burger-black.webp"
       ],
       "source": "Original work made for Golden CMS (designs/photo.ts)",
-      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "featured-photo-coffee-landscape",
@@ -2431,7 +2448,7 @@
         "cc0-cappuccino.webp"
       ],
       "source": "Original work made for Golden CMS (designs/photo.ts)",
-      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "featured-photo-grill-banner",
@@ -2468,7 +2485,7 @@
         "cc0-burger-wide.webp"
       ],
       "source": "Original work made for Golden CMS (designs/photo.ts)",
-      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "featured-photo-lunch-2k",
@@ -2506,7 +2523,7 @@
         "cc0-burger-plate.webp"
       ],
       "source": "Original work made for Golden CMS (designs/photo.ts)",
-      "license": "Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "featured-signature-bun-cha-landscape",
@@ -2535,10 +2552,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mâm bún chả nhìn từ trên xuống trên nền than, chữ vàng cam nổi bật.",
+      "description": "Tên món chữ có chân rất lớn, bên cạnh là các phần trong suất và giá.",
       "fonts": [
-        "Charm",
-        "Paytone One"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
@@ -2571,10 +2588,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bó hoa vẽ tay trong giấy gói, khung kép thanh lịch trên nền xanh lá đậm.",
+      "description": "Thẻ giới thiệu bó hoa trong tuần: tên bó, các loại hoa và giá trên nền xanh rêu.",
       "fonts": [
-        "Great Vibes",
-        "Lora"
+        "Montserrat",
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/featured.ts)",
@@ -2608,7 +2625,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Thẻ thành viên và hộp quà vẽ lớn, ba quyền lợi và mã đăng ký trên nền hồng phấn.",
+      "description": "Ba quyền lợi đánh số bên trái, mã đăng ký trên mảng màu mận bên phải.",
       "fonts": [
         "Montserrat",
         "Playfair Display"
@@ -2645,11 +2662,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Năm ngôi sao lớn và lời mời đánh giá bên trái, mã QR trên mảng nâu đỏ bên phải.",
+      "description": "Câu hỏi chữ có chân thật lớn, năm sao nhỏ và mã QR trên mảng đỏ rượu.",
       "fonts": [
-        "Be Vietnam Pro",
         "Montserrat",
-        "Paytone One"
+        "Playfair Display"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/qr.ts)",
@@ -2683,14 +2699,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Băng ngang màu cam với ly nước, tô mì và mã QR gọi món ở bên phải.",
+      "description": "Băng ngang gồm ảnh món ăn, lời hướng dẫn ngắn và mã QR gọi món ở bên phải.",
       "fonts": [
-        "Paytone One",
-        "Quicksand"
+        "Montserrat",
+        "Playfair Display"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-burger-wide.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/qr.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "qr-gop-y-dich-vu-landscape",
@@ -2720,10 +2738,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Trang giấy kẻ viết tay với ba khuôn mặt cảm xúc và mã QR dán băng keo.",
+      "description": "Phiếu góp ý tối giản: câu hỏi lớn, ba mức hài lòng bằng chữ và mã QR.",
       "fonts": [
-        "Montserrat",
-        "Patrick Hand"
+        "Fraunces",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/qr.ts)",
@@ -2757,11 +2775,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Các bóng thoại vui trên nền xanh, mã QR lớn ở giữa để khách quan tâm trang.",
+      "description": "Nền xanh một màu, tiêu đề canh trái, mã QR lớn và ba bước đánh số.",
       "fonts": [
-        "Baloo 2",
-        "Be Vietnam Pro",
-        "Montserrat"
+        "Montserrat",
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/qr.ts)",
@@ -2794,9 +2811,8 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Mã QR mẫu, ba bước thanh toán đánh số lớn và điện thoại đang quét trên nền vàng.",
+      "description": "Bảng quầy thu ngân: tiêu đề trên dải vàng, mã QR mẫu và ba bước thanh toán.",
       "fonts": [
-        "Anton",
         "Be Vietnam Pro",
         "Montserrat"
       ],
@@ -2832,9 +2848,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Dải rộng nền tím đêm với ba thẻ mã QR cho trang tin, video ngắn và nhóm trò chuyện.",
+      "description": "Dải rộng nền trắng ngà chia ba cột mã QR cho trang tin, video ngắn và nhóm trò chuyện.",
       "fonts": [
-        "Dancing Script",
+        "Fraunces",
         "Montserrat"
       ],
       "photos": [],
@@ -2869,14 +2885,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bàn ăn nhìn từ trên với đĩa, dao nĩa và mã QR đặt giữa đĩa, nền xanh rêu.",
+      "description": "Ảnh món ăn phía trên, phía dưới là chữ thực đơn và mã QR trên nền xanh rêu.",
       "fonts": [
-        "Playfair Display",
-        "Quicksand"
+        "Montserrat",
+        "Playfair Display"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-burger-plate.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/qr.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "industry-bao-duong-xe-may-landscape",
@@ -2905,10 +2923,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Chiếc xe tay ga vẽ lớn trên sàn xưởng, bốn hạng mục bảo dưỡng và băng cảnh báo.",
+      "description": "Tiêu đề cao nén bên trái, bốn hạng mục bảo dưỡng đánh số bên phải, chân trang màu hổ phách.",
       "fonts": [
         "Be Vietnam Pro",
-        "Montserrat",
         "Oswald"
       ],
       "photos": [],
@@ -2942,7 +2959,7 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Toàn cảnh các tòa tháp bên sông lúc hoàng hôn, chữ lớn và lịch xem nhà mẫu.",
+      "description": "Dải siêu rộng: tên dự án chữ có chân, ba thông số căn hộ chia cột và số liên hệ.",
       "fonts": [
         "Montserrat",
         "Playfair Display"
@@ -2978,15 +2995,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Chú chó và mèo ngồi cạnh nhau, dấu chân rải quanh trên nền tím nhạt.",
+      "description": "Ảnh chú chó ngồi trên nền sáng, một câu lớn ở trên và ba dịch vụ ở chân trang.",
       "fonts": [
-        "Baloo 2",
-        "Montserrat",
-        "Patrick Hand"
+        "Be Vietnam Pro",
+        "Fraunces"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-dog-sitting.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "industry-khach-san-bien-landscape",
@@ -3016,16 +3034,16 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Hoàng hôn trên biển nhìn qua khung vòm cửa sổ, chữ viết tay và nút đặt phòng.",
+      "description": "Ảnh bãi biển chụp từ trên cao chiếm nửa phải, chữ có chân thoáng trên nền cát.",
       "fonts": [
-        "Dancing Script",
-        "Lora",
         "Montserrat",
         "Playfair Display"
       ],
-      "photos": [],
+      "photos": [
+        "cc0-beach-aerial.webp"
+      ],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
-      "license": "Original (Golden); no third-party artwork"
+      "license": "Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md"
     },
     {
       "id": "industry-lich-lop-gym-portrait",
@@ -3055,11 +3073,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Lịch sáu lớp trong ngày dạng bảng trên nền đen, vạch chéo vàng chanh và tạ đòn.",
+      "description": "Thời khóa biểu sáu lớp kẻ dòng trên nền đen, tiêu đề đặt trong mảng vàng chanh.",
       "fonts": [
         "Anton",
-        "Be Vietnam Pro",
-        "Montserrat"
+        "Be Vietnam Pro"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3093,10 +3110,9 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Heo đất và chồng đồng xu mọc mầm, giờ giao dịch trong hai ô lớn.",
+      "description": "Thông báo giờ giao dịch rõ ràng: tiêu đề lớn bên trái, hai khung giờ kẻ dòng bên phải.",
       "fonts": [
-        "Lora",
-        "Montserrat"
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3129,10 +3145,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Kệ thuốc, chai lọ và cối giã trên nền xanh lá, giờ mở cửa rõ ràng.",
+      "description": "Giờ đóng cửa cỡ rất lớn trên nền xanh lá đậm, ba dịch vụ kẻ dòng ở mảng sáng bên dưới.",
       "fonts": [
-        "Montserrat",
-        "Quicksand"
+        "Be Vietnam Pro",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3166,11 +3182,10 @@
       "is_featured": true,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Bác sĩ vẽ trên vòng tròn xanh ngọc, ba tiện ích và số đặt lịch khám.",
+      "description": "Tiêu đề chữ có chân bên trái, bảng giờ khám và số đặt lịch trên cột xanh ngọc đậm.",
       "fonts": [
-        "Be Vietnam Pro",
         "Lora",
-        "Montserrat"
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3204,10 +3219,11 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Giỏ rau củ đầy màu sắc bên phải băng ngang xanh đậm, chữ lớn bên trái.",
+      "description": "Dải ngang: câu tiêu đề bên trái, ba mặt hàng với giá cỡ lớn chia cột bên phải.",
       "fonts": [
         "Be Vietnam Pro",
-        "Paytone One"
+        "Fraunces",
+        "Oswald"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3240,11 +3256,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Máy giặt lồng ngang và bong bóng xà phòng, ba bước gửi đồ trên nền xanh nước.",
+      "description": "Câu tiêu đề chữ có chân, ba bước đánh số cỡ lớn và giá theo ký trên nền xanh nhạt.",
       "fonts": [
-        "Dancing Script",
-        "Montserrat",
-        "Quicksand"
+        "Fraunces",
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3278,11 +3293,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Các bóng thoại chào hỏi nhiều thứ tiếng xếp chồng trên nền san hô.",
+      "description": "Ba lời chào ba thứ tiếng xếp chồng cỡ lớn trên nền đỏ cam, thông tin khai giảng ở chân.",
       "fonts": [
-        "Be Vietnam Pro",
-        "Montserrat",
-        "Paytone One"
+        "Fraunces",
+        "Plus Jakarta Sans"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",
@@ -3316,11 +3330,10 @@
       "is_featured": false,
       "use_count": 0,
       "created_at": "2026-12-02T00:00:00Z",
-      "description": "Ngôi trường, mặt trời và các bé đeo cặp trên nền trời, thông tin tuyển sinh bên trái.",
+      "description": "Năm học cỡ khổng lồ làm trọng tâm, ba thông tin tuyển sinh chia cột ở chân trang.",
       "fonts": [
-        "Baloo 2",
-        "Montserrat",
-        "Quicksand"
+        "Fraunces",
+        "Montserrat"
       ],
       "photos": [],
       "source": "Original work made for Golden CMS (designs/industry.ts)",

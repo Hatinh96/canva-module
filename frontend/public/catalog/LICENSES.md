@@ -98,6 +98,8 @@ that CC0 / public domain does not cover trade marks or the rights of people show
 | `pd-burger-black.webp` | https://commons.wikimedia.org/wiki/File:Hamburger_(black_bg).jpg | Public domain |
 | `cc0-burger-plate.webp` | https://commons.wikimedia.org/wiki/File:Hamburger_with_blue_cheese,_guacamole,_and_other_toppings,_plus_French_fries_-_Massachusetts.jpg | CC0 |
 | `cc0-burger-wide.webp` | https://commons.wikimedia.org/wiki/File:Hamburger_tasty.jpg | CC0 |
+| `cc0-beach-aerial.webp` (Lance Asper; top cut off) | https://commons.wikimedia.org/wiki/File:Palm-fringed_beach_(Unsplash).jpg | CC0 (also read on the file page, 2026-12-03) |
+| `cc0-dog-sitting.webp` (Gabriel Jimenez) | https://commons.wikimedia.org/wiki/File:Top_Dog_(Unsplash).jpg | CC0 (also read on the file page, 2026-12-03) |
 
 One template also uses Doory's bundled starter photo `sale-bags.webp` ([People Girl](https://stocksnap.io/photo/people-girl-R33KBON2SV),
 Porapak Apichodilok, StockSnap, CC0-1.0; StockSnap's licence page https://stocksnap.io/license states that all its

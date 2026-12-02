@@ -49,7 +49,7 @@ export function writeManifest(templates) {
         fonts,
         photos,
         source: 'Original work made for Golden CMS (designs/' + t.file + '.ts)',
-        license: photos.length ? 'Layout and art: original (Golden); photos: CC0-1.0, see LICENSES.md' : 'Original (Golden); no third-party artwork',
+        license: photos.length ? 'Layout and art: original (Golden); photos: CC0 / public domain, see LICENSES.md' : 'Original (Golden); no third-party artwork',
       }
     })
   const categories = CATEGORIES.map(([slug, name, icon], sort_order) => ({ id: slug, slug, name, icon, sort_order, template_count: rows.filter((r) => r.category.slug === slug).length })).filter((c) => c.template_count > 0)
