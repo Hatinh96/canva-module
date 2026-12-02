@@ -75,7 +75,22 @@ export async function runExport(engine: EditorEngine, input: RunExportInput): Pr
   }
 }
 
+/**
+ * A host may take the exported files itself (to offer its own library beside the download). It gets the files and
+ * `download`, which saves them to the person's computer as the editor does on its own.
+ */
+export type ExportSink = (files: readonly ExportFile[], download: () => void) => void
+let exportSink: ExportSink | null = null
+export function setExportSink(sink: ExportSink | null): void {
+  exportSink = sink
+}
+
 export function downloadFiles(files: readonly ExportFile[]): void {
+  if (exportSink) exportSink(files, () => saveToDisk(files))
+  else saveToDisk(files)
+}
+
+function saveToDisk(files: readonly ExportFile[]): void {
   files.forEach((file, i) => {
     setTimeout(() => {
       const url = URL.createObjectURL(file.blob)

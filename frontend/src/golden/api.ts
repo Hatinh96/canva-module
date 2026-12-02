@@ -57,12 +57,12 @@ interface CmsWindow {
   __GOLDEN_CMS_CONFIG__?: { apiBaseUrl?: string }
 }
 
-function apiBase(): string {
+export function apiBase(): string {
   return ((window as unknown as CmsWindow).__GOLDEN_CMS_CONFIG__?.apiBaseUrl ?? '').replace(/\/+$/, '')
 }
 
 /** The organization and channel the CMS web has selected in this browser (the keys of `cms-organization.ts`). */
-function selectionHeaders(withChannel: boolean): Record<string, string> {
+export function selectionHeaders(withChannel: boolean): Record<string, string> {
   const headers: Record<string, string> = {}
   try {
     const organization = localStorage.getItem('golden-cms-organization-id')

@@ -50,3 +50,11 @@ body { background: var(--color-bg); color: var(--color-text); font-family: var(-
 
 .gd-credit { margin-top: 40px; font-size: 12px; color: var(--color-text-muted); }
 .gd-credit a { color: inherit; }
+.gd-veil { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: rgba(22, 22, 22, 0.45); }
+.gd-dialog { width: min(420px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-bg); color: var(--color-text); font: 14px var(--font-sans); }
+.gd-dialog h2 { margin: 0 0 10px; font: 600 15px var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-dialog p { margin: 0 0 10px; }
+.gd-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+.gd-actions button { height: 32px; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-bg); color: var(--color-text); font: 600 13px var(--font-sans); cursor: pointer; }
+.gd-actions button:disabled { opacity: 0.5; cursor: default; }
+.gd-actions .gd-primary { border-color: #1780ff; background: #1780ff; color: #fff; }

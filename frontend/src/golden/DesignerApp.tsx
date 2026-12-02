@@ -8,7 +8,10 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { EditorAdapter, EditorHandle } from '@/types/adapter'
 import type { DoryDocument } from '@/types/document'
 import { createBlankDocument } from '@/lib/document'
+import { setExportSink } from '@/editor/engine/export/exporter'
+import type { ExportFile } from '@/editor/engine/export/registry'
 import { createGoldenAdapter } from './adapter'
+import { libraryTakes, sendToLibrary } from './library'
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
 import './designer.css'
 
@@ -124,7 +127,12 @@ function Home({ open }: { open(id: string): void }) {
   }
 
   const full = designs !== null && max > 0 && designs.length >= max
-  const [custom, setCustom] = useState({ width: '1920', height: '1080' })
+  // "Thiết kế cho màn này" in the CMS opens the Designer with the screen's own resolution (`w`, `h`).
+  const [custom, setCustom] = useState(() => {
+    const asked = (name: string, otherwise: string) => (/^\d{3,5}$/.test(params.get(name) ?? '') ? (params.get(name) as string) : otherwise)
+    return { width: asked('w', '1920'), height: asked('h', '1080') }
+  })
+  const forScreen = params.has('w') && params.has('h')
   const side = (text: string) => (/^\d{1,5}$/.test(text.trim()) ? Number(text.trim()) : NaN)
   const customWidth = side(custom.width)
   const customHeight = side(custom.height)
@@ -154,7 +162,7 @@ function Home({ open }: { open(id: string): void }) {
             if (customOk) void start(customWidth, customHeight)
           }}
         >
-          <b>Tự nhập</b>
+          <b>{forScreen ? 'Cỡ của màn' : 'Tự nhập'}</b>
           <input aria-label="Rộng (px)" title="Rộng (px)" inputMode="numeric" maxLength={5} value={custom.width} onChange={(e) => setCustom({ ...custom, width: e.target.value })} />
           <span aria-hidden="true">×</span>
           <input aria-label="Cao (px)" title="Cao (px)" inputMode="numeric" maxLength={5} value={custom.height} onChange={(e) => setCustom({ ...custom, height: e.target.value })} />
@@ -270,8 +278,56 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
   )
 }
 
+/** Where the CMS keeps what this login makes: the staff's library, or an advertiser's own files. */
+const LIBRARY = advertiserId ? 'Tệp của tôi' : 'Kho tệp'
+
+/**
+ * After an export: the files go into the CMS library (ready to put on screens) or to the computer.
+ * The library takes PNG, JPG, WebP, MP4 and WebM; a PDF, SVG, GIF or ZIP can only be downloaded.
+ */
+function Exported({ files, download, close }: { files: readonly ExportFile[]; download(): void; close(): void }) {
+  const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done' } | { step: 'failed'; message: string }>({ step: 'ask' })
+  const fit = files.filter((file) => libraryTakes(file.blob))
+  async function send() {
+    try {
+      for (const [index, file] of fit.entries()) {
+        setState({ step: 'sending', done: index, fraction: 0 })
+        await sendToLibrary(advertiserId, file.blob, file.filename, (fraction) => setState({ step: 'sending', done: index, fraction }))
+      }
+      setState({ step: 'done' })
+    } catch (e) {
+      setState({ step: 'failed', message: messageOf(e) })
+    }
+  }
+  const busy = state.step === 'sending'
+  return (
+    <div className="gd-veil" role="presentation">
+      <div className="gd-dialog" role="dialog" aria-modal="true" aria-label="Tệp đã xuất">
+        <h2>{files.length === 1 ? files[0].filename : `${files.length} tệp đã xuất`}</h2>
+        {state.step === 'sending' && <p role="status">Đang lưu vào {LIBRARY}… {fit.length > 1 ? `${state.done + 1}/${fit.length} · ` : ''}{Math.round(state.fraction * 100)}%</p>}
+        {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}. Mở CMS để phát lên màn.</p>}
+        {state.step === 'failed' && <p className="gd-alert" role="alert">{state.message}</p>}
+        <div className="gd-actions">
+          {state.step !== 'done' && (
+            <button type="button" className="gd-primary" disabled={busy || fit.length === 0} title={fit.length === 0 ? `${LIBRARY} nhận PNG, JPG, WebP, MP4, WebM.` : fit.length < files.length ? `${fit.length}/${files.length} tệp hợp với ${LIBRARY}` : undefined} onClick={() => void send()}>
+              Lưu vào {LIBRARY}
+            </button>
+          )}
+          <button type="button" disabled={busy} onClick={download}>Tải về máy</button>
+          <button type="button" disabled={busy} onClick={close}>Đóng</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function DesignerApp() {
   const [id, setId] = useState(() => new URLSearchParams(location.search).get('id'))
+  const [exported, setExported] = useState<{ files: readonly ExportFile[]; download(): void } | null>(null)
+  useEffect(() => {
+    setExportSink((files, download) => setExported({ files, download }))
+    return () => setExportSink(null)
+  }, [])
   useEffect(() => {
     const onPop = () => setId(new URLSearchParams(location.search).get('id'))
     window.addEventListener('popstate', onPop)
@@ -281,5 +337,10 @@ export function DesignerApp() {
     history.pushState(null, '', address(next))
     setId(next)
   }
-  return id ? <Editor id={id} back={() => go(null)} /> : <Home open={go} />
+  return (
+    <>
+      {id ? <Editor id={id} back={() => go(null)} /> : <Home open={go} />}
+      {exported && <Exported files={exported.files} download={exported.download} close={() => setExported(null)} />}
+    </>
+  )
 }
