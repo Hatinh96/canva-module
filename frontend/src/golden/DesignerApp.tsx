@@ -1,0 +1,259 @@
+/**
+ * Golden CMS Designer: the shell around the editor. Two screens, chosen by the address:
+ *   /designer/                      the person's designs and the sizes to start from
+ *   /designer/?id=<design id>       the editor on one design
+ * `advertiser=<id>` (set by the CMS advertiser portal) keeps everything to that advertiser's own designs.
+ */
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import type { EditorAdapter, EditorHandle } from '@/types/adapter'
+import type { DoryDocument } from '@/types/document'
+import { createBlankDocument } from '@/lib/document'
+import { createGoldenAdapter } from './adapter'
+import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
+import './designer.css'
+
+const EditorApp = lazy(() => import('@/editor').then((m) => ({ default: m.EditorApp })))
+
+/** Sizes of the screens Golden CMS plays on, then the common social formats. */
+const SIZES: { label: string; hint: string; width: number; height: number }[] = [
+  { label: 'Màn ngang', hint: 'Full HD', width: 1920, height: 1080 },
+  { label: 'Màn dọc', hint: 'Full HD', width: 1080, height: 1920 },
+  { label: 'Màn ngang 4K', hint: 'UHD', width: 3840, height: 2160 },
+  { label: 'Màn dọc 4K', hint: 'UHD', width: 2160, height: 3840 },
+  { label: 'Vuông', hint: 'Mạng xã hội', width: 1080, height: 1080 },
+  { label: 'Dọc 4:5', hint: 'Mạng xã hội', width: 1080, height: 1350 },
+]
+
+const params = new URLSearchParams(location.search)
+const advertiserId = params.get('advertiser')
+const store: DesignStore = import.meta.env.DEV && params.has('mock') ? createMemoryStore(advertiserId) : createCmsStore(advertiserId)
+
+function address(id: string | null): string {
+  const next = new URLSearchParams(location.search)
+  if (id) next.set('id', id)
+  else next.delete('id')
+  const query = next.toString()
+  return location.pathname + (query ? `?${query}` : '')
+}
+
+const messageOf = (error: unknown) => (error instanceof Error ? error.message : 'Có lỗi xảy ra.')
+
+function Mark() {
+  return (
+    <span className="gd-mark" aria-label="Golden CMS Designer">
+      <i aria-hidden="true" />
+      <b>Designer</b>
+    </span>
+  )
+}
+
+function Thumb({ design }: { design: DesignSummary }) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    if (!design.hasThumbnail) return
+    let made: string | null = null
+    let gone = false
+    void store.thumbnail(design.id).then((picture) => {
+      if (gone) {
+        if (picture) URL.revokeObjectURL(picture)
+        return
+      }
+      made = picture
+      setUrl(picture)
+    })
+    return () => {
+      gone = true
+      if (made) URL.revokeObjectURL(made)
+    }
+  }, [design.id, design.hasThumbnail, design.revision])
+  return <span className="gd-thumb" style={{ aspectRatio: `${design.width} / ${design.height}` }}>{url && <img src={url} alt="" />}</span>
+}
+
+function Home({ open }: { open(id: string): void }) {
+  const [designs, setDesigns] = useState<DesignSummary[] | null>(null)
+  const [max, setMax] = useState(0)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  // Counts the reads: a delete asks for the list again.
+  const [read, setRead] = useState(0)
+  useEffect(() => {
+    let gone = false
+    store.list().then(
+      (answer) => {
+        if (gone) return
+        setDesigns(answer.designs)
+        setMax(answer.limits.maxDesigns)
+        setError('')
+      },
+      (e) => !gone && setError(messageOf(e)),
+    )
+    return () => {
+      gone = true
+    }
+  }, [read])
+
+  async function start(width: number, height: number) {
+    if (busy) return
+    setBusy(true)
+    try {
+      const made = await store.create({ title: '', document: createBlankDocument(width, height) })
+      open(made.design.id)
+    } catch (e) {
+      setError(messageOf(e))
+      setBusy(false)
+    }
+  }
+  async function remove(design: DesignSummary) {
+    if (busy || !window.confirm(`Xóa "${design.title}"? Không khôi phục được.`)) return
+    setBusy(true)
+    try {
+      await store.remove(design.id)
+      setRead((n) => n + 1)
+    } catch (e) {
+      setError(messageOf(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const full = designs !== null && max > 0 && designs.length >= max
+  return (
+    <main className="gd-home">
+      <header className="gd-head">
+        <Mark />
+        {designs !== null && max > 0 && <span className="gd-count" title={`Tối đa ${max} thiết kế`}>{designs.length}/{max}</span>}
+      </header>
+      {error && <p className="gd-alert" role="alert">{error}</p>}
+      <section aria-label="Tạo thiết kế">
+        <h2>Tạo mới</h2>
+        <div className="gd-sizes">
+          {SIZES.map((size) => (
+            <button key={size.label} type="button" disabled={busy || full} title={full ? 'Đã đủ số thiết kế: xóa bớt để tạo thêm.' : `${size.width} × ${size.height} px`} onClick={() => void start(size.width, size.height)}>
+              <span className="gd-shape" style={{ aspectRatio: `${size.width} / ${size.height}` }} aria-hidden="true" />
+              <b>{size.label}</b>
+              <small>{size.width} × {size.height}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+      <section aria-label="Thiết kế của tôi">
+        <h2>Thiết kế của tôi</h2>
+        {designs === null ? (
+          !error && <p className="gd-muted" role="status">Đang đọc…</p>
+        ) : designs.length === 0 ? (
+          <p className="gd-muted">Chưa có thiết kế.</p>
+        ) : (
+          <ul className="gd-grid">
+            {designs.map((design) => (
+              <li key={design.id}>
+                <button type="button" className="gd-card" title={`Mở ${design.title}`} onClick={() => open(design.id)}>
+                  <Thumb design={design} />
+                  <b>{design.title}</b>
+                  <small>{design.width} × {design.height}{design.pageCount > 1 ? ` · ${design.pageCount} trang` : ''}</small>
+                </button>
+                <button type="button" className="gd-remove" aria-label={`Xóa ${design.title}`} title="Xóa" disabled={busy} onClick={() => void remove(design)}>×</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <footer className="gd-credit">
+        Trình thiết kế dựa trên Doory by Siam, creator and maintainer of Doory, <a href="https://github.com/shaongitbd/doory" target="_blank" rel="noreferrer">https://github.com/shaongitbd/doory</a>
+      </footer>
+    </main>
+  )
+}
+
+function Editor({ id, back }: { id: string; back(): void }) {
+  // A reload after a conflict opens the stored design afresh: a new session, a new editor.
+  const [attempt, setAttempt] = useState(0)
+  return <Session key={`${id}:${attempt}`} id={id} back={back} reload={() => setAttempt((n) => n + 1)} />
+}
+
+function Session({ id, back, reload }: { id: string; back(): void; reload(): void }) {
+  const [loaded, setLoaded] = useState<{ document: DoryDocument; revision: number; adapter: EditorAdapter } | null>(null)
+  const [title, setTitle] = useState('')
+  const [error, setError] = useState('')
+  const editor = useRef<EditorHandle>(null)
+
+  useEffect(() => {
+    let gone = false
+    // The revision the CMS holds, moved on by every save of this session.
+    let revision = 0
+    store.get(id).then(
+      (answer) => {
+        if (gone) return
+        revision = answer.design.revision
+        setTitle(answer.design.title)
+        setLoaded({
+          document: answer.document,
+          revision,
+          adapter: createGoldenAdapter({ store, designId: id, getRevision: () => revision, onRevision: (next) => void (revision = next) }),
+        })
+      },
+      (e) => !gone && setError(e instanceof CmsError && e.status === 404 ? 'Không tìm thấy thiết kế này.' : messageOf(e)),
+    )
+    return () => {
+      gone = true
+    }
+  }, [id])
+
+  async function leave() {
+    // Nothing is lost on the way out: a change still waiting for the autosave is stored first.
+    try {
+      if (editor.current?.isDirty()) await editor.current.saveNow()
+    } catch {
+      if (!window.confirm('Chưa lưu được thay đổi cuối. Vẫn thoát?')) return
+    }
+    back()
+  }
+
+  if (error) {
+    return (
+      <main className="gd-home">
+        <header className="gd-head"><Mark /></header>
+        <p className="gd-alert" role="alert">{error}</p>
+        <p><button type="button" className="gd-link" onClick={back}>← Thiết kế của tôi</button></p>
+      </main>
+    )
+  }
+  if (!loaded) return <p className="gd-loading" role="status">Đang mở thiết kế…</p>
+  return (
+    <Suspense fallback={<p className="gd-loading" role="status">Đang mở trình thiết kế…</p>}>
+      <EditorApp
+        ref={editor}
+        document={loaded.document}
+        meta={{ id, title, mode: 'account', revision: loaded.revision }}
+        adapter={loaded.adapter}
+        onTitleChange={setTitle}
+        onConflictResolve={(choice) => {
+          if (choice === 'reload') reload()
+          else {
+            const current = editor.current?.getDocument()
+            if (current) void store.create({ title: `${title} (bản sao)`, document: current }).then((made) => location.assign(address(made.design.id)), (e) => setError(messageOf(e)))
+          }
+        }}
+        topBarStart={
+          <button type="button" className="gd-back" title="Thiết kế của tôi" onClick={() => void leave()}>
+            <Mark />
+          </button>
+        }
+      />
+    </Suspense>
+  )
+}
+
+export function DesignerApp() {
+  const [id, setId] = useState(() => new URLSearchParams(location.search).get('id'))
+  useEffect(() => {
+    const onPop = () => setId(new URLSearchParams(location.search).get('id'))
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+  const go = (next: string | null) => {
+    history.pushState(null, '', address(next))
+    setId(next)
+  }
+  return id ? <Editor id={id} back={() => go(null)} /> : <Home open={go} />
+}
