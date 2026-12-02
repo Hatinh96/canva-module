@@ -19,7 +19,10 @@ export async function startServer(port) {
   const react = (await import(pathToFileURL(need.resolve('@vitejs/plugin-react')).href)).default
   const catalog = join(app, 'public', 'catalog')
   if (!existsSync(join(catalog, 'fonts', 'index.json'))) throw new Error(`No font catalogue in ${catalog}`)
-  const fontIndex = readFileSync(join(catalog, 'fonts', 'index.json'), 'utf8').replace(/"url":\s*"fonts\//g, '"url":"/__catalog/fonts/')
+  const readFonts = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [])
+  const extra = readFonts(join(root, 'fonts', 'index.json'))
+  const shipped = readFonts(join(catalog, 'fonts', 'index.json')).filter((f) => !extra.some((e) => e.family === f.family))
+  const fontIndex = JSON.stringify([...shipped, ...extra]).replace(/"url":"fonts\//g, '"url":"/__catalog/fonts/')
   const send = (res, type, body) => {
     res.setHeader('content-type', type)
     res.end(body)
@@ -43,7 +46,8 @@ export async function startServer(port) {
           s.middlewares.use('/__catalog/fonts', (req, res, next) => {
             const name = (req.url ?? '').split('?')[0].replace(/^\//, '')
             if (!/^[a-z0-9-]+\/[a-z0-9-]+\.woff2$/.test(name)) return next()
-            send(res, 'font/woff2', readFileSync(join(catalog, 'fonts', name)))
+            const own = join(root, 'fonts', name)
+            send(res, 'font/woff2', readFileSync(existsSync(own) ? own : join(catalog, 'fonts', name)))
           })
           s.middlewares.use('/media/templates/photos', files(join(app, '..', 'backend', 'data', 'templates', 'photos'), /^[a-z0-9-]+\.webp$/, 'image/webp'))
           s.middlewares.use('/__documents', files(join(root, 'documents'), /^[a-z0-9-]+\.json$/, 'application/json'))

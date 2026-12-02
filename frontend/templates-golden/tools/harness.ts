@@ -28,7 +28,8 @@ async function main(): Promise<void> {
   })
   fonts.remember(catalog)
   for (const font of Object.values(FONTS)) {
-    for (let weight = Math.max(300, font.min); weight <= font.max; weight += 100) {
+    const listed: readonly number[] = font.weights ?? [300, 400, 500, 600, 700, 800, 900].filter((w) => w >= font.min && w <= font.max)
+    for (const weight of listed) {
       for (const style of font.italic ? ['normal', 'italic'] : ['normal']) {
         if (!(await fonts.load(font.family, weight, style, VIETNAMESE))) throw new Error(`Font ${font.family} ${weight} ${style} did not load`)
       }

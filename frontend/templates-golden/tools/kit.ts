@@ -434,7 +434,8 @@ export class PageBuilder {
   private makeText(o: TextOptions): { box: Textbox; widest: number } {
     const pick = FONTS[o.font]
     const weight = o.weight ?? (o.bold ? 700 : 400)
-    if (weight < pick.min || weight > pick.max) throw new Error(`${pick.family} has no weight ${weight}`)
+    const only: readonly number[] | null = pick.weights
+    if (weight < pick.min || weight > pick.max || (only && !only.includes(weight))) throw new Error(`${pick.family} has no weight ${weight}`)
     if (o.italic && !pick.italic) throw new Error(`${pick.family} has no italic face`)
     const shown = o.upper ? o.text.toUpperCase() : o.text
     const box = new Textbox(shown, {
