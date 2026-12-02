@@ -30,6 +30,9 @@ async function serve(input: RequestInfo | URL): Promise<Response> {
 
 const original = window.fetch
 
+/** Doory's five families and the sixteen of `templates-golden/fonts/`. */
+const FAMILIES = ['Anton', 'Baloo 2', 'Bangers', 'Be Vietnam Pro', 'Caveat', 'Charm', 'Dancing Script', 'Fraunces', 'Great Vibes', 'Inter', 'Lobster', 'Lora', 'Montserrat', 'Nunito', 'Oswald', 'Pacifico', 'Patrick Hand', 'Paytone One', 'Playfair Display', 'Plus Jakarta Sans', 'Quicksand']
+
 beforeAll(() => {
   window.fetch = vi.fn(serve) as typeof fetch
   installOfflineApi()
@@ -45,9 +48,13 @@ beforeEach(() => {
 describe('catalogue: elements', () => {
   it('lists the packs with a preview and a licence', async () => {
     const packs = await catalogElements.packs()
-    expect(packs.map((pack) => pack.slug)).toEqual(['basic-shapes', 'lines-dividers', 'frames-masks', 'arrows-callouts', 'backgrounds-patterns', 'frames-badges', 'dividers-borders', 'speech-bubbles', 'social-media', 'sale-promo', 'charts', 'doodle-accents'])
+    // The Golden sticker packs, then the open-licence packs, then Doory's.
+    const slugs = packs.map((pack) => pack.slug)
+    expect(slugs.slice(0, 8).every((slug) => slug.startsWith('golden-'))).toBe(true)
+    expect(slugs.slice(8, 11)).toEqual(['open-fluent-emoji', 'open-tabler-outline', 'open-phosphor-fill'])
+    expect(slugs.slice(11)).toEqual(['basic-shapes', 'lines-dividers', 'frames-masks', 'arrows-callouts', 'backgrounds-patterns', 'frames-badges', 'dividers-borders', 'speech-bubbles', 'social-media', 'sale-promo', 'charts', 'doodle-accents'])
     for (const pack of packs) {
-      expect(pack.license).toBe('CC0-1.0')
+      expect(pack.license).toBe(pack.slug.startsWith('golden-') ? 'LicenseRef-Golden-CMS' : pack.slug.startsWith('open-') ? 'MIT' : 'CC0-1.0')
       expect(pack.thumbnail_url).toMatch(/^http:\/\/localhost(:\d+)?\/catalog\/elements\/.+\.svg$/)
     }
     expect(packs.reduce((total, pack) => total + pack.element_count, 0)).toBe((await catalogElements.list({ page_size: 1 })).count)
@@ -63,7 +70,7 @@ describe('catalogue: elements', () => {
       expect(answer.results).toHaveLength(36)
       page += 1
     }
-    expect(seen.size).toBe(572)
+    expect(seen.size).toBe(1422) // 220 Golden, 630 open-licence, 572 Doory
     expect((await catalogElements.list({ page: 99 })).results).toEqual([])
   })
 
@@ -92,21 +99,23 @@ describe('catalogue: elements', () => {
 describe('catalogue: templates', () => {
   it('lists the categories that have templates', async () => {
     const categories = await catalogTemplates.categories()
-    expect(categories.reduce((total, category) => total + category.template_count, 0)).toBe(10)
+    expect(categories.reduce((total, category) => total + category.template_count, 0)).toBe(98)
     expect(categories.every((category) => category.template_count > 0)).toBe(true)
   })
 
   it('lists, filters and searches the templates', async () => {
-    const all = await catalogTemplates.list({ page_size: 24 })
-    expect(all.count).toBe(10)
+    const all = await catalogTemplates.list({ page_size: 100 })
+    expect(all.count).toBe(98) // 88 Golden, then Doory's 10
     expect(all.next).toBeNull()
-    expect(all.results.slice(0, 3).every((template) => template.is_featured)).toBe(true)
+    expect(all.results[0].is_featured).toBe(true)
+    const doory = ['modern-pitch-deck', 'serif-quote-card', 'bold-sale-announcement']
+    for (const slug of doory) expect(all.results.findIndex((template) => template.slug === slug)).toBeGreaterThanOrEqual(88)
     expect(all.results.every((template) => template.thumbnail_url?.endsWith(`/catalog/templates/thumbs/${template.slug}.webp`))).toBe(true)
     expect('description' in all.results[0]).toBe(false)
     expect((await catalogTemplates.list({ category: 'social-media' })).count).toBe(3)
-    expect((await catalogTemplates.list({ orientation: 'square' })).results.map((template) => template.slug).sort()).toEqual(['bold-sale-announcement', 'serif-quote-card'])
+    expect((await catalogTemplates.list({ orientation: 'square', page_size: 100 })).results.map((template) => template.slug)).toEqual(expect.arrayContaining(['bold-sale-announcement', 'serif-quote-card']))
     expect((await catalogTemplates.list({ q: 'pitch investor' })).results.map((template) => template.slug)).toEqual(['modern-pitch-deck'])
-    expect((await catalogTemplates.list({ page: 2, page_size: 6 })).results).toHaveLength(4)
+    expect((await catalogTemplates.list({ page: 17, page_size: 6 })).results).toHaveLength(2)
   })
 
   it('gives a template whose photos resolve to files of the catalogue', async () => {
@@ -129,7 +138,7 @@ describe('catalogue: templates', () => {
 describe('catalogue: fonts', () => {
   it('lists the bundled families with files that exist', async () => {
     const fonts = await catalogFonts.list({ page_size: 40 })
-    expect(fonts.results.map((font) => font.family).sort()).toEqual(['Caveat', 'Fraunces', 'Inter', 'Nunito', 'Plus Jakarta Sans'])
+    expect(fonts.results.map((font) => font.family).sort()).toEqual(FAMILIES)
     for (const font of fonts.results) {
       expect(font.variants.length).toBeGreaterThan(0)
       for (const variant of font.variants) {
@@ -142,8 +151,8 @@ describe('catalogue: fonts', () => {
 
   it('filters by name, category and script', async () => {
     expect((await catalogFonts.list({ q: 'inter' })).results.map((font) => font.family)).toEqual(['Inter'])
-    expect((await catalogFonts.list({ category: 'handwriting' })).results.map((font) => font.family)).toEqual(['Caveat'])
-    expect((await catalogFonts.list({ script: 'vietnamese' })).results.map((font) => font.family).sort()).toEqual(['Fraunces', 'Inter', 'Nunito', 'Plus Jakarta Sans'])
+    expect((await catalogFonts.list({ category: 'handwriting' })).results.map((font) => font.family).sort()).toEqual(['Caveat', 'Charm', 'Dancing Script', 'Great Vibes', 'Pacifico', 'Patrick Hand'])
+    expect((await catalogFonts.list({ script: 'vietnamese' })).results.map((font) => font.family).sort()).toEqual(FAMILIES.filter((family) => family !== 'Caveat'))
     expect((await catalogFonts.list({ script: 'thai' })).count).toBe(0)
   })
 })
@@ -164,7 +173,7 @@ describe("Doory's direct server calls, answered in the page", () => {
 
   it('answers the catalogue routes and an empty audio library', async () => {
     expect((await http.get<{ count: number }>('/elements/', { query: { kind: 'frame', page_size: 5 } })).count).toBe(69)
-    expect(await http.get<unknown[]>('/template-categories/')).toHaveLength(8)
+    expect(await http.get<unknown[]>('/template-categories/')).toHaveLength(20)
     expect((await http.get<{ slug: string }>('/templates/serif-quote-card/')).slug).toBe('serif-quote-card')
     await expect(http.get('/templates/nothing/')).rejects.toMatchObject({ status: 404 })
     expect((await http.get<{ features: { stock_photos: boolean } }>('/config/')).features.stock_photos).toBe(false)
