@@ -67,7 +67,10 @@ function selectionHeaders(withChannel: boolean): Record<string, string> {
   try {
     const organization = localStorage.getItem('golden-cms-organization-id')
     if (organization) headers['X-Golden-Organization-Id'] = organization
-    const channel = withChannel ? sessionStorage.getItem(`golden-cms-channel:${organization ?? ''}`) : null
+    // The CMS opens the Designer in a new tab and names the channel in the address; a tab opened by hand has only
+    // what this browser tab remembers.
+    const named = new URLSearchParams(location.search).get('channel')
+    const channel = !withChannel ? null : named && /^[0-9a-f-]{36}$/i.test(named) ? named : sessionStorage.getItem(`golden-cms-channel:${organization ?? ''}`)
     if (channel) headers['X-Golden-Channel-Id'] = channel
   } catch {
     /* storage blocked: the CMS answers for the login's only organization */

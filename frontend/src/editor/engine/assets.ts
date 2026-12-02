@@ -109,7 +109,11 @@ export class AssetManager {
   }
 }
 
-const MAX_INLINE_DATA_BYTES = 64 * 1024
+let MAX_INLINE_DATA_BYTES = 64 * 1024
+/** A host whose store takes larger inline pictures than Doory's server (64 KB) says so once, at start. */
+export function setMaxInlineDataBytes(bytes: number): void {
+  MAX_INLINE_DATA_BYTES = bytes
+}
 
 export class UnsaveableDocumentError extends Error {
   constructor(message: string) {

@@ -18,11 +18,17 @@ const EditorApp = lazy(() => import('@/editor').then((m) => ({ default: m.Editor
 const SIZES: { label: string; hint: string; width: number; height: number }[] = [
   { label: 'Màn ngang', hint: 'Full HD', width: 1920, height: 1080 },
   { label: 'Màn dọc', hint: 'Full HD', width: 1080, height: 1920 },
+  { label: 'Màn ngang 2K', hint: 'QHD', width: 2560, height: 1440 },
+  { label: 'Màn dọc 2K', hint: 'QHD', width: 1440, height: 2560 },
   { label: 'Màn ngang 4K', hint: 'UHD', width: 3840, height: 2160 },
   { label: 'Màn dọc 4K', hint: 'UHD', width: 2160, height: 3840 },
   { label: 'Vuông', hint: 'Mạng xã hội', width: 1080, height: 1080 },
   { label: 'Dọc 4:5', hint: 'Mạng xã hội', width: 1080, height: 1350 },
 ]
+
+/** A design is at least a thumbnail and at most an 8K screen on its long side. */
+const MIN_SIDE = 100
+const MAX_SIDE = 7680
 
 const params = new URLSearchParams(location.search)
 const advertiserId = params.get('advertiser')
@@ -118,6 +124,11 @@ function Home({ open }: { open(id: string): void }) {
   }
 
   const full = designs !== null && max > 0 && designs.length >= max
+  const [custom, setCustom] = useState({ width: '1920', height: '1080' })
+  const side = (text: string) => (/^\d{1,5}$/.test(text.trim()) ? Number(text.trim()) : NaN)
+  const customWidth = side(custom.width)
+  const customHeight = side(custom.height)
+  const customOk = [customWidth, customHeight].every((n) => n >= MIN_SIDE && n <= MAX_SIDE)
   return (
     <main className="gd-home">
       <header className="gd-head">
@@ -136,6 +147,21 @@ function Home({ open }: { open(id: string): void }) {
             </button>
           ))}
         </div>
+        <form
+          className="gd-custom"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (customOk) void start(customWidth, customHeight)
+          }}
+        >
+          <b>Tự nhập</b>
+          <input aria-label="Rộng (px)" title="Rộng (px)" inputMode="numeric" maxLength={5} value={custom.width} onChange={(e) => setCustom({ ...custom, width: e.target.value })} />
+          <span aria-hidden="true">×</span>
+          <input aria-label="Cao (px)" title="Cao (px)" inputMode="numeric" maxLength={5} value={custom.height} onChange={(e) => setCustom({ ...custom, height: e.target.value })} />
+          <span>px</span>
+          <button type="button" className="gd-swap" title="Đổi ngang ↔ dọc" aria-label="Đổi ngang và dọc" onClick={() => setCustom({ width: custom.height, height: custom.width })}>⇄</button>
+          <button type="submit" disabled={busy || full || !customOk} title={customOk ? 'Tạo thiết kế cỡ này' : `Mỗi cạnh từ ${MIN_SIDE} đến ${MAX_SIDE} px`}>Tạo</button>
+        </form>
       </section>
       <section aria-label="Thiết kế của tôi">
         <h2>Thiết kế của tôi</h2>
