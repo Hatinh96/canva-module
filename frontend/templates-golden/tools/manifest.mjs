@@ -22,6 +22,10 @@ const CATEGORIES = [
   ['school', 'Trường học', 'graduation-cap'],
   ['safety', 'An toàn', 'shield-alert'],
   ['finance', 'Giá và lãi suất', 'chart-line'],
+  ['wayfinding', 'Chỉ đường', 'signpost'],
+  ['leisure', 'Giải trí, du lịch', 'ticket'],
+  ['social', 'Mạng xã hội', 'share-2'],
+  ['community', 'Cộng đồng', 'users'],
 ]
 
 export function writeManifest(templates) {

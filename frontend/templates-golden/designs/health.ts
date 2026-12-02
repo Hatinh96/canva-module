@@ -42,10 +42,10 @@ const timetable: TemplateDesign = {
       const under = i % 2 === 1 ? band : paper
       if (i % 2 === 1) p.rect({ name: `Nền dòng ${i + 1}`, x: 140, y, w: 2280, h: 128, fill: band })
       p.text({ name: `Ngày ${i + 1}`, x: 190, y: y + 32, w: 440, text: day, font: 'jakarta', weight: 700, size: 52, color: ink, on: under, lines: 1 })
-      p.text({ name: `Bác sĩ sáng ${i + 1}`, x: 700, y: y + 18, w: 780, text: am, font: 'jakarta', weight: 600, size: 48, color: ink, on: under, lines: 1 })
-      p.text({ name: `Chuyên khoa sáng ${i + 1}`, x: 700, y: y + 78, w: 780, text: amField, font: 'inter', size: 34, color: grey, on: under, lines: 1 })
-      p.text({ name: `Bác sĩ chiều ${i + 1}`, x: 1580, y: y + (pmField ? 18 : 32), w: 780, text: pm, font: 'jakarta', weight: 600, size: 48, color: pmField ? ink : grey, on: under, lines: 1 })
-      if (pmField) p.text({ name: `Chuyên khoa chiều ${i + 1}`, x: 1580, y: y + 78, w: 780, text: pmField, font: 'inter', size: 34, color: grey, on: under, lines: 1 })
+      p.text({ name: `Bác sĩ sáng ${i + 1}`, x: 700, y: y + 14, w: 780, text: am, font: 'jakarta', weight: 600, size: 48, color: ink, on: under, lines: 1 })
+      p.text({ name: `Chuyên khoa sáng ${i + 1}`, x: 700, y: y + 75, w: 780, text: amField, font: 'inter', size: 40, color: grey, on: under, lines: 1 })
+      p.text({ name: `Bác sĩ chiều ${i + 1}`, x: 1580, y: y + (pmField ? 14 : 32), w: 780, text: pm, font: 'jakarta', weight: 600, size: 48, color: pmField ? ink : grey, on: under, lines: 1 })
+      if (pmField) p.text({ name: `Chuyên khoa chiều ${i + 1}`, x: 1580, y: y + 75, w: 780, text: pmField, font: 'inter', size: 40, color: grey, on: under, lines: 1 })
     })
     p.rect({ name: 'Kẻ cuối bảng', x: 140, y: 1264, w: 2280, h: 4, fill: ink })
 

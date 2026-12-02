@@ -202,7 +202,7 @@ const fees: TemplateDesign = {
       t(p, `Mức phí ${i + 1}`, 2000, y + 52, 440, fee, 'jakarta', 68, i === 0 ? teal : ink, white, { weight: 800, align: 'right' })
       rule(p, 940, y + 184, 1500, '#c9d0d3', 2)
     })
-    t(p, 'Thuế', 940, 1346, 1500, 'Mức phí đã gồm thuế giá trị gia tăng (nội dung mẫu)', 'inter', 36, grey, white)
+    t(p, 'Thuế', 940, 1346, 1500, 'Mức phí đã gồm thuế giá trị gia tăng (nội dung mẫu)', 'inter', 40, grey, white)
     return doc
   },
 }

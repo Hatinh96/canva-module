@@ -23,3 +23,17 @@ Gaps against the first 88 templates, and what was added for them:
 | Khuyến mãi (more) | golden hour, 12.12, last days, member price |
 
 Legal notices, medical advice and price figures are samples: whoever publishes them must check them.
+
+## Round 2 (2026-12-03)
+
+Sources (search summaries): https://wmich.edu/digital-accessibility/creating-accessible-content/digital-signage ,
+https://www.cityofcordova.net/wp-content/uploads/2025/10/Best-practicesTips-and-tricks-extended.pdf ,
+https://digitalsignage.com/digital_signage/docs/guides/content-design-best-practices ,
+https://www.crowntv-us.com/blog/digital-signage-examples/ , https://www.risevision.com/blog/101-digital-signage-content-ideas
+
+Design rules taken from them: one main message per screen, few words, large type; letter-height rules of thumb disagree,
+so the actual viewing distance must be checked on site. Menu boards are often three landscape screens side by side.
+
+Added topics: wayfinding; cinema, karaoke, tours, departures, hall events; two matching three-screen menu boards; more
+trades (dental, optics, gold shop, car showroom, property, electronics, bakery, bookshop); follow / livestream /
+review prompts; library, blood donation, clean-up day, charity collection.

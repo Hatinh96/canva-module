@@ -20,6 +20,10 @@ export const CATEGORIES = {
   school: 'Trường học',
   safety: 'An toàn',
   finance: 'Giá và lãi suất',
+  wayfinding: 'Chỉ đường',
+  leisure: 'Giải trí, du lịch',
+  social: 'Mạng xã hội',
+  community: 'Cộng đồng',
 } as const
 
 export type CategorySlug = keyof typeof CATEGORIES

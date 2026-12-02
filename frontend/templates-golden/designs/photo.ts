@@ -69,7 +69,7 @@ const lunch: TemplateDesign = {
     await p.photo({ name: 'Ảnh món', file: 'cc0-burger-plate.webp', x: 0, y: 0, w: 1560, h: 1440, focusX: 0.45 })
     p.text({ name: 'Tên quán', x: 1700, y: 150, w: 700, text: 'QUÁN NGÕ NHỎ', font: 'montserrat', weight: 600, size: 44, spacing: 260, color: '#8a4b23', on: paper, lines: 1 })
     p.text({ name: 'Tiêu đề', x: 1692, y: 320, w: 780, text: 'Suất\ntrưa\nno lâu', font: 'playfair', weight: 700, size: 208, color: ink, on: paper, lh: 1.02, lines: 3 })
-    p.text({ name: 'Thành phần', x: 1700, y: 1050, w: 780, text: 'Burger phô mai xanh, khoai chiên, sốt bơ', font: 'bevietnam', size: 36, color: '#5c5348', on: paper, lines: 1 })
+    p.text({ name: 'Thành phần', x: 1700, y: 1050, w: 780, text: 'Burger phô mai xanh, khoai chiên, sốt bơ', font: 'bevietnam', size: 38, color: '#5c5348', on: paper, lines: 1 })
     p.rect({ name: 'Vạch', x: 1700, y: 1150, w: 720, h: 3, fill: ink })
     p.text({ name: 'Giá', x: 1700, y: 1180, w: 400, text: '99K', font: 'montserrat', weight: 800, size: 130, color: ink, on: paper, lines: 1 })
     p.text({ name: 'Giờ', x: 2020, y: 1232, w: 400, text: '11:00 – 14:00', font: 'montserrat', weight: 500, size: 46, color: '#5c5348', on: paper, align: 'right', lines: 1 })
