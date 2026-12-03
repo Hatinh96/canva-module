@@ -8,10 +8,12 @@ describe('library videos', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('keeps library ids in the design, never an address that expires', () => {
-    const ref = clipRef({ id: ID, name: 'Khai trương.mp4', width: 1080, height: 1920, durationMs: 15046 })
+    const ref = clipRef({ id: ID, name: 'Khai trương.mp4', width: 1080, height: 1920, durationMs: 15046, bytes: 9_000_000 })
     expect(ref.url).toBe(`cms-video:${ID}`)
     expect(ref.video).toMatchObject({ status: 'ready', posterUrl: `cms-poster:${ID}`, audioUrl: `cms-video:${ID}`, durationMs: 15046 })
     expect([videoIdOf(ref.url), posterIdOf(ref.thumbUrl)]).toEqual([ID, ID])
+    // A file too large for the editor to decode its sound is placed silent rather than failing the export.
+    expect(clipRef({ id: ID, name: 'Dài.mp4', width: null, height: null, durationMs: null, bytes: 60_000_000 }).video?.audioUrl).toBe('')
     expect(videoIdOf('cms-video:../x')).toBeNull()
     expect(resolveLibraryVideoSrc(null, 'https://elsewhere.example/a.mp4')).toBeNull()
   })

@@ -6,7 +6,7 @@
  * server streams the file with byte ranges, so the editor's `<video>` seeks without downloading it all, and the
  * exporter reads its frames without a cross-origin taint. The library keeps no still of a video, so the poster is drawn
  * here from a frame of the clip. The clip's sound is read from the same file (`audioUrl`): the editor decodes its
- * audio track for the mix; a clip without one stays silent.
+ * audio track for the mix; a clip without one, or a file over 25 MB, stays silent.
  */
 import type { AssetRef, VideoService } from '@/types/adapter'
 import type { Page, StockVideoPage, VideoInfo } from '@/types/api'
@@ -21,6 +21,8 @@ const PAGE = 60
 const ADDRESS_MS = 12 * 60 * 60 * 1000
 /** Where in a clip its still is taken, ms (a first frame is often black). */
 const POSTER_AT_MS = 500
+/** The editor decodes a clip's sound from the whole file; past this (its audio limit, 25 MB) the clip is placed silent. */
+export const MAX_SOUND_FILE_BYTES = 25 * 1024 * 1024
 
 export interface LibraryVideo {
   id: string
@@ -63,7 +65,7 @@ async function call(advertiserId: string | null, path: string): Promise<Response
 }
 
 /** The editor's asset for one library video: ready at once (the library holds it as it plays on screens). */
-export function clipRef(file: Pick<LibraryVideo, 'id' | 'name' | 'width' | 'height' | 'durationMs'>): AssetRef {
+export function clipRef(file: Pick<LibraryVideo, 'id' | 'name' | 'width' | 'height' | 'durationMs' | 'bytes'>): AssetRef {
   const url = `${VIDEO_SCHEME}${file.id}`
   const poster = `${POSTER_SCHEME}${file.id}`
   return {
@@ -74,7 +76,7 @@ export function clipRef(file: Pick<LibraryVideo, 'id' | 'name' | 'width' | 'heig
     height: file.height ?? 1080,
     name: file.name,
     kind: 'video',
-    video: { status: 'ready', error: '', posterUrl: poster, audioUrl: url, durationMs: file.durationMs ?? 0, fps: 30, filmstrip: null },
+    video: { status: 'ready', error: '', posterUrl: poster, audioUrl: file.bytes > 0 && file.bytes <= MAX_SOUND_FILE_BYTES ? url : '', durationMs: file.durationMs ?? 0, fps: 30, filmstrip: null },
   }
 }
 
@@ -194,7 +196,7 @@ export function libraryVideos(advertiserId: string | null): VideoService {
       const type = file.type.split(';')[0]
       if (type !== 'video/mp4' && type !== 'video/webm') throw new CmsError(415, 'unsupported', 'Kho tệp nhận video MP4 hoặc WebM.')
       const [id, size] = await Promise.all([sendToLibrary(advertiserId, file, file.name, options?.onProgress), probe(file)])
-      const ref = clipRef({ id, name: file.name, width: size.width || null, height: size.height || null, durationMs: size.durationMs || null })
+      const ref = clipRef({ id, name: file.name, width: size.width || null, height: size.height || null, durationMs: size.durationMs || null, bytes: file.size })
       seen.set(id, ref)
       return ref
     },

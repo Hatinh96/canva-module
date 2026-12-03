@@ -222,6 +222,38 @@ describe('mixAudio', () => {
     expect(document.audioTracks ?? []).toHaveLength(0)
   })
 
+  it('leaves a clip silent when its sound cannot be read, but still stops for a track of the design', async () => {
+    class Buffer {
+      readonly channels: Float32Array[]
+      constructor(readonly options: { length: number; sampleRate: number; numberOfChannels: number }) {
+        this.channels = Array.from({ length: options.numberOfChannels }, () => new Float32Array(options.length))
+      }
+      get length(): number {
+        return this.options.length
+      }
+      get sampleRate(): number {
+        return this.options.sampleRate
+      }
+      copyToChannel(data: Float32Array, channel: number): void {
+        this.channels[channel].set(data)
+      }
+      getChannelData(channel: number): Float32Array {
+        return this.channels[channel]
+      }
+    }
+    vi.stubGlobal('AudioBuffer', Buffer)
+    vi.stubGlobal('OfflineAudioContext', undefined)
+    const load = vi.fn(async (t: Pick<AudioTrack, 'id'>) => {
+      if (t.id === 'video:mute') throw new Error('no sound track')
+      return pcm()
+    })
+    const clips = [track({ id: 'video:mute' }), track({ id: 'video:c1', startMs: 500, volume: 0.5 })]
+    const mix = await mixAudio(doc([]), [1000, 1000], 8000, { load, extraTracks: clips })
+    expect(mix.getChannelData(0)[100]).toBe(0) // only the silent clip plays here
+    expect(mix.getChannelData(0)[5000]).toBeCloseTo(0.25, 5)
+    await expect(mixAudio(doc([track({ id: 'song' })]), [1000, 1000], 8000, { load: async () => Promise.reject(new Error('no')) })).rejects.toThrow()
+  })
+
   it('reports progress up to one and mixes by plain arithmetic where there is no OfflineAudioContext', async () => {
     class Buffer {
       readonly channels: Float32Array[]

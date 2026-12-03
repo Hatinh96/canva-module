@@ -13,6 +13,7 @@ import { buildClock, MAX_CLOCK_MS } from './clock'
 import { isAudible, readTracks } from './model'
 import { type MixPlan, type Voice, planMix } from './plan'
 import { AudioLoadError, type SourceLoader, defaultSourceLoader } from './sources'
+import { isClipVoice } from '../clips/audio'
 
 /** Decoded sound in the shape both renderers read: what `AudioBuffer` offers, without being one. */
 export interface PcmSource {
@@ -197,7 +198,13 @@ async function loadSources(plan: MixPlan, options: MixOptions): Promise<Map<stri
   await Promise.all(
     wanted.map(async (track) => {
       if (options.signal?.aborted) throw new DOMException('Aborted', 'AbortError')
-      out.set(track.id, await (options.load ?? defaultSourceLoader)(track, options.signal))
+      try {
+        out.set(track.id, await (options.load ?? defaultSourceLoader)(track, options.signal))
+      } catch (error) {
+        // A video clip's own sound that cannot be read (no sound track, too large to decode) leaves the clip silent;
+        // the design's audio tracks still stop the mix when they fail.
+        if (!isClipVoice(track) || (error instanceof DOMException && error.name === 'AbortError')) throw error
+      }
       done += 1
       options.onProgress?.((done / wanted.length) * 0.8)
     }),
