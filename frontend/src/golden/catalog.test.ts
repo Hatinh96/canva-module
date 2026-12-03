@@ -99,23 +99,29 @@ describe('catalogue: elements', () => {
 describe('catalogue: templates', () => {
   it('lists the categories that have templates', async () => {
     const categories = await catalogTemplates.categories()
-    expect(categories.reduce((total, category) => total + category.template_count, 0)).toBe(98)
+    expect(categories.reduce((total, category) => total + category.template_count, 0)).toBe(206)
     expect(categories.every((category) => category.template_count > 0)).toBe(true)
   })
 
   it('lists, filters and searches the templates', async () => {
-    const all = await catalogTemplates.list({ page_size: 100 })
-    expect(all.count).toBe(98) // 88 Golden, then Doory's 10
-    expect(all.next).toBeNull()
+    const all = await catalogTemplates.list({ page_size: 100 }) // 100 is the most a page holds
+    expect(all.count).toBe(206) // 196 Golden, then Doory's 10
+    const slugs: string[] = []
+    for (let page = 1; ; page += 1) {
+      const answer = await catalogTemplates.list({ page, page_size: 100 })
+      slugs.push(...answer.results.map((template) => template.slug))
+      if (!answer.next) break
+    }
+    expect(new Set(slugs).size).toBe(206)
     expect(all.results[0].is_featured).toBe(true)
     const doory = ['modern-pitch-deck', 'serif-quote-card', 'bold-sale-announcement']
-    for (const slug of doory) expect(all.results.findIndex((template) => template.slug === slug)).toBeGreaterThanOrEqual(88)
+    for (const slug of doory) expect(slugs.indexOf(slug)).toBeGreaterThanOrEqual(196)
     expect(all.results.every((template) => template.thumbnail_url?.endsWith(`/catalog/templates/thumbs/${template.slug}.webp`))).toBe(true)
     expect('description' in all.results[0]).toBe(false)
     expect((await catalogTemplates.list({ category: 'social-media' })).count).toBe(3)
     expect((await catalogTemplates.list({ orientation: 'square', page_size: 100 })).results.map((template) => template.slug)).toEqual(expect.arrayContaining(['bold-sale-announcement', 'serif-quote-card']))
     expect((await catalogTemplates.list({ q: 'pitch investor' })).results.map((template) => template.slug)).toEqual(['modern-pitch-deck'])
-    expect((await catalogTemplates.list({ page: 17, page_size: 6 })).results).toHaveLength(2)
+    expect((await catalogTemplates.list({ page: 35, page_size: 6 })).results).toHaveLength(2)
   })
 
   it('gives a template whose photos resolve to files of the catalogue', async () => {
@@ -173,7 +179,7 @@ describe("Doory's direct server calls, answered in the page", () => {
 
   it('answers the catalogue routes and an empty audio library', async () => {
     expect((await http.get<{ count: number }>('/elements/', { query: { kind: 'frame', page_size: 5 } })).count).toBe(69)
-    expect(await http.get<unknown[]>('/template-categories/')).toHaveLength(20)
+    expect(await http.get<unknown[]>('/template-categories/')).toHaveLength(30)
     expect((await http.get<{ slug: string }>('/templates/serif-quote-card/')).slug).toBe('serif-quote-card')
     await expect(http.get('/templates/nothing/')).rejects.toMatchObject({ status: 404 })
     expect((await http.get<{ features: { stock_photos: boolean } }>('/config/')).features.stock_photos).toBe(false)

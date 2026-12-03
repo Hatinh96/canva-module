@@ -16,6 +16,16 @@ const CATEGORIES = [
   ['featured', 'Sản phẩm nổi bật', 'star'],
   ['qr', 'Quét mã QR', 'qr-code'],
   ['industry', 'Ngành nghề', 'building-2'],
+  ['office', 'Văn phòng', 'briefcase'],
+  ['residence', 'Chung cư, toà nhà', 'building'],
+  ['health', 'Y tế', 'heart-pulse'],
+  ['school', 'Trường học', 'graduation-cap'],
+  ['safety', 'An toàn', 'shield-alert'],
+  ['finance', 'Giá và lãi suất', 'chart-line'],
+  ['wayfinding', 'Chỉ đường', 'signpost'],
+  ['leisure', 'Giải trí, du lịch', 'ticket'],
+  ['social', 'Mạng xã hội', 'share-2'],
+  ['community', 'Cộng đồng', 'users'],
 ]
 
 export function writeManifest(templates) {

@@ -14,6 +14,16 @@ export const CATEGORIES = {
   featured: 'Sản phẩm nổi bật',
   qr: 'Quét mã QR',
   industry: 'Ngành nghề',
+  office: 'Văn phòng',
+  residence: 'Chung cư, toà nhà',
+  health: 'Y tế',
+  school: 'Trường học',
+  safety: 'An toàn',
+  finance: 'Giá và lãi suất',
+  wayfinding: 'Chỉ đường',
+  leisure: 'Giải trí, du lịch',
+  social: 'Mạng xã hội',
+  community: 'Cộng đồng',
 } as const
 
 export type CategorySlug = keyof typeof CATEGORIES
@@ -25,6 +35,9 @@ export const SIZES = {
   square: { width: 1080, height: 1080 },
   banner: { width: 1920, height: 540 },
   wide: { width: 3840, height: 1080 },
+  '2k-portrait': { width: 1440, height: 2560 },
+  '4k': { width: 3840, height: 2160 },
+  '4k-portrait': { width: 2160, height: 3840 },
 } as const
 
 export type SizeKey = keyof typeof SIZES
