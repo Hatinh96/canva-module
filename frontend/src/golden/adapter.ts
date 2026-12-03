@@ -102,6 +102,11 @@ export function createGoldenAdapter({ store, designId, getRevision, onRevision }
     },
     // A picture of the library is read through the CMS; the starter photos of a template are files of the catalogue.
     resolveSrc: async (src) => (await resolveLibrarySrc(store.advertiserId, src)) ?? resolveCatalogSrc(src),
+    // The CMS signs people in itself: no "sign up" card. Videos of Kho tệp are not in the Designer yet.
+    videoNote: {
+      title: 'Chưa thêm được video',
+      body: 'Video trong Kho tệp sẽ dùng được ở đây sau. Bây giờ thiết kế xuất ảnh; video vẫn phát lên màn từ Kho tệp.',
+    },
     services: {
       // The catalogues are static files shipped with the Designer (`catalog/`, see `catalog.ts`), not the CMS.
       fonts: catalogFonts,

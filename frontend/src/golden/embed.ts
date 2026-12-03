@@ -14,6 +14,8 @@ export type EmbedNews =
   | { dirty: boolean; busy: boolean; stuck: boolean }
   | { library: number }
   | { open: 'library' }
+  /** The files just saved into Kho tệp: `play` opens the CMS's send window with them, `program` a new playlist. */
+  | { open: 'play' | 'program'; assets: string[] }
 
 /** Inside the CMS page: asked for by the address and really inside a frame of the same origin. */
 export function isEmbedded(search: string = location.search): boolean {

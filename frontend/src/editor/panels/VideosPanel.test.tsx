@@ -93,6 +93,22 @@ describe('Videos tool', () => {
     expect(screen.getByTestId('videos-gate')).toHaveTextContent(t.clips.off.title)
   })
 
+  it('shows the host note, not a sign-up button, when the host signs people in itself', async () => {
+    const { engine: made, close } = await open(null)
+    engine = made
+    close()
+    ;(made.adapter as { videoNote?: { title: string; body: string } }).videoNote = { title: 'Chưa thêm được video', body: 'Sau.' }
+    await act(async () => {
+      render(
+        <EditorProvider engine={made} portalRoot={document.body}>
+          <VideosPanel close={() => undefined} />
+        </EditorProvider>,
+      )
+    })
+    expect(screen.getByTestId('videos-note')).toHaveTextContent('Chưa thêm được video')
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
   it('says so when the server takes no video', async () => {
     ;({ engine } = await open(fakeService({ info: vi.fn(async () => ({ ...INFO, enabled: false })) })))
     expect(await screen.findByTestId('videos-off')).toHaveTextContent(t.clips.off.server)

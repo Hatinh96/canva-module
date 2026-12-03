@@ -315,7 +315,7 @@ const LIBRARY = advertiserId ? 'Tệp của tôi' : 'Kho tệp'
  * The library takes PNG, JPG, WebP, MP4 and WebM; a PDF, SVG, GIF or ZIP can only be downloaded.
  */
 function Exported({ files, download, close }: { files: readonly ExportFile[]; download(): void; close(): void }) {
-  const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done' } | { step: 'failed'; message: string }>({ step: 'ask' })
+  const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done'; assets: string[] } | { step: 'failed'; message: string }>({ step: 'ask' })
   const fit = files.filter((file) => libraryTakes(file.blob))
   // With "Tất cả kênh" selected in the CMS the file still goes into one channel: the person picks it here.
   const [channels, setChannels] = useState<Channel[]>([])
@@ -335,11 +335,12 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
   const needChannel = channels.length > 0 && !channel
   async function send() {
     try {
+      const assets: string[] = []
       for (const [index, file] of fit.entries()) {
         setState({ step: 'sending', done: index, fraction: 0 })
-        await sendToLibrary(advertiserId, file.blob, libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null)
+        assets.push(await sendToLibrary(advertiserId, file.blob, libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null))
       }
-      setState({ step: 'done' })
+      setState({ step: 'done', assets })
       tell({ library: fit.length })
     } catch (e) {
       setState({ step: 'failed', message: messageOf(e) })
@@ -370,12 +371,23 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
               Lưu vào {LIBRARY}
             </button>
           )}
+          {/* Staff: the saved files go straight on to screens through the CMS's own send window, or into a new playlist. */}
+          {state.step === 'done' && embedded && !advertiserId && (
+            <>
+              <button type="button" className="gd-primary" title="Chọn màn rồi phát tệp vừa lưu" onClick={() => tell({ open: 'play', assets: state.assets })}>
+                Phát lên màn
+              </button>
+              <button type="button" title="Tạo danh sách phát có tệp vừa lưu" onClick={() => tell({ open: 'program', assets: state.assets })}>
+                Tạo danh sách phát
+              </button>
+            </>
+          )}
           {state.step === 'done' && embedded && (
-            <button type="button" className="gd-primary" onClick={() => tell({ open: 'library' })}>
+            <button type="button" className={advertiserId ? 'gd-primary' : undefined} onClick={() => tell({ open: 'library' })}>
               Mở {LIBRARY}
             </button>
           )}
-          <button type="button" disabled={busy} onClick={download}>Tải về máy</button>
+          {state.step !== 'done' && <button type="button" disabled={busy} onClick={download}>Tải về máy</button>}
           <button type="button" disabled={busy} onClick={close}>Đóng</button>
         </div>
       </div>

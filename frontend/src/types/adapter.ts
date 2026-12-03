@@ -290,6 +290,11 @@ export interface EditorAdapter {
   /** Guest-only portable backup of the editable project and its browser-owned files. */
   exportProject?: () => Promise<{ blob: Blob; filename: string }>
   services: EditorServices
+  /**
+   * Shown by the Videos tool when `services.video` is absent for a reason other than a guest login (an embedding host
+   * that signs people in itself and has no video source yet). Absent: the tool asks a guest to sign up.
+   */
+  videoNote?: { title: string; body: string }
   /** The design's live room; absent or `null` when real-time editing is not available (the editor saves over REST). */
   realtime?: RealtimeConnection | null
   /** The instance's default export file names (the download dialog starts there until the user picks). Simple without it. */

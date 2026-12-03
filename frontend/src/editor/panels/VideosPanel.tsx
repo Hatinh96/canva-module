@@ -19,6 +19,15 @@ import styles from './Videos.module.css'
 function VideoGate() {
   const editor = useEditor()
   const [busy, setBusy] = useState(false)
+  const note = editor.adapter.videoNote
+  if (note) {
+    return (
+      <div className={styles.gate} data-testid="videos-note">
+        <strong>{note.title}</strong>
+        <span>{note.body}</span>
+      </div>
+    )
+  }
   const signUp = async (): Promise<void> => {
     setBusy(true)
     try {
