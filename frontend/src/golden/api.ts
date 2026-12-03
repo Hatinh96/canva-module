@@ -4,6 +4,7 @@
  * person is whoever is signed in to the CMS in this browser (the CMS session cookie, same origin).
  */
 import type { DoryDocument } from '@/types/document'
+import { type BrandStore, createCmsBrand, createMemoryBrand } from './brand'
 
 export interface DesignSummary {
   id: string
@@ -44,6 +45,8 @@ export class CmsError extends Error {
 export interface DesignStore {
   /** Set for an advertiser's login: the advertiser new designs are made for. */
   readonly advertiserId: string | null
+  /** The brand kits of the same owner (`brand.ts`). */
+  readonly brand: BrandStore
   list(): Promise<DesignList>
   get(id: string): Promise<{ design: DesignSummary; document: DoryDocument }>
   create(input: DesignInput): Promise<{ design: DesignSummary; document: DoryDocument }>
@@ -115,6 +118,7 @@ export function createCmsStore(advertiserId: string | null): DesignStore {
 
   return {
     advertiserId,
+    brand: createCmsBrand(advertiserId),
     list: () => json<DesignList>('GET', root),
     get: (id) => json('GET', `${root}/${encodeURIComponent(id)}`),
     create: (input) => json('POST', root, { ...input, ...(advertiserId ? { advertiserId } : {}), idempotencyKey: key() }),
@@ -162,6 +166,7 @@ export function createMemoryStore(advertiserId: string | null): DesignStore {
   }
   return {
     advertiserId,
+    brand: createMemoryBrand(),
     async list() {
       return { designs: [...rows.values()].map((r) => r.design).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), limits: { maxDesigns: advertiserId ? 50 : 500, maxDocumentBytes: 1_500_000 } }
     },

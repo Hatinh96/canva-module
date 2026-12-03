@@ -118,7 +118,8 @@ export function createGoldenAdapter({ store, designId, getRevision, onRevision }
       },
       // Videos are the library's clips (Kho tệp; an advertiser's Tệp của tôi), streamed from this origin.
       video: libraryVideos(store.advertiserId),
-      brand: null,
+      // The brand kits of the organization (or of the advertiser), kept by the CMS (`brand.ts`).
+      brand: store.brand,
       stock: null,
       versions: null,
     },
