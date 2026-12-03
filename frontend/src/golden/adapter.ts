@@ -11,6 +11,7 @@ import { installOfflineApi } from './offline'
 import { setMaxInlineDataBytes } from '@/editor/engine/assets'
 import { libraryTakes, sendToLibrary } from './library'
 import { listLibraryPictures, mediaSrc, resolveLibrarySrc } from './media'
+import { libraryVideos, resolveLibraryVideoSrc } from './videos'
 
 // The parts of the editor that ask Doory's server directly are answered in the page (see `offline.ts`).
 installOfflineApi()
@@ -101,12 +102,7 @@ export function createGoldenAdapter({ store, designId, getRevision, onRevision }
       }
     },
     // A picture of the library is read through the CMS; the starter photos of a template are files of the catalogue.
-    resolveSrc: async (src) => (await resolveLibrarySrc(store.advertiserId, src)) ?? resolveCatalogSrc(src),
-    // The CMS signs people in itself: no "sign up" card. Videos of Kho tệp are not in the Designer yet.
-    videoNote: {
-      title: 'Chưa thêm được video',
-      body: 'Video trong Kho tệp sẽ dùng được ở đây sau. Bây giờ thiết kế xuất ảnh; video vẫn phát lên màn từ Kho tệp.',
-    },
+    resolveSrc: async (src) => (await resolveLibrarySrc(store.advertiserId, src)) ?? (await resolveLibraryVideoSrc(store.advertiserId, src)) ?? resolveCatalogSrc(src),
     services: {
       // The catalogues are static files shipped with the Designer (`catalog/`, see `catalog.ts`), not the CMS.
       fonts: catalogFonts,
@@ -120,6 +116,8 @@ export function createGoldenAdapter({ store, designId, getRevision, onRevision }
         },
         canRemove: false,
       },
+      // Videos are the library's clips (Kho tệp; an advertiser's Tệp của tôi), streamed from this origin.
+      video: libraryVideos(store.advertiserId),
       brand: null,
       stock: null,
       versions: null,
