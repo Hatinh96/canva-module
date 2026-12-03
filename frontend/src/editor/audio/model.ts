@@ -8,6 +8,7 @@
  */
 import { uuid } from '@/lib/uuid'
 import type { AudioScope, AudioTrack, AudioTrackKind, DoryDocument, TrackCredit } from '@/types/document'
+import { isLibrarySrc } from '../librarySources'
 
 export const MAX_TRACKS = 32
 export const MAX_NAME_LENGTH = 200
@@ -66,7 +67,7 @@ export function isPlayableSrc(src: unknown): src is string {
   if (typeof src !== 'string' || src.length === 0 || src.length > MAX_SRC_LENGTH) return false
   if (src.startsWith('https://')) return src.length > 8
   if (src.startsWith('/')) return !src.startsWith('//')
-  return /^idb:\/\/[0-9a-f-]{36}$/i.test(src)
+  return /^idb:\/\/[0-9a-f-]{36}$/i.test(src) || isLibrarySrc(src)
 }
 
 export function normalizeScope(raw: unknown): AudioScope {
