@@ -12,9 +12,12 @@ import type { AssetRef, VideoService } from '@/types/adapter'
 import type { Page, StockVideoPage, VideoInfo } from '@/types/api'
 import { CmsError, apiBase, selectionHeaders } from './api'
 import { sendToLibrary } from './library'
+import { acceptClipScheme } from '@/editor/clips/model'
 
 export const VIDEO_SCHEME = 'cms-video:'
 export const POSTER_SCHEME = 'cms-poster:'
+// A clip of the library is kept by id; the editor asks `resolveLibraryVideoSrc` for its address.
+acceptClipScheme(VIDEO_SCHEME)
 /** What the CMS answers per page of `GET /v1/designs/media?kind=video`. */
 const PAGE = 60
 /** A signed address lasts a day; it is asked again well before. */

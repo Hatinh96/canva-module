@@ -69,7 +69,9 @@ export function SizePicker({ selectedId, onSelect, onConfirm, custom, startWithC
   }, [sections, entry])
   const searching = query.trim() !== ''
   const customShown = entry === CUSTOM && !searching
-  useEffect(() => onCustomChange?.(customShown), [customShown, onCustomChange])
+  useEffect(() => {
+    onCustomChange?.(customShown)
+  }, [customShown, onCustomChange])
   const blocks: PickerBlock[] = useMemo(() => {
     if (searching) return searchBlocks(catalogue, query)
     if (entry === MINE) return [{ key: MINE, title: null, presets: mine }]

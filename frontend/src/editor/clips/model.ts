@@ -88,10 +88,26 @@ const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.is
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v))
 const wholeMs = (v: unknown, lo: number, hi: number, fallback: number): number => (isNumber(v) ? Math.round(clamp(v, lo, hi)) : fallback)
 
-/** A same-site path or an https address (never `blob:`, `data:` or another scheme). */
+/** Schemes of a host's own library (`cms-video:<id>`): the editor reads them only through `EditorAdapter.resolveSrc`. */
+const librarySchemes = new Set<string>()
+
+/**
+ * Lets clips name videos of the host's library by id (`scheme` + an id of letters, digits, `.`, `_`, `-`). The host's
+ * `resolveSrc` turns each into an address when the clip is shown or exported, so the design never holds one that expires.
+ */
+export function acceptClipScheme(scheme: string): void {
+  if (/^[a-z][a-z0-9-]*:$/.test(scheme) && !['http:', 'https:', 'blob:', 'data:', 'file:', 'javascript:'].includes(scheme)) librarySchemes.add(scheme)
+}
+
+function librarySrc(v: string): boolean {
+  const colon = v.indexOf(':')
+  return colon > 0 && librarySchemes.has(v.slice(0, colon + 1)) && /^[A-Za-z0-9._-]{1,200}$/.test(v.slice(colon + 1))
+}
+
+/** A same-site path, an https address or a library id the host accepted (never `blob:`, `data:` or another scheme). */
 function playableSrc(v: unknown): string {
   if (typeof v !== 'string' || v.length === 0 || v.length > 2048) return ''
-  if (v.startsWith('https://')) return v
+  if (v.startsWith('https://') || librarySrc(v)) return v
   return v.startsWith('/') && !v.startsWith('//') ? v : ''
 }
 

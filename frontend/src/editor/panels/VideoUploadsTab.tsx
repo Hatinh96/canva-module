@@ -195,7 +195,7 @@ export function VideoUploadsTab({ close, service, info }: PanelProps & { service
           </p>
           <div className={styles.grid}>
             {clips.map((clip) => (
-              <ClipTile key={clip.id} clip={clip} onPick={() => place(clip)} onRemove={() => void remove(clip)} />
+              <ClipTile key={clip.id} clip={clip} onPick={() => place(clip)} onRemove={editor.adapter.services.assets.canRemove !== false ? () => void remove(clip) : undefined} />
             ))}
           </div>
         </>

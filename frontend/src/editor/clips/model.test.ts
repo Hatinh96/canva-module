@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { AssetRef } from '@/types/adapter'
-import { clipEndMs, clipLengthMs, clipPropsFromAsset, clipShownAt, clipTimeAt, isClip, pageClipTiming, readClip } from './model'
+import { clipEndMs, clipLengthMs, clipPropsFromAsset, clipShownAt, clipTimeAt, acceptClipScheme, isClip, pageClipTiming, readClip } from './model'
 
 const clipObject = (extra: Record<string, unknown> = {}) => ({ id: 'c', type: 'image', src: '/media/p.webp', videoSrc: '/media/c.mp4', videoDurationMs: 10_000, ...extra })
 
@@ -29,6 +29,15 @@ describe('reading a clip', () => {
   it('refuses sources a browser must not load', () => {
     for (const videoSrc of ['blob:x', 'data:video/mp4;base64,AA', 'javascript:x', '//evil.example/c.mp4']) expect(readClip(clipObject({ videoSrc }))).toBeNull()
     expect(readClip(clipObject({ videoAudioSrc: 'blob:x' }))?.audioSrc).toBe('')
+  })
+
+  it('takes a library id only for a scheme the host accepted, and never a path or a browser scheme', () => {
+    expect(readClip(clipObject({ videoSrc: 'lib-clip:01a2' }))).toBeNull()
+    acceptClipScheme('lib-clip:')
+    acceptClipScheme('javascript:')
+    const clip = readClip(clipObject({ videoSrc: 'lib-clip:01a2-b', videoAudioSrc: 'lib-clip:01a2-b' }))
+    expect([clip?.src, clip?.audioSrc]).toEqual(['lib-clip:01a2-b', 'lib-clip:01a2-b'])
+    for (const videoSrc of ['lib-clip:../x', 'lib-clip:a/b', 'lib-clip:', 'javascript:x']) expect(readClip(clipObject({ videoSrc }))).toBeNull()
   })
 })
 
