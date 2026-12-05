@@ -85,6 +85,16 @@ export function wallTilesOn(page: Page, columns: number, rows: number, gap = 0):
   }))
 }
 
+/** Các dải khe viền trên trang (phần của trang, 0..1): dải dọc giữa hai cột rồi dải ngang giữa hai hàng. */
+export function wallGaps(page: Page, columns: number, rows: number, gap = 0): PageRegion[] {
+  if (!(gap > 0)) return []
+  const { tileWidth, tileHeight, gapPx } = wallMetrics(page, columns, rows, gap)
+  const strips: PageRegion[] = []
+  for (let c = 1; c < columns; c++) strips.push({ x: (c * (tileWidth + gapPx) - gapPx) / page.width, y: 0, w: gapPx / page.width, h: 1 })
+  for (let r = 1; r < rows; r++) strips.push({ x: 0, y: (r * (tileHeight + gapPx) - gapPx) / page.height, w: 1, h: gapPx / page.height })
+  return strips
+}
+
 /** Cỡ một ô trên trang, theo điểm ảnh. */
 export function tileSize(page: Page, columns: number, rows: number, gap = 0): { width: number; height: number } {
   const { tileWidth, tileHeight } = wallMetrics(page, columns, rows, gap)

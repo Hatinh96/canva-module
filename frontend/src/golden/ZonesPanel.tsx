@@ -14,7 +14,7 @@ import { defaultVideoOptions } from '@/editor/engine/export/video/options'
 import { asDory } from '@/editor/engine/objects/dory'
 import { createPlaceholder } from '@/editor/engine/objects/factories'
 import ed from '@/editor/chrome/ed.module.css'
-import { WALL_GRIDS, WALL_MAX_COLUMNS, WALL_MAX_ROWS, WALL_MAX_TILES, announceWallExport, WALL_MAX_GAP, isWallGrid, tileFitsScreen, wallMetrics, wallPageSize, wallTileOutput, wallTileResolution, wallTiles, wallTilesOn } from './wall'
+import { WALL_GRIDS, WALL_MAX_COLUMNS, WALL_MAX_ROWS, WALL_MAX_TILES, announceWallExport, WALL_MAX_GAP, isWallGrid, tileFitsScreen, wallMetrics, wallPageSize, wallTileOutput, wallTileResolution, wallGaps, wallTiles, wallTilesOn } from './wall'
 import { ZONE_LAYOUTS, zoneFrames, type ZoneLayout } from './zones'
 
 const HISTORY = 'Chia vùng'
@@ -30,6 +30,7 @@ function Thumb({ layout }: { layout: ZoneLayout }) {
 }
 
 const ROW: React.CSSProperties = { width: '100%', flexDirection: 'row', justifyContent: 'center' }
+const HATCH = 'repeating-linear-gradient(45deg, rgba(3,41,96,0.75) 0 4px, rgba(255,255,255,0.55) 4px 8px)'
 const PICKED: React.CSSProperties = { borderColor: '#1780ff', boxShadow: 'inset 0 0 0 1px #1780ff', color: '#1780ff' }
 
 /**
@@ -70,9 +71,13 @@ function WallOverlay({ pageId, columns, rows, gap }: { pageId: string; columns: 
   }, [editor, pageId, columns, rows])
   return createPortal(
     <div ref={clipRef} hidden aria-hidden="true" data-testid="wall-overlay" style={{ position: 'fixed', overflow: 'hidden', pointerEvents: 'none', zIndex: 5 }}>
-      <div ref={frameRef} style={{ position: 'absolute', outline: '2px solid #1780ff', background: gap > 0 ? 'repeating-linear-gradient(45deg, rgba(3,41,96,0.55) 0 6px, rgba(3,41,96,0.25) 6px 12px)' : undefined }}>
+      <div ref={frameRef} style={{ position: 'absolute', outline: '2px solid #1780ff' }}>
+        {gap > 0 &&
+          wallGaps(size, columns, rows, gap).map((g, i) => (
+            <div key={`gap-${i}`} data-testid="wall-gap" style={{ position: 'absolute', left: `${g.x * 100}%`, top: `${g.y * 100}%`, width: `${g.w * 100}%`, height: `${g.h * 100}%`, background: HATCH }} />
+          ))}
         {wallTilesOn(size, columns, rows, gap).map((t) => (
-          <div key={t.number} style={{ position: 'absolute', left: `${t.region.x * 100}%`, top: `${t.region.y * 100}%`, width: `${t.region.w * 100}%`, height: `${t.region.h * 100}%`, boxSizing: 'border-box', border: '1px dashed #1780ff', background: gap > 0 ? 'transparent' : undefined, backdropFilter: undefined }}>
+          <div key={t.number} style={{ position: 'absolute', left: `${t.region.x * 100}%`, top: `${t.region.y * 100}%`, width: `${t.region.w * 100}%`, height: `${t.region.h * 100}%`, boxSizing: 'border-box', border: '1px dashed #1780ff' }}>
             <span style={{ position: 'absolute', left: 6, top: 6, minWidth: '1.6em', padding: '0 0.35em', lineHeight: 1.6, textAlign: 'center', fontWeight: 600, color: '#fff', background: '#032960', borderRadius: 2, opacity: 0.9 }}>{t.number}</span>
           </div>
         ))}

@@ -102,4 +102,17 @@ describe('bù viền màn', () => {
     expect(wallPageSize({ width: 2160, height: 1920 }, 2, 1, 0.03)).toEqual({ width: 2 * 1080 + 32, height: 1920 })
     expect(wallPageSize({ width: 3840, height: 1080 }, 2, 1, 0.02)).toEqual({ width: 2 * 1920 + 38, height: 1080 })
   })
+
+  it('dải khe nằm đúng giữa hai ô kề nhau', async () => {
+    const { wallGaps, wallTilesOn } = await import('./wall')
+    const page = { width: 5798, height: 2179 }
+    const tiles = wallTilesOn(page, 3, 2, 0.01)
+    const gaps = wallGaps(page, 3, 2, 0.01)
+    expect(gaps).toHaveLength(3)
+    expect(gaps[0].x).toBeCloseTo(tiles[0].region.x + tiles[0].region.w, 9)
+    expect(gaps[0].x + gaps[0].w).toBeCloseTo(tiles[1].region.x, 9)
+    expect(gaps[2].y).toBeCloseTo(tiles[0].region.y + tiles[0].region.h, 9)
+    expect(gaps[2].y + gaps[2].h).toBeCloseTo(tiles[3].region.y, 9)
+    expect(wallGaps(page, 3, 2, 0)).toEqual([])
+  })
 })
