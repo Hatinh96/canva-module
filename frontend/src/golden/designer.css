@@ -16,9 +16,13 @@ html.gd-blend, html.gd-blend body { background: transparent; }
 html.gd-blend { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent) transparent; }
 html.gd-blend .gd-home { padding-top: 0; }
 .gd-head { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; padding: 18px 0 6px; }
-/* Colour behind the search: a mist that fades into the page on every side, never a box with an edge. */
-.gd-head::after { content: ""; position: absolute; z-index: -1; inset: 0 0 -130px; pointer-events: none;
-  background: radial-gradient(closest-side ellipse at 24% 42%, color-mix(in srgb, #0aa5b5 30%, transparent), transparent), radial-gradient(closest-side ellipse at 52% 40%, color-mix(in srgb, #1780ff 30%, transparent), transparent), radial-gradient(closest-side ellipse at 78% 42%, color-mix(in srgb, #e0457b 20%, transparent), transparent); }
+/* Colour behind the search: a mist, never a box. The two masks bring it to nothing at all four edges of its box,
+   so no line shows where the frame meets the CMS page. */
+.gd-head::after { content: ""; position: absolute; z-index: -1; inset: 0 0 -150px; pointer-events: none;
+  background: radial-gradient(ellipse 34% 60% at 24% 50%, color-mix(in srgb, #0aa5b5 30%, transparent), transparent), radial-gradient(ellipse 38% 64% at 52% 48%, color-mix(in srgb, #1780ff 30%, transparent), transparent), radial-gradient(ellipse 30% 60% at 80% 50%, color-mix(in srgb, #e0457b 20%, transparent), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 42%, #000 52%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 42%, #000 52%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
 .gd-head::before { content: ""; flex: 1; }
 .gd-head .gd-title { position: absolute; }
 .gd-count { flex: 1; text-align: right; font-size: 13px; color: var(--color-text-muted); white-space: nowrap; }
