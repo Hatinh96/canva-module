@@ -7,6 +7,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { EditorAdapter, EditorHandle } from '@/types/adapter'
 import type { DoryDocument } from '@/types/document'
+import type { TemplateCategory, TemplateSummary } from '@/types/api'
+import { migrateDocument } from '@/editor/engine/migrations'
 import { createBlankDocument } from '@/lib/document'
 import { setExportSink } from '@/editor/engine/export/exporter'
 import type { ExportFile } from '@/editor/engine/export/registry'
@@ -14,6 +16,8 @@ import { createGoldenAdapter } from './adapter'
 import { channelsToChoose, libraryTakes, sendToLibrary, type Channel } from './library'
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
 import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
+import { catalogTemplates } from './catalog'
+import { ago, copyTitle, findDesigns, newestFirst } from './home'
 import './designer.css'
 
 // Bảng riêng của Golden (Bố cục vùng) đăng ký sau các bảng có sẵn, cùng lúc trình biên tập được nạp.
@@ -76,7 +80,112 @@ function Thumb({ design }: { design: DesignSummary }) {
       if (made) URL.revokeObjectURL(made)
     }
   }, [design.id, design.hasThumbnail, design.revision])
-  return <span className="gd-thumb" style={{ aspectRatio: `${design.width} / ${design.height}` }}>{url && <img src={url} alt="" />}</span>
+  return <span className="gd-thumb">{url && <img src={url} alt="" />}</span>
+}
+
+/** The largest picture the CMS keeps for a design (the column's check). */
+const MAX_THUMBNAIL = 300_000
+
+/** A picture at an address as base64 (what `create` takes), or nothing when it cannot be read or is too large. */
+async function base64Of(url: string): Promise<string | undefined> {
+  try {
+    const response = await fetch(url)
+    if (!response.ok) return undefined
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    if (bytes.length === 0 || bytes.length > MAX_THUMBNAIL) return undefined
+    let text = ''
+    for (let at = 0; at < bytes.length; at += 0x8000) text += String.fromCharCode(...bytes.subarray(at, at + 0x8000))
+    return btoa(text)
+  } catch {
+    return undefined
+  }
+}
+
+/** The picture of a design as base64, or nothing when it has none. */
+async function thumbnailOf(id: string): Promise<string | undefined> {
+  const url = await store.thumbnail(id)
+  if (!url) return undefined
+  try {
+    return await base64Of(url)
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+
+const ORIENTATIONS: { value: '' | 'landscape' | 'portrait' | 'square'; label: string }[] = [
+  { value: '', label: 'Tất cả' },
+  { value: 'landscape', label: 'Ngang' },
+  { value: 'portrait', label: 'Dọc' },
+  { value: 'square', label: 'Vuông' },
+]
+const TEMPLATE_PAGE = 24
+
+/** The catalogue's templates on the home page: pick one and a design starts from it. */
+function Templates({ q, disabled, use }: { q: string; disabled: boolean; use(template: TemplateSummary): void }) {
+  const [categories, setCategories] = useState<TemplateCategory[]>([])
+  const [category, setCategory] = useState('')
+  const [orientation, setOrientation] = useState<(typeof ORIENTATIONS)[number]['value']>('')
+  const [pages, setPages] = useState(1)
+  const [found, setFound] = useState<{ rows: TemplateSummary[]; count: number } | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    void catalogTemplates.categories().then((rows) => setCategories(rows.filter((row) => row.template_count > 0)), () => {})
+  }, [])
+  useEffect(() => setPages(1), [q, category, orientation])
+  useEffect(() => {
+    let gone = false
+    catalogTemplates.list({ q: q || undefined, category: category || undefined, orientation: orientation || undefined, page_size: 100 }).then(
+      async (first) => {
+        // The catalogue answers at most 100 a page: read on until this many are in hand.
+        const rows = [...first.results]
+        for (let page = 2; rows.length < Math.min(first.count, pages * TEMPLATE_PAGE); page++) rows.push(...(await catalogTemplates.list({ q: q || undefined, category: category || undefined, orientation: orientation || undefined, page_size: 100, page })).results)
+        if (gone) return
+        setFound({ rows: rows.slice(0, pages * TEMPLATE_PAGE), count: first.count })
+        setFailed(false)
+      },
+      () => !gone && setFailed(true),
+    )
+    return () => {
+      gone = true
+    }
+  }, [q, category, orientation, pages])
+  if (failed) return null
+  return (
+    <section aria-label="Mẫu">
+      <div className="gd-row">
+        <h2>Mẫu{found ? <small> {found.count}</small> : null}</h2>
+        <div className="gd-seg" role="group" aria-label="Chiều của mẫu">
+          {ORIENTATIONS.map((item) => (
+            <button key={item.value} type="button" aria-pressed={orientation === item.value} onClick={() => setOrientation(item.value)}>{item.label}</button>
+          ))}
+        </div>
+      </div>
+      <div className="gd-chips" role="group" aria-label="Loại mẫu">
+        <button type="button" aria-pressed={category === ''} onClick={() => setCategory('')}>Tất cả</button>
+        {categories.map((row) => (
+          <button key={row.slug} type="button" aria-pressed={category === row.slug} title={`${row.template_count} mẫu`} onClick={() => setCategory(row.slug)}>{row.name}</button>
+        ))}
+      </div>
+      {found && found.rows.length === 0 ? (
+        <p className="gd-muted">Không có mẫu hợp.</p>
+      ) : (
+        <ul className="gd-grid">
+          {found?.rows.map((template) => (
+            <li key={template.id}>
+              <button type="button" className="gd-card" disabled={disabled} title={`Dùng mẫu ${template.title}`} onClick={() => use(template)}>
+                <span className="gd-thumb">{template.thumbnail_url && <img src={template.thumbnail_url} alt="" loading="lazy" />}</span>
+                <b>{template.title}</b>
+                <small>{template.category?.name ?? 'Mẫu'} · {template.width} × {template.height}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {found && found.rows.length < found.count && (
+        <p className="gd-more"><button type="button" onClick={() => setPages((n) => n + 1)}>Xem thêm {Math.min(TEMPLATE_PAGE, found.count - found.rows.length)} mẫu</button></p>
+      )}
+    </section>
+  )
 }
 
 function Home({ open }: { open(id: string): void }) {
@@ -84,15 +193,20 @@ function Home({ open }: { open(id: string): void }) {
   const [max, setMax] = useState(0)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [q, setQ] = useState('')
+  const [all, setAll] = useState(false)
+  const [menu, setMenu] = useState<string | null>(null)
+  const [renaming, setRenaming] = useState<{ id: string; title: string } | null>(null)
+  const [now] = useState(() => Date.now())
 
-  // Counts the reads: a delete asks for the list again.
+  // Counts the reads: a delete, a rename or a copy asks for the list again.
   const [read, setRead] = useState(0)
   useEffect(() => {
     let gone = false
     store.list().then(
       (answer) => {
         if (gone) return
-        setDesigns(answer.designs)
+        setDesigns(newestFirst(answer.designs))
         setMax(answer.limits.maxDesigns)
         setError('')
       },
@@ -102,97 +216,174 @@ function Home({ open }: { open(id: string): void }) {
       gone = true
     }
   }, [read])
+  // A click anywhere else closes the card's menu.
+  useEffect(() => {
+    if (!menu) return
+    const close = (event: Event) => {
+      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !(event.target as Element | null)?.closest?.('.gd-menu, .gd-dots')) setMenu(null)
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [menu])
 
-  async function start(width: number, height: number) {
+  /** One change at a time; a refusal is shown and the page stays usable. */
+  async function run(work: () => Promise<void>) {
     if (busy) return
     setBusy(true)
     try {
-      const made = await store.create({ title: '', document: createBlankDocument(width, height) })
-      open(made.design.id)
-    } catch (e) {
-      setError(messageOf(e))
-      setBusy(false)
-    }
-  }
-  async function remove(design: DesignSummary) {
-    if (busy || !window.confirm(`Xóa "${design.title}"? Không khôi phục được.`)) return
-    setBusy(true)
-    try {
-      await store.remove(design.id)
-      setRead((n) => n + 1)
+      await work()
     } catch (e) {
       setError(messageOf(e))
     } finally {
       setBusy(false)
     }
   }
+  const start = (title: string, width: number, height: number) =>
+    run(async () => open((await store.create({ title, document: createBlankDocument(width, height) })).design.id))
+  const useTemplate = (template: TemplateSummary) =>
+    run(async () => {
+      // The template's own picture stands for the new design until its first save draws one.
+      const [detail, thumbnail] = await Promise.all([catalogTemplates.get(template.slug), template.thumbnail_url ? base64Of(template.thumbnail_url) : undefined])
+      open((await store.create({ title: template.title, document: migrateDocument(detail.document), thumbnail })).design.id)
+    })
+  const remove = (design: DesignSummary) => {
+    setMenu(null)
+    if (!window.confirm(`Xóa "${design.title}"? Không khôi phục được.`)) return
+    void run(async () => {
+      await store.remove(design.id)
+      setRead((n) => n + 1)
+    })
+  }
+  const copy = (design: DesignSummary) => {
+    setMenu(null)
+    void run(async () => {
+      const [current, thumbnail] = await Promise.all([store.get(design.id), thumbnailOf(design.id)])
+      await store.create({ title: copyTitle(current.design.title), document: current.document, thumbnail })
+      setRead((n) => n + 1)
+    })
+  }
+  const rename = () => {
+    const asked = renaming
+    setRenaming(null)
+    const title = asked?.title.trim()
+    if (!asked || !title || title === designs?.find((design) => design.id === asked.id)?.title) return
+    void run(async () => {
+      const current = await store.get(asked.id)
+      await store.save(asked.id, current.design.revision, { title, document: current.document })
+      setRead((n) => n + 1)
+    })
+  }
 
   const full = designs !== null && max > 0 && designs.length >= max
+  const fullNote = 'Đã đủ số thiết kế: xóa bớt để tạo thêm.'
   // "Thiết kế cho màn này" in the CMS opens the Designer with the screen's own resolution (`w`, `h`).
   const [custom, setCustom] = useState(() => {
     const asked = (name: string, otherwise: string) => (/^\d{3,5}$/.test(params.get(name) ?? '') ? (params.get(name) as string) : otherwise)
     return { width: asked('w', '1920'), height: asked('h', '1080') }
   })
   const forScreen = params.has('w') && params.has('h')
+  const [customOpen, setCustomOpen] = useState(forScreen)
   const side = (text: string) => (/^\d{1,5}$/.test(text.trim()) ? Number(text.trim()) : NaN)
   const customWidth = side(custom.width)
   const customHeight = side(custom.height)
   const customOk = [customWidth, customHeight].every((n) => n >= MIN_SIDE && n <= MAX_SIDE)
+
+  const searching = q.trim() !== ''
+  const mine = designs ? findDesigns(designs, q) : []
+  // Without a search the page shows the newest row of designs; "Tất cả" unfolds the rest.
+  const folded = !searching && !all
   return (
     <main className="gd-home">
       <header className="gd-head">
         <Title />
+        <label className="gd-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" aria-label="Tìm thiết kế và mẫu" placeholder="Tìm thiết kế, mẫu…" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
         {designs !== null && max > 0 && <span className="gd-count" title={`Tối đa ${max} thiết kế`}>{designs.length}/{max}</span>}
       </header>
       {error && <p className="gd-alert" role="alert">{error}</p>}
-      <section aria-label="Tạo thiết kế">
-        <h2>Tạo mới</h2>
-        <div className="gd-sizes">
-          {SIZES.map((size) => (
-            <button key={size.label} type="button" disabled={busy || full} title={full ? 'Đã đủ số thiết kế: xóa bớt để tạo thêm.' : `${size.width} × ${size.height} px`} onClick={() => void start(size.width, size.height)}>
-              <span className="gd-shape" style={{ aspectRatio: `${size.width} / ${size.height}` }} aria-hidden="true" />
-              <b>{size.label}</b>
-              <small>{size.width} × {size.height}</small>
+      {!searching && (
+        <section aria-label="Tạo thiết kế">
+          <h2>Tạo mới</h2>
+          <div className="gd-sizes">
+            {SIZES.map((size) => (
+              <button key={size.label} type="button" disabled={busy || full} title={full ? fullNote : `${size.label} · ${size.hint} · ${size.width} × ${size.height} px`} onClick={() => void start(size.label, size.width, size.height)}>
+                <span className="gd-shape" style={{ aspectRatio: `${size.width} / ${size.height}` }} data-tall={size.height > size.width ? '' : undefined} aria-hidden="true" />
+                <b>{size.label}</b>
+                <small>{size.width} × {size.height}</small>
+              </button>
+            ))}
+            <button type="button" aria-expanded={customOpen} title="Tự nhập chiều rộng và chiều cao" onClick={() => setCustomOpen((shown) => !shown)}>
+              <span className="gd-shape gd-shape-any" aria-hidden="true">+</span>
+              <b>{forScreen ? 'Cỡ của màn' : 'Cỡ khác'}</b>
+              <small>{customOk ? `${customWidth} × ${customHeight}` : 'Tự nhập'}</small>
             </button>
-          ))}
-        </div>
-        <form
-          className="gd-custom"
-          onSubmit={(event) => {
-            event.preventDefault()
-            if (customOk) void start(customWidth, customHeight)
-          }}
-        >
-          <b>{forScreen ? 'Cỡ của màn' : 'Tự nhập'}</b>
-          <input aria-label="Rộng (px)" title="Rộng (px)" inputMode="numeric" maxLength={5} value={custom.width} onChange={(e) => setCustom({ ...custom, width: e.target.value })} />
-          <span aria-hidden="true">×</span>
-          <input aria-label="Cao (px)" title="Cao (px)" inputMode="numeric" maxLength={5} value={custom.height} onChange={(e) => setCustom({ ...custom, height: e.target.value })} />
-          <span>px</span>
-          <button type="button" className="gd-swap" title="Đổi ngang ↔ dọc" aria-label="Đổi ngang và dọc" onClick={() => setCustom({ width: custom.height, height: custom.width })}>⇄</button>
-          <button type="submit" disabled={busy || full || !customOk} title={customOk ? 'Tạo thiết kế cỡ này' : `Mỗi cạnh từ ${MIN_SIDE} đến ${MAX_SIDE} px`}>Tạo</button>
-        </form>
-      </section>
+          </div>
+          {customOpen && (
+            <form
+              className="gd-custom"
+              onSubmit={(event) => {
+                event.preventDefault()
+                if (customOk) void start('', customWidth, customHeight)
+              }}
+            >
+              <input aria-label="Rộng (px)" title="Rộng (px)" inputMode="numeric" maxLength={5} value={custom.width} onChange={(e) => setCustom({ ...custom, width: e.target.value })} />
+              <span aria-hidden="true">×</span>
+              <input aria-label="Cao (px)" title="Cao (px)" inputMode="numeric" maxLength={5} value={custom.height} onChange={(e) => setCustom({ ...custom, height: e.target.value })} />
+              <span>px</span>
+              <button type="button" className="gd-swap" title="Đổi ngang ↔ dọc" aria-label="Đổi ngang và dọc" onClick={() => setCustom({ width: custom.height, height: custom.width })}>⇄</button>
+              <button type="submit" disabled={busy || full || !customOk} title={full ? fullNote : customOk ? 'Tạo thiết kế cỡ này' : `Mỗi cạnh từ ${MIN_SIDE} đến ${MAX_SIDE} px`}>Tạo</button>
+            </form>
+          )}
+        </section>
+      )}
       <section aria-label="Thiết kế của tôi">
-        <h2>Thiết kế của tôi</h2>
+        <div className="gd-row">
+          <h2>{searching ? 'Thiết kế của tôi' : 'Gần đây'}{searching && designs ? <small> {mine.length}</small> : null}</h2>
+          {!searching && designs !== null && designs.length > 1 && (
+            <button type="button" className="gd-link" aria-expanded={all} onClick={() => setAll((shown) => !shown)}>{all ? 'Thu gọn' : `Tất cả ${designs.length}`}</button>
+          )}
+        </div>
         {designs === null ? (
           !error && <p className="gd-muted" role="status">Đang đọc…</p>
-        ) : designs.length === 0 ? (
-          <p className="gd-muted">Chưa có thiết kế.</p>
+        ) : mine.length === 0 ? (
+          <p className="gd-muted">{searching ? 'Không có thiết kế hợp.' : 'Chưa có thiết kế. Chọn một cỡ hoặc một mẫu để bắt đầu.'}</p>
         ) : (
-          <ul className="gd-grid">
-            {designs.map((design) => (
+          <ul className="gd-grid" data-folded={folded ? '' : undefined}>
+            {mine.map((design) => (
               <li key={design.id}>
-                <button type="button" className="gd-card" title={`Mở ${design.title}`} onClick={() => open(design.id)}>
-                  <Thumb design={design} />
-                  <b>{design.title}</b>
-                  <small>{design.width} × {design.height}{design.pageCount > 1 ? ` · ${design.pageCount} trang` : ''}</small>
-                </button>
-                <button type="button" className="gd-remove" aria-label={`Xóa ${design.title}`} title="Xóa" disabled={busy} onClick={() => void remove(design)}>×</button>
+                {renaming?.id === design.id ? (
+                  <form className="gd-card" onSubmit={(event) => { event.preventDefault(); rename() }}>
+                    <Thumb design={design} />
+                    <input autoFocus aria-label="Tên thiết kế" maxLength={120} value={renaming.title} onChange={(e) => setRenaming({ id: design.id, title: e.target.value })} onBlur={rename} onKeyDown={(e) => e.key === 'Escape' && setRenaming(null)} />
+                    <small>Enter để lưu · Esc để bỏ</small>
+                  </form>
+                ) : (
+                  <button type="button" className="gd-card" title={`Mở ${design.title}`} onClick={() => open(design.id)}>
+                    <Thumb design={design} />
+                    <b>{design.title}</b>
+                    <small>{ago(design.updatedAt, now)} · {design.width} × {design.height}{design.pageCount > 1 ? ` · ${design.pageCount} trang` : ''}</small>
+                  </button>
+                )}
+                <button type="button" className="gd-dots" aria-label={`Thao tác với ${design.title}`} aria-expanded={menu === design.id} title="Đổi tên, nhân bản, xóa" disabled={busy} onClick={() => setMenu(menu === design.id ? null : design.id)}>⋯</button>
+                {menu === design.id && (
+                  <div className="gd-menu" role="menu">
+                    <button type="button" role="menuitem" onClick={() => { setMenu(null); setRenaming({ id: design.id, title: design.title }) }}>Đổi tên</button>
+                    <button type="button" role="menuitem" disabled={full} title={full ? fullNote : undefined} onClick={() => copy(design)}>Nhân bản</button>
+                    <button type="button" role="menuitem" className="gd-danger" onClick={() => remove(design)}>Xóa</button>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         )}
       </section>
+      <Templates q={q.trim()} disabled={busy || full} use={(template) => void useTemplate(template)} />
       <footer className="gd-credit">
         Trình thiết kế dựa trên Doory by Siam, creator and maintainer of Doory, <a href="https://github.com/shaongitbd/doory" target="_blank" rel="noreferrer">https://github.com/shaongitbd/doory</a>
       </footer>
