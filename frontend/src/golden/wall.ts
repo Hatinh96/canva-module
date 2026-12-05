@@ -14,6 +14,33 @@ export const WALL_GRIDS: readonly (readonly [columns: number, rows: number])[] =
   [3, 3],
 ]
 
+/** Giới hạn của màn ghép tự nhập: trang không quá 20 000 px mỗi cạnh, và mỗi ô là một lượt xuất riêng. */
+export const WALL_MAX_COLUMNS = 10
+export const WALL_MAX_ROWS = 4
+export const WALL_MAX_TILES = 24
+
+export function isWallGrid(columns: number, rows: number): boolean {
+  return Number.isInteger(columns) && Number.isInteger(rows) && columns >= 1 && rows >= 1 && columns <= WALL_MAX_COLUMNS && rows <= WALL_MAX_ROWS && columns * rows >= 2 && columns * rows <= WALL_MAX_TILES
+}
+
+/**
+ * Cạnh ngắn của tệp mỗi ô. Ô đúng tỉ lệ màn thì xuất Full HD dù trang nhỏ hay lớn (chữ và hình vẽ lại ở cỡ đó, không
+ * phóng ảnh); bộ xuất vẽ cả trang cho mỗi khung hình, nên màn ghép trên 16 ô xuất 720p để trình duyệt chịu được.
+ * Ô chưa đúng tỉ lệ màn giữ cỡ của trang.
+ */
+export function wallTileResolution(page: { width: number; height: number }, columns: number, rows: number): 'design' | 720 | 1080 {
+  if (!tileFitsScreen(page, columns, rows)) return 'design'
+  return columns * rows > 16 ? 720 : 1080
+}
+
+/** Cỡ tệp của một ô sau khi xuất. */
+export function wallTileOutput(page: { width: number; height: number }, columns: number, rows: number): { width: number; height: number } {
+  const tile = tileSize(page, columns, rows)
+  const short = wallTileResolution(page, columns, rows)
+  if (short === 'design') return tile
+  return tile.height > tile.width ? { width: short, height: Math.round((short * 16) / 9) } : { width: Math.round((short * 16) / 9), height: short }
+}
+
 export interface WallTile {
   number: number
   row: number

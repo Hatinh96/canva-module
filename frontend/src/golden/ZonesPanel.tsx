@@ -3,8 +3,10 @@
  * hoặc Video). Khung trống không vào bản xuất. Đăng ký vào thanh công cụ khi mô-đun này được nạp cùng trình biên tập.
  */
 import { useEffect, useRef, useState } from 'react'
+import type React from 'react'
+import { createPortal } from 'react-dom'
 import { LayoutGrid } from 'lucide-react'
-import { registerPanel, useDocument, useEditor, useEditorState } from '@/editor/extensions'
+import { NumberField, registerPanel, useDocument, useEditor, useEditorState } from '@/editor/extensions'
 import { describeVideoFailure } from '@/editor/dialogs/video/failure'
 import { downloadFiles } from '@/editor/engine/export/exporter'
 import { hostOf } from '@/editor/engine/export/video/formats'
@@ -12,7 +14,7 @@ import { defaultVideoOptions } from '@/editor/engine/export/video/options'
 import { asDory } from '@/editor/engine/objects/dory'
 import { createPlaceholder } from '@/editor/engine/objects/factories'
 import ed from '@/editor/chrome/ed.module.css'
-import { WALL_GRIDS, announceWallExport, tileFitsScreen, tileSize, wallPageSize, wallTiles } from './wall'
+import { WALL_GRIDS, WALL_MAX_COLUMNS, WALL_MAX_ROWS, WALL_MAX_TILES, announceWallExport, isWallGrid, tileFitsScreen, wallPageSize, wallTileOutput, wallTileResolution, wallTiles } from './wall'
 import { ZONE_LAYOUTS, zoneFrames, type ZoneLayout } from './zones'
 
 const HISTORY = 'Chia vùng'
@@ -27,27 +29,90 @@ function Thumb({ layout }: { layout: ZoneLayout }) {
   )
 }
 
+const ROW: React.CSSProperties = { width: '100%', flexDirection: 'row', justifyContent: 'center' }
+const PICKED: React.CSSProperties = { borderColor: '#1780ff', boxShadow: 'inset 0 0 0 1px #1780ff', color: '#1780ff' }
+
 /**
- * Màn ghép: chọn số cột × hàng, rồi xuất mỗi ô một MP4. Các ô đi qua hộp "Tệp đã xuất" như mọi bản xuất, nơi chúng
- * được lưu vào Kho tệp và CMS hỏi màn nào nhận ô nào. Tiếng của thiết kế chỉ vào ô 1, để các màn không vang chồng nhau.
+ * Đường chia và số ô của màn ghép, vẽ ngay trên trang đang mở: thấy trước màn nào nhận phần nào. Chỉ để xem, không
+ * nhận chuột, không vào bản xuất. Bám theo trang khi cuộn và thu phóng; phần ra ngoài vùng làm việc bị cắt.
+ */
+function WallOverlay({ pageId, columns, rows }: { pageId: string; columns: number; rows: number }) {
+  const editor = useEditor()
+  const clipRef = useRef<HTMLDivElement>(null)
+  const frameRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let raf = 0
+    const place = (): void => {
+      const clip = clipRef.current
+      const frame = frameRef.current
+      const scroller = document.querySelector<HTMLElement>('[data-workspace-bg]')
+      const rect = editor.view.pageRect(pageId)
+      if (clip && frame) {
+        if (scroller && rect) {
+          const box = scroller.getBoundingClientRect()
+          clip.style.left = `${box.left}px`
+          clip.style.top = `${box.top}px`
+          clip.style.width = `${box.width}px`
+          clip.style.height = `${box.height}px`
+          frame.style.left = `${rect.left - box.left}px`
+          frame.style.top = `${rect.top - box.top}px`
+          frame.style.width = `${rect.width}px`
+          frame.style.height = `${rect.height}px`
+          frame.style.fontSize = `${Math.max(11, Math.min(40, Math.min(rect.width / columns, rect.height / rows) / 4))}px`
+          clip.hidden = false
+        } else clip.hidden = true
+      }
+      raf = requestAnimationFrame(place)
+    }
+    raf = requestAnimationFrame(place)
+    return () => cancelAnimationFrame(raf)
+  }, [editor, pageId, columns, rows])
+  return createPortal(
+    <div ref={clipRef} hidden aria-hidden="true" data-testid="wall-overlay" style={{ position: 'fixed', overflow: 'hidden', pointerEvents: 'none', zIndex: 5 }}>
+      <div ref={frameRef} style={{ position: 'absolute', display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`, outline: '2px solid #1780ff' }}>
+        {wallTiles(columns, rows).map((t) => (
+          <div key={t.number} style={{ position: 'relative', minWidth: 0, minHeight: 0, borderRight: t.column < columns ? '2px dashed #1780ff' : undefined, borderBottom: t.row < rows ? '2px dashed #1780ff' : undefined }}>
+            <span style={{ position: 'absolute', left: 6, top: 6, minWidth: '1.6em', padding: '0 0.35em', lineHeight: 1.6, textAlign: 'center', fontWeight: 600, color: '#fff', background: '#032960', borderRadius: 2, opacity: 0.9 }}>{t.number}</span>
+          </div>
+        ))}
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
+/**
+ * Màn ghép: chọn số cột × hàng (ô có sẵn hoặc tự nhập, tới 10 cột, 24 màn), rồi xuất mỗi ô một MP4. Các ô đi qua hộp
+ * "Tệp đã xuất" như mọi bản xuất, nơi chúng được lưu vào Kho tệp và CMS hỏi màn nào nhận ô nào. Tiếng của thiết kế chỉ
+ * vào ô 1, để các màn không vang chồng nhau.
  */
 function WallSection() {
   const editor = useEditor()
   const doc = useDocument()
   const activePageId = useEditorState((s) => s.activePageId)
   const [grid, setGrid] = useState<readonly [number, number] | null>(null)
+  // Ô tự nhập: 5 × 2 (mười màn) cho tới khi người dùng đổi; bấm "Chia" hoặc sửa số là dùng ngay.
+  const [custom, setCustom] = useState<readonly [number, number]>([5, 2])
+  const useCustom = (next: readonly [number, number]): void => {
+    setCustom(next)
+    setGrid(next)
+  }
   const [work, setWork] = useState<{ tile: number; fraction: number } | null>(null)
   const [problem, setProblem] = useState('')
   const abort = useRef<AbortController | null>(null)
   useEffect(() => () => abort.current?.abort(), [])
 
   const page = editor.pageSizeOf(activePageId)
-  const tile = grid ? tileSize(page, grid[0], grid[1]) : null
-  const fits = grid ? tileFitsScreen(page, grid[0], grid[1]) : true
-  const better = grid ? wallPageSize(page, grid[0], grid[1]) : null
+  const valid = grid ? isWallGrid(grid[0], grid[1]) : false
+  const fits = grid && valid ? tileFitsScreen(page, grid[0], grid[1]) : true
+  const better = grid && valid ? wallPageSize(page, grid[0], grid[1]) : null
+  const output = grid && valid ? wallTileOutput(page, grid[0], grid[1]) : null
+  const count = grid ? grid[0] * grid[1] : 0
+  // Các trang khác cỡ trang đang mở sẽ bị cắt lệch: báo trước khi xuất.
+  const mixed = doc.pages.some((p) => { const s = editor.pageSizeOf(p.id); return s.width !== page.width || s.height !== page.height })
 
   const run = async (): Promise<void> => {
-    if (!grid) return
+    if (!grid || !valid) return
     const [columns, rows] = grid
     const controller = new AbortController()
     abort.current = controller
@@ -56,6 +121,7 @@ function WallSection() {
       const { runVideoExport } = await import('@/editor/engine/export/video/pipeline')
       const title = editor.state.title
       const pages = editor.state.doc.pages.map((p, index) => ({ page: p, index }))
+      const resolution = wallTileResolution(page, columns, rows)
       const files: { blob: Blob; filename: string }[] = []
       let durationMs = 0
       for (const t of wallTiles(columns, rows)) {
@@ -64,7 +130,7 @@ function WallSection() {
           host: hostOf(editor),
           document: editor.state.doc,
           pages,
-          options: { ...defaultVideoOptions('mp4'), audio: t.number === 1, region: t.region },
+          options: { ...defaultVideoOptions('mp4'), resolution, audio: t.number === 1, region: t.region },
           title: `${title} - o ${t.number}`,
           signal: controller.signal,
           onProgress: (progress) => setWork({ tile: t.number, fraction: progress.fraction }),
@@ -84,38 +150,55 @@ function WallSection() {
     }
   }
 
-  const count = grid ? grid[0] * grid[1] : 0
+  const customPicked = grid !== null && grid[0] === custom[0] && grid[1] === custom[1]
   return (
     <>
       <p className={ed.sectionTitle}>Màn ghép: mỗi màn một phần</p>
       <div className={ed.shapeGrid}>
-        {WALL_GRIDS.map(([columns, rows]) => (
-          <button key={`${columns}x${rows}`} type="button" className={ed.shapeBtn} data-testid={`wall-${columns}x${rows}`} aria-pressed={grid?.[0] === columns && grid[1] === rows} disabled={work !== null} onClick={() => setGrid([columns, rows])}>
-            <svg width="56" height="32" viewBox="0 0 56 32" fill="none" aria-hidden="true">
-              {wallTiles(columns, rows).map((t) => (
-                <rect key={t.number} x={t.region.x * 56 + 1} y={t.region.y * 32 + 1} width={t.region.w * 56 - 2} height={t.region.h * 32 - 2} rx="1" stroke="currentColor" strokeWidth="1.5" />
-              ))}
-            </svg>
-            {columns} × {rows}
-          </button>
-        ))}
+        {WALL_GRIDS.map(([columns, rows]) => {
+          const picked = grid?.[0] === columns && grid[1] === rows
+          return (
+            <button key={`${columns}x${rows}`} type="button" className={ed.shapeBtn} style={picked ? PICKED : undefined} data-testid={`wall-${columns}x${rows}`} aria-pressed={picked} disabled={work !== null} onClick={() => setGrid(picked ? null : [columns, rows])}>
+              <svg width="56" height="32" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+                {wallTiles(columns, rows).map((t) => (
+                  <rect key={t.number} x={t.region.x * 56 + 1} y={t.region.y * 32 + 1} width={t.region.w * 56 - 2} height={t.region.h * 32 - 2} rx="1" stroke="currentColor" strokeWidth="1.5" />
+                ))}
+              </svg>
+              {columns} × {rows}
+            </button>
+          )
+        })}
       </div>
-      {grid && tile && better && (
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '4px 0' }} data-testid="wall-custom">
+        <NumberField label="Cột" showLabel value={custom[0]} min={1} max={WALL_MAX_COLUMNS} scrub={false} width={88} hint={`1 đến ${WALL_MAX_COLUMNS} cột`} disabled={work !== null} onChange={(v) => useCustom([Math.round(v), custom[1]])} />
+        <NumberField label="Hàng" showLabel value={custom[1]} min={1} max={WALL_MAX_ROWS} scrub={false} width={88} hint={`1 đến ${WALL_MAX_ROWS} hàng`} disabled={work !== null} onChange={(v) => useCustom([custom[0], Math.round(v)])} />
+        <button type="button" className={ed.shapeBtn} style={{ ...(customPicked ? PICKED : {}), flex: 1, flexDirection: 'row', justifyContent: 'center', minHeight: 32 }} data-testid="wall-custom-apply" aria-pressed={customPicked} disabled={work !== null} onClick={() => setGrid(customPicked ? null : custom)}>
+          Chia {custom[0]} × {custom[1]}
+        </button>
+      </div>
+      {grid && !valid && (
+        <p className={ed.sectionTitle} style={{ fontWeight: 400 }} role="alert">
+          Màn ghép cần 2 đến {WALL_MAX_TILES} màn.
+        </p>
+      )}
+      {grid && valid && better && output && (
         <>
+          <WallOverlay pageId={activePageId} columns={grid[0]} rows={grid[1]} />
           <p className={ed.sectionTitle} style={{ fontWeight: 400 }} data-testid="wall-info">
-            {doc.pages.length > 1 ? `${doc.pages.length} trang · ` : ''}Mỗi ô {tile.width} × {tile.height}.{fits ? '' : ` Chưa đúng tỉ lệ màn 16:9; trang ${better.width} × ${better.height} thì vừa.`}
+            {count} màn{doc.pages.length > 1 ? ` · ${doc.pages.length} trang` : ''} · mỗi tệp {output.width} × {output.height}.{fits ? '' : ` Ô chưa đúng tỉ lệ màn 16:9 nên lên màn sẽ có viền; trang ${better.width} × ${better.height} thì vừa.`}
+            {mixed ? ' Các trang khác cỡ nhau: đặt cùng cỡ để ô cắt đúng.' : ''}
           </p>
           {!fits && (
-            <button type="button" className={ed.shapeBtn} style={{ width: '100%', flexDirection: 'row', justifyContent: 'center' }} data-testid="wall-resize" disabled={work !== null} onClick={() => editor.pages.resize(better.width, better.height, 'magic')}>
+            <button type="button" className={ed.shapeBtn} style={ROW} data-testid="wall-resize" disabled={work !== null} onClick={() => editor.pages.resize(better.width, better.height, 'magic')}>
               Đổi trang thành {better.width} × {better.height}
             </button>
           )}
           {work ? (
-            <button type="button" className={ed.shapeBtn} style={{ width: '100%', flexDirection: 'row', justifyContent: 'center' }} data-testid="wall-cancel" onClick={() => abort.current?.abort()}>
-              Đang xuất ô {work.tile}/{count} · {Math.round(work.fraction * 100)}% · Dừng
+            <button type="button" className={ed.shapeBtn} style={ROW} data-testid="wall-cancel" onClick={() => abort.current?.abort()}>
+              Đang xuất ô {work.tile}/{count} · {Math.round(((work.tile - 1 + work.fraction) / count) * 100)}% · Dừng
             </button>
           ) : (
-            <button type="button" className={ed.shapeBtn} style={{ width: '100%', flexDirection: 'row', justifyContent: 'center' }} data-testid="wall-export" onClick={() => void run()}>
+            <button type="button" className={ed.shapeBtn} style={ROW} data-testid="wall-export" onClick={() => void run()}>
               Xuất {count} ô (MP4)
             </button>
           )}

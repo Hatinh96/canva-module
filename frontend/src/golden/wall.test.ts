@@ -52,3 +52,22 @@ describe('vùng của trang trong khung video', () => {
     expect(isValidRegion({ x: 0, y: 0, w: 0, h: 1 })).toBe(false)
   })
 })
+
+describe('màn ghép tự nhập', () => {
+  it('nhận 2 đến 24 ô, tối đa 10 cột và 4 hàng', async () => {
+    const { isWallGrid } = await import('./wall')
+    expect([isWallGrid(5, 2), isWallGrid(10, 1), isWallGrid(6, 4), isWallGrid(8, 3)]).toEqual([true, true, true, true])
+    expect([isWallGrid(1, 1), isWallGrid(11, 1), isWallGrid(2, 5), isWallGrid(7, 4), isWallGrid(2.5, 2), isWallGrid(0, 3)]).toEqual([false, false, false, false, false, false])
+  })
+
+  it('ô đúng tỉ lệ màn xuất Full HD dù trang nhỏ; trên 16 ô xuất 720p; ô lệch tỉ lệ giữ cỡ trang', async () => {
+    const { wallTileOutput, wallTileResolution, wallPageSize } = await import('./wall')
+    expect(wallTileOutput({ width: 1920, height: 432 }, 5, 2)).toEqual({ width: 1920, height: 1080 })
+    expect(wallTileOutput({ width: 9600, height: 2160 }, 5, 2)).toEqual({ width: 1920, height: 1080 })
+    expect(wallTileOutput({ width: 2160, height: 1920 }, 2, 1)).toEqual({ width: 1080, height: 1920 })
+    expect(wallTileResolution({ width: 11520, height: 3240 }, 6, 3)).toBe(720)
+    expect(wallTileOutput({ width: 11520, height: 3240 }, 6, 3)).toEqual({ width: 1280, height: 720 })
+    expect(wallTileOutput({ width: 1920, height: 1080 }, 2, 1)).toEqual({ width: 960, height: 1080 })
+    expect(wallPageSize({ width: 1920, height: 1080 }, 10, 1)).toEqual({ width: 19200, height: 1080 })
+  })
+})
