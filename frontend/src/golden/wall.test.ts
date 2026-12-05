@@ -115,4 +115,14 @@ describe('bù viền màn', () => {
     expect(gaps[2].y + gaps[2].h).toBeCloseTo(tiles[3].region.y, 9)
     expect(wallGaps(page, 3, 2, 0)).toEqual([])
   })
+  it('3 × 1 trên trang Full HD: đoán màn dọc, nhưng chọn được màn ngang', async () => {
+    const { wallPageSize, tileFitsScreen } = await import('./wall')
+    const page = { width: 1920, height: 1080 }
+    expect(wallPageSize(page, 3, 1)).toEqual({ width: 3240, height: 1920 })
+    expect(wallPageSize(page, 3, 1, 0, 'landscape')).toEqual({ width: 5760, height: 1080 })
+    expect(wallPageSize(page, 3, 1, 0, 'portrait')).toEqual({ width: 3240, height: 1920 })
+    expect(wallPageSize(page, 2, 2, 0.02, 'portrait')).toEqual({ width: 2 * 1080 + 22, height: 2 * 1920 + 22 })
+    expect(tileFitsScreen(wallPageSize(page, 3, 1, 0, 'landscape'), 3, 1)).toBe(true)
+    expect(tileFitsScreen(wallPageSize(page, 2, 2, 0.02, 'portrait'), 2, 2, 0.02)).toBe(true)
+  })
 })

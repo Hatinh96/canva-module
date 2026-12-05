@@ -101,14 +101,18 @@ export function tileSize(page: Page, columns: number, rows: number, gap = 0): { 
   return { width: Math.round(tileWidth), height: Math.round(tileHeight) }
 }
 
-/** Cỡ trang để mỗi ô đúng một màn Full HD cùng chiều với trang (ngang 1920 × 1080, dọc 1080 × 1920), cộng các khe viền. */
-export function wallPageSize(page: Page, columns: number, rows: number, gap = 0): { width: number; height: number } {
+/**
+ * Cỡ trang để mỗi ô đúng một màn Full HD (ngang 1920 × 1080, dọc 1080 × 1920), cộng các khe viền. Không nêu chiều thì
+ * đoán theo ô và trang; nêu chiều thì theo chiều đó, vì cùng một lưới (3 × 1 trên trang Full HD) có thể là ba màn ngang
+ * hoặc ba màn dọc.
+ */
+export function wallPageSize(page: Page, columns: number, rows: number, gap = 0, orientation?: 'landscape' | 'portrait'): { width: number; height: number } {
   const { tileWidth, tileHeight } = wallMetrics(page, columns, rows, gap)
   // Ô đã gần tỉ lệ màn (lệch dưới 10 %, ví dụ vừa đổi khe viền) thì giữ chiều của ô; chưa thì theo chiều của trang
   // (trang ngang cho màn ngang).
   const ratio = tileWidth / tileHeight
   const near = (screen: number): boolean => Math.abs(ratio - screen) / screen < 0.1
-  const portrait = near(9 / 16) ? true : near(16 / 9) ? false : page.height > page.width
+  const portrait = orientation ? orientation === 'portrait' : near(9 / 16) ? true : near(16 / 9) ? false : page.height > page.width
   const width = portrait ? 1080 : 1920
   const height = portrait ? 1920 : 1080
   const gapPx = Math.round(gap * width)

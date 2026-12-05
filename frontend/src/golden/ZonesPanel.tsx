@@ -114,6 +114,8 @@ function WallSection() {
   const valid = grid ? isWallGrid(grid[0], grid[1]) : false
   const fits = grid && valid ? tileFitsScreen(page, grid[0], grid[1], gap) : true
   const better = grid && valid ? wallPageSize(page, grid[0], grid[1], gap) : null
+  // Cùng một lưới có thể là màn ngang hoặc màn dọc: đưa cả hai, cỡ đoán trước đứng đầu.
+  const other = grid && valid && better ? wallPageSize(page, grid[0], grid[1], gap, better.width / grid[0] > better.height / grid[1] ? 'portrait' : 'landscape') : null
   const output = grid && valid ? wallTileOutput(page, grid[0], grid[1], gap) : null
   const count = grid ? grid[0] * grid[1] : 0
   // Các trang khác cỡ trang đang mở sẽ bị cắt lệch: báo trước khi xuất.
@@ -197,14 +199,21 @@ function WallSection() {
         <>
           <WallOverlay pageId={activePageId} columns={grid[0]} rows={grid[1]} gap={gap} />
           <p className={ed.sectionTitle} style={{ fontWeight: 400 }} data-testid="wall-info">
-            {count} màn{doc.pages.length > 1 ? ` · ${doc.pages.length} trang` : ''} · mỗi tệp {output.width} × {output.height}.{fits ? '' : ` Ô chưa đúng tỉ lệ màn 16:9 nên lên màn sẽ có viền; trang ${better.width} × ${better.height} thì vừa.`}
+            {count} màn{doc.pages.length > 1 ? ` · ${doc.pages.length} trang` : ''} · mỗi tệp {output.width} × {output.height}.{fits ? '' : ` Ô chưa đúng tỉ lệ màn 16:9 nên lên màn sẽ có viền; chọn màn ngang hoặc màn dọc để đổi trang cho vừa.`}
             {gap > 0 ? ' Phần hình sau khe viền (gạch chéo) không màn nào phát.' : ''}
             {mixed ? ' Các trang khác cỡ nhau: đặt cùng cỡ để ô cắt đúng.' : ''}
           </p>
-          {!fits && (
-            <button type="button" className={ed.shapeBtn} style={ROW} data-testid="wall-resize" disabled={work !== null} onClick={() => editor.pages.resize(better.width, better.height, 'magic')}>
-              Đổi trang thành {better.width} × {better.height}
-            </button>
+          {!fits && other && (
+            <div style={{ display: 'flex', gap: 6 }}>
+              {[better, other].map((size, index) => {
+                const wide = size.width / grid[0] > size.height / grid[1]
+                return (
+                  <button key={wide ? 'landscape' : 'portrait'} type="button" className={ed.shapeBtn} style={{ flex: 1, flexDirection: 'row', justifyContent: 'center', minHeight: 32 }} data-testid={index === 0 ? 'wall-resize' : 'wall-resize-alt'} title={`Đổi trang thành ${size.width} × ${size.height} cho màn ${wide ? 'ngang' : 'dọc'}`} disabled={work !== null} onClick={() => editor.pages.resize(size.width, size.height, 'magic')}>
+                    {wide ? 'Ngang' : 'Dọc'} {size.width} × {size.height}
+                  </button>
+                )
+              })}
+            </div>
           )}
           {work ? (
             <button type="button" className={ed.shapeBtn} style={ROW} data-testid="wall-cancel" onClick={() => abort.current?.abort()}>
