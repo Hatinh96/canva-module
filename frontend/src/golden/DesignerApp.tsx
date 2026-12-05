@@ -119,6 +119,9 @@ const ORIENTATIONS: { value: '' | 'landscape' | 'portrait' | 'square'; label: st
   { value: 'square', label: 'Vuông' },
 ]
 const TEMPLATE_PAGE = 24
+/** The kinds of template shown before "+N loại", and how many tints their tiles cycle through. */
+const KINDS_SHOWN = 10
+const HUES = 6
 
 /** The catalogue's templates on the home page: pick one and a design starts from it. */
 function Templates({ q, disabled, use }: { q: string; disabled: boolean; use(template: TemplateSummary): void }) {
@@ -128,8 +131,25 @@ function Templates({ q, disabled, use }: { q: string; disabled: boolean; use(tem
   const [pages, setPages] = useState(1)
   const [found, setFound] = useState<{ rows: TemplateSummary[]; count: number } | null>(null)
   const [failed, setFailed] = useState(false)
+  // One picture per kind, peeking out of its tile: the kind's first template.
+  const [samples, setSamples] = useState<Record<string, string>>({})
+  const [allKinds, setAllKinds] = useState(false)
   useEffect(() => {
-    void catalogTemplates.categories().then((rows) => setCategories(rows.filter((row) => row.template_count > 0)), () => {})
+    let gone = false
+    void catalogTemplates.categories().then(async (rows) => {
+      const kinds = rows.filter((row) => row.template_count > 0)
+      if (gone) return
+      setCategories(kinds)
+      const pictures: Record<string, string> = {}
+      for (const kind of kinds) {
+        const first = (await catalogTemplates.list({ category: kind.slug, page_size: 1 })).results[0]
+        if (first?.thumbnail_url) pictures[kind.slug] = first.thumbnail_url
+      }
+      if (!gone) setSamples(pictures)
+    }, () => {})
+    return () => {
+      gone = true
+    }
   }, [])
   useEffect(() => setPages(1), [q, category, orientation])
   useEffect(() => {
@@ -160,11 +180,17 @@ function Templates({ q, disabled, use }: { q: string; disabled: boolean; use(tem
           ))}
         </div>
       </div>
-      <div className="gd-chips" role="group" aria-label="Loại mẫu">
-        <button type="button" aria-pressed={category === ''} onClick={() => setCategory('')}>Tất cả</button>
-        {categories.map((row) => (
-          <button key={row.slug} type="button" aria-pressed={category === row.slug} title={`${row.template_count} mẫu`} onClick={() => setCategory(row.slug)}>{row.name}</button>
+      <div className="gd-kinds" role="group" aria-label="Loại mẫu">
+        <button type="button" data-hue="0" aria-pressed={category === ''} onClick={() => setCategory('')}><b>Tất cả</b></button>
+        {(allKinds ? categories : categories.slice(0, KINDS_SHOWN)).map((row, index) => (
+          <button key={row.slug} type="button" data-hue={(index + 1) % HUES} aria-pressed={category === row.slug} title={`${row.template_count} mẫu`} onClick={() => setCategory(row.slug)}>
+            <b>{row.name}</b>
+            {samples[row.slug] && <img src={samples[row.slug]} alt="" loading="lazy" />}
+          </button>
         ))}
+        {categories.length > KINDS_SHOWN && (
+          <button type="button" className="gd-kinds-more" aria-expanded={allKinds} onClick={() => setAllKinds((shown) => !shown)}><b>{allKinds ? 'Thu gọn' : `+${categories.length - KINDS_SHOWN} loại`}</b></button>
+        )}
       </div>
       {found && found.rows.length === 0 ? (
         <p className="gd-muted">Không có mẫu hợp.</p>
@@ -311,8 +337,8 @@ function Home({ open }: { open(id: string): void }) {
         <section aria-label="Tạo thiết kế">
           <h2>Tạo mới</h2>
           <div className="gd-sizes">
-            {SIZES.map((size) => (
-              <button key={size.label} type="button" disabled={busy || full} title={full ? fullNote : `${size.label} · ${size.hint} · ${size.width} × ${size.height} px`} onClick={() => void start(size.label, size.width, size.height)}>
+            {SIZES.map((size, index) => (
+              <button key={size.label} type="button" data-hue={index % HUES} disabled={busy || full} title={full ? fullNote : `${size.label} · ${size.hint} · ${size.width} × ${size.height} px`} onClick={() => void start(size.label, size.width, size.height)}>
                 <span className="gd-shape" style={{ aspectRatio: `${size.width} / ${size.height}` }} data-tall={size.height > size.width ? '' : undefined} aria-hidden="true" />
                 <b>{size.label}</b>
                 <small>{size.width} × {size.height}</small>
