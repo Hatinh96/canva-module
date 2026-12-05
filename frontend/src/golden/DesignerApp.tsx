@@ -19,6 +19,7 @@ import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
 import { takeWallExport, type WallExport } from './wall'
 import { catalogTemplates } from './catalog'
 import { ago, copyTitle, findDesigns, newestFirst } from './home'
+import { blend } from './blend'
 import './designer.css'
 
 // Bảng riêng của Golden (Bố cục vùng) đăng ký sau các bảng có sẵn, cùng lúc trình biên tập được nạp.
@@ -87,29 +88,22 @@ function Thumb({ design }: { design: DesignSummary }) {
 /** The largest picture the CMS keeps for a design (the column's check). */
 const MAX_THUMBNAIL = 300_000
 
-/** A picture at an address as base64 (what `create` takes), or nothing when it cannot be read or is too large. */
-async function base64Of(url: string): Promise<string | undefined> {
-  try {
-    const response = await fetch(url)
-    if (!response.ok) return undefined
-    const bytes = new Uint8Array(await response.arrayBuffer())
-    if (bytes.length === 0 || bytes.length > MAX_THUMBNAIL) return undefined
-    let text = ''
-    for (let at = 0; at < bytes.length; at += 0x8000) text += String.fromCharCode(...bytes.subarray(at, at + 0x8000))
-    return btoa(text)
-  } catch {
-    return undefined
-  }
+/** A picture as base64 (what `create` takes), or nothing when it is empty or too large for the CMS. */
+async function base64Of(picture: Blob | null): Promise<string | undefined> {
+  if (!picture || picture.size === 0 || picture.size > MAX_THUMBNAIL) return undefined
+  const bytes = new Uint8Array(await picture.arrayBuffer())
+  let text = ''
+  for (let at = 0; at < bytes.length; at += 0x8000) text += String.fromCharCode(...bytes.subarray(at, at + 0x8000))
+  return btoa(text)
 }
 
-/** The picture of a design as base64, or nothing when it has none. */
-async function thumbnailOf(id: string): Promise<string | undefined> {
-  const url = await store.thumbnail(id)
-  if (!url) return undefined
+/** The picture at an address of this site (a template's), or nothing when it cannot be read. */
+async function fetched(url: string): Promise<Blob | null> {
   try {
-    return await base64Of(url)
-  } finally {
-    URL.revokeObjectURL(url)
+    const response = await fetch(url)
+    return response.ok ? await response.blob() : null
+  } catch {
+    return null
   }
 }
 
@@ -274,7 +268,7 @@ function Home({ open }: { open(id: string): void }) {
   const useTemplate = (template: TemplateSummary) =>
     run(async () => {
       // The template's own picture stands for the new design until its first save draws one.
-      const [detail, thumbnail] = await Promise.all([catalogTemplates.get(template.slug), template.thumbnail_url ? base64Of(template.thumbnail_url) : undefined])
+      const [detail, thumbnail] = await Promise.all([catalogTemplates.get(template.slug), template.thumbnail_url ? fetched(template.thumbnail_url).then(base64Of) : undefined])
       open((await store.create({ title: template.title, document: migrateDocument(detail.document), thumbnail })).design.id)
     })
   const remove = (design: DesignSummary) => {
@@ -288,7 +282,7 @@ function Home({ open }: { open(id: string): void }) {
   const copy = (design: DesignSummary) => {
     setMenu(null)
     void run(async () => {
-      const [current, thumbnail] = await Promise.all([store.get(design.id), thumbnailOf(design.id)])
+      const [current, thumbnail] = await Promise.all([store.get(design.id), store.picture(design.id).then(base64Of)])
       await store.create({ title: copyTitle(current.design.title), document: current.document, thumbnail })
       setRead((n) => n + 1)
     })
@@ -633,6 +627,8 @@ export function DesignerApp() {
   }, [])
   // The CMS page keeps its own address (#designer/<id>) and hides its title while a design is open.
   useEffect(() => {
+    // The list takes the CMS page's look (its ground, its light or dark colours); the editor keeps its own.
+    blend(embedded && !id)
     tell(id ? { view: 'editor', id } : { view: 'home' })
     if (!id) tell({ dirty: false, busy: false, stuck: false })
   }, [id])

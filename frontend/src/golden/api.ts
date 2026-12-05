@@ -54,6 +54,8 @@ export interface DesignStore {
   remove(id: string): Promise<void>
   /** The picture of the first page as an object URL, or null when the design has none. The caller revokes it. */
   thumbnail(id: string): Promise<string | null>
+  /** The same picture as bytes (a copy of the design takes it along), or null. */
+  picture(id: string): Promise<Blob | null>
 }
 
 interface CmsWindow {
@@ -130,9 +132,12 @@ export function createCmsStore(advertiserId: string | null): DesignStore {
       await call('DELETE', `${root}/${encodeURIComponent(id)}`)
     },
     async thumbnail(id) {
+      const picture = await this.picture(id)
+      return picture && URL.createObjectURL(picture)
+    },
+    async picture(id) {
       try {
-        const response = await call('GET', `${root}/${encodeURIComponent(id)}/thumbnail`)
-        return URL.createObjectURL(await response.blob())
+        return await (await call('GET', `${root}/${encodeURIComponent(id)}/thumbnail`)).blob()
       } catch {
         return null
       }
@@ -193,10 +198,12 @@ export function createMemoryStore(advertiserId: string | null): DesignStore {
       rows.delete(id)
     },
     async thumbnail(id) {
+      const picture = await this.picture(id)
+      return picture && URL.createObjectURL(picture)
+    },
+    async picture(id) {
       const picture = rows.get(id)?.thumbnail
-      if (!picture) return null
-      const bytes = Uint8Array.from(atob(picture), (c) => c.charCodeAt(0))
-      return URL.createObjectURL(new Blob([bytes]))
+      return picture ? new Blob([Uint8Array.from(atob(picture), (c) => c.charCodeAt(0))]) : null
     },
   }
 }
