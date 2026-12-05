@@ -71,3 +71,35 @@ describe('màn ghép tự nhập', () => {
     expect(wallPageSize({ width: 1920, height: 1080 }, 10, 1)).toEqual({ width: 19200, height: 1080 })
   })
 })
+
+describe('bù viền màn', () => {
+  it('trang rộng thêm các khe, mỗi ô vẫn đúng 1920 × 1080 và phần sau khe không thuộc ô nào', async () => {
+    const { wallPageSize, wallTilesOn, tileFitsScreen, tileSize, wallTileOutput, wallMetrics } = await import('./wall')
+    // Khe 1 % bề ngang màn = 19 px (làm tròn) giữa hai màn Full HD.
+    const page = wallPageSize({ width: 1920, height: 1080 }, 3, 2, 0.01)
+    expect(page).toEqual({ width: 3 * 1920 + 2 * 19, height: 2 * 1080 + 19 })
+    expect(tileFitsScreen(page, 3, 2, 0.01)).toBe(true)
+    expect(tileSize(page, 3, 2, 0.01)).toEqual({ width: 1920, height: 1080 })
+    expect(wallTileOutput(page, 3, 2, 0.01)).toEqual({ width: 1920, height: 1080 })
+    const tiles = wallTilesOn(page, 3, 2, 0.01)
+    const { gapPx } = wallMetrics(page, 3, 2, 0.01)
+    const px = tiles.map((t) => ({ left: t.region.x * page.width, right: (t.region.x + t.region.w) * page.width, top: t.region.y * page.height, bottom: (t.region.y + t.region.h) * page.height }))
+    expect(px[0].left).toBeCloseTo(0, 6)
+    expect(px[1].left - px[0].right).toBeCloseTo(gapPx, 6)
+    expect(px[2].right).toBeCloseTo(page.width, 6)
+    expect(px[3].top - px[0].bottom).toBeCloseTo(gapPx, 6)
+    expect(px[5].bottom).toBeCloseTo(page.height, 6)
+    for (const t of tiles) expect(isValidRegion(t.region)).toBe(true)
+  })
+
+  it('không khe thì các ô như cũ', async () => {
+    const { wallTilesOn } = await import('./wall')
+    expect(wallTilesOn({ width: 3840, height: 1080 }, 2, 1, 0)).toEqual(wallTiles(2, 1))
+  })
+
+  it('đổi khe viền trên màn ghép dọc vẫn giữ màn dọc', async () => {
+    const { wallPageSize } = await import('./wall')
+    expect(wallPageSize({ width: 2160, height: 1920 }, 2, 1, 0.03)).toEqual({ width: 2 * 1080 + 32, height: 1920 })
+    expect(wallPageSize({ width: 3840, height: 1080 }, 2, 1, 0.02)).toEqual({ width: 2 * 1920 + 38, height: 1080 })
+  })
+})

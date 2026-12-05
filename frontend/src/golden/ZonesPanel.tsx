@@ -14,7 +14,7 @@ import { defaultVideoOptions } from '@/editor/engine/export/video/options'
 import { asDory } from '@/editor/engine/objects/dory'
 import { createPlaceholder } from '@/editor/engine/objects/factories'
 import ed from '@/editor/chrome/ed.module.css'
-import { WALL_GRIDS, WALL_MAX_COLUMNS, WALL_MAX_ROWS, WALL_MAX_TILES, announceWallExport, isWallGrid, tileFitsScreen, wallPageSize, wallTileOutput, wallTileResolution, wallTiles } from './wall'
+import { WALL_GRIDS, WALL_MAX_COLUMNS, WALL_MAX_ROWS, WALL_MAX_TILES, announceWallExport, WALL_MAX_GAP, isWallGrid, tileFitsScreen, wallMetrics, wallPageSize, wallTileOutput, wallTileResolution, wallTiles, wallTilesOn } from './wall'
 import { ZONE_LAYOUTS, zoneFrames, type ZoneLayout } from './zones'
 
 const HISTORY = 'Chia vùng'
@@ -36,10 +36,11 @@ const PICKED: React.CSSProperties = { borderColor: '#1780ff', boxShadow: 'inset 
  * Đường chia và số ô của màn ghép, vẽ ngay trên trang đang mở: thấy trước màn nào nhận phần nào. Chỉ để xem, không
  * nhận chuột, không vào bản xuất. Bám theo trang khi cuộn và thu phóng; phần ra ngoài vùng làm việc bị cắt.
  */
-function WallOverlay({ pageId, columns, rows }: { pageId: string; columns: number; rows: number }) {
+function WallOverlay({ pageId, columns, rows, gap }: { pageId: string; columns: number; rows: number; gap: number }) {
   const editor = useEditor()
   const clipRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
+  const size = editor.pageSizeOf(pageId)
   useEffect(() => {
     let raf = 0
     const place = (): void => {
@@ -69,9 +70,9 @@ function WallOverlay({ pageId, columns, rows }: { pageId: string; columns: numbe
   }, [editor, pageId, columns, rows])
   return createPortal(
     <div ref={clipRef} hidden aria-hidden="true" data-testid="wall-overlay" style={{ position: 'fixed', overflow: 'hidden', pointerEvents: 'none', zIndex: 5 }}>
-      <div ref={frameRef} style={{ position: 'absolute', display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`, outline: '2px solid #1780ff' }}>
-        {wallTiles(columns, rows).map((t) => (
-          <div key={t.number} style={{ position: 'relative', minWidth: 0, minHeight: 0, borderRight: t.column < columns ? '2px dashed #1780ff' : undefined, borderBottom: t.row < rows ? '2px dashed #1780ff' : undefined }}>
+      <div ref={frameRef} style={{ position: 'absolute', outline: '2px solid #1780ff', background: gap > 0 ? 'repeating-linear-gradient(45deg, rgba(3,41,96,0.55) 0 6px, rgba(3,41,96,0.25) 6px 12px)' : undefined }}>
+        {wallTilesOn(size, columns, rows, gap).map((t) => (
+          <div key={t.number} style={{ position: 'absolute', left: `${t.region.x * 100}%`, top: `${t.region.y * 100}%`, width: `${t.region.w * 100}%`, height: `${t.region.h * 100}%`, boxSizing: 'border-box', border: '1px dashed #1780ff', background: gap > 0 ? 'transparent' : undefined, backdropFilter: undefined }}>
             <span style={{ position: 'absolute', left: 6, top: 6, minWidth: '1.6em', padding: '0 0.35em', lineHeight: 1.6, textAlign: 'center', fontWeight: 600, color: '#fff', background: '#032960', borderRadius: 2, opacity: 0.9 }}>{t.number}</span>
           </div>
         ))}
@@ -97,6 +98,8 @@ function WallSection() {
     setCustom(next)
     setGrid(next)
   }
+  // Khe giữa hai màn, theo phần bề ngang một màn (0 = không bù viền).
+  const [gap, setGap] = useState(0)
   const [work, setWork] = useState<{ tile: number; fraction: number } | null>(null)
   const [problem, setProblem] = useState('')
   const abort = useRef<AbortController | null>(null)
@@ -104,9 +107,9 @@ function WallSection() {
 
   const page = editor.pageSizeOf(activePageId)
   const valid = grid ? isWallGrid(grid[0], grid[1]) : false
-  const fits = grid && valid ? tileFitsScreen(page, grid[0], grid[1]) : true
-  const better = grid && valid ? wallPageSize(page, grid[0], grid[1]) : null
-  const output = grid && valid ? wallTileOutput(page, grid[0], grid[1]) : null
+  const fits = grid && valid ? tileFitsScreen(page, grid[0], grid[1], gap) : true
+  const better = grid && valid ? wallPageSize(page, grid[0], grid[1], gap) : null
+  const output = grid && valid ? wallTileOutput(page, grid[0], grid[1], gap) : null
   const count = grid ? grid[0] * grid[1] : 0
   // Các trang khác cỡ trang đang mở sẽ bị cắt lệch: báo trước khi xuất.
   const mixed = doc.pages.some((p) => { const s = editor.pageSizeOf(p.id); return s.width !== page.width || s.height !== page.height })
@@ -121,10 +124,10 @@ function WallSection() {
       const { runVideoExport } = await import('@/editor/engine/export/video/pipeline')
       const title = editor.state.title
       const pages = editor.state.doc.pages.map((p, index) => ({ page: p, index }))
-      const resolution = wallTileResolution(page, columns, rows)
+      const resolution = wallTileResolution(page, columns, rows, gap)
       const files: { blob: Blob; filename: string }[] = []
       let durationMs = 0
-      for (const t of wallTiles(columns, rows)) {
+      for (const t of wallTilesOn(page, columns, rows, gap)) {
         setWork({ tile: t.number, fraction: 0 })
         const result = await runVideoExport({
           host: hostOf(editor),
@@ -176,6 +179,10 @@ function WallSection() {
           Chia {custom[0]} × {custom[1]}
         </button>
       </div>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '0 0 4px' }}>
+        <NumberField label="Khe viền" showLabel value={Math.round(gap * 1000) / 10} min={0} max={WALL_MAX_GAP * 100} step={0.1} decimals={1} suffix="%" scrub={false} width={132} hint="Khe giữa hai màn, theo % bề ngang một màn. Ví dụ màn rộng 1210 mm, khe 12 mm: 1 %" disabled={work !== null} onChange={(v) => setGap(Math.min(WALL_MAX_GAP, Math.max(0, v / 100)))} />
+        <span style={{ fontSize: 12, opacity: 0.75 }}>{gap > 0 && grid && valid ? `≈ ${Math.round(wallMetrics(page, grid[0], grid[1], gap).gapPx)} px trên trang` : 'bù viền giữa hai màn'}</span>
+      </div>
       {grid && !valid && (
         <p className={ed.sectionTitle} style={{ fontWeight: 400 }} role="alert">
           Màn ghép cần 2 đến {WALL_MAX_TILES} màn.
@@ -183,9 +190,10 @@ function WallSection() {
       )}
       {grid && valid && better && output && (
         <>
-          <WallOverlay pageId={activePageId} columns={grid[0]} rows={grid[1]} />
+          <WallOverlay pageId={activePageId} columns={grid[0]} rows={grid[1]} gap={gap} />
           <p className={ed.sectionTitle} style={{ fontWeight: 400 }} data-testid="wall-info">
             {count} màn{doc.pages.length > 1 ? ` · ${doc.pages.length} trang` : ''} · mỗi tệp {output.width} × {output.height}.{fits ? '' : ` Ô chưa đúng tỉ lệ màn 16:9 nên lên màn sẽ có viền; trang ${better.width} × ${better.height} thì vừa.`}
+            {gap > 0 ? ' Phần hình sau khe viền (gạch chéo) không màn nào phát.' : ''}
             {mixed ? ' Các trang khác cỡ nhau: đặt cùng cỡ để ô cắt đúng.' : ''}
           </p>
           {!fits && (

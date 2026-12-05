@@ -28,15 +28,15 @@ export function isWallGrid(columns: number, rows: number): boolean {
  * phóng ảnh); bộ xuất vẽ cả trang cho mỗi khung hình, nên màn ghép trên 16 ô xuất 720p để trình duyệt chịu được.
  * Ô chưa đúng tỉ lệ màn giữ cỡ của trang.
  */
-export function wallTileResolution(page: { width: number; height: number }, columns: number, rows: number): 'design' | 720 | 1080 {
-  if (!tileFitsScreen(page, columns, rows)) return 'design'
+export function wallTileResolution(page: { width: number; height: number }, columns: number, rows: number, gap = 0): 'design' | 720 | 1080 {
+  if (!tileFitsScreen(page, columns, rows, gap)) return 'design'
   return columns * rows > 16 ? 720 : 1080
 }
 
 /** Cỡ tệp của một ô sau khi xuất. */
-export function wallTileOutput(page: { width: number; height: number }, columns: number, rows: number): { width: number; height: number } {
-  const tile = tileSize(page, columns, rows)
-  const short = wallTileResolution(page, columns, rows)
+export function wallTileOutput(page: { width: number; height: number }, columns: number, rows: number, gap = 0): { width: number; height: number } {
+  const tile = tileSize(page, columns, rows, gap)
+  const short = wallTileResolution(page, columns, rows, gap)
   if (short === 'design') return tile
   return tile.height > tile.width ? { width: short, height: Math.round((short * 16) / 9) } : { width: Math.round((short * 16) / 9), height: short }
 }
@@ -58,23 +58,57 @@ export function wallTiles(columns: number, rows: number): WallTile[] {
   return tiles
 }
 
-/** Cỡ một ô trên trang, theo điểm ảnh. */
-export function tileSize(page: { width: number; height: number }, columns: number, rows: number): { width: number; height: number } {
-  return { width: Math.round(page.width / columns), height: Math.round(page.height / rows) }
+/** Khe giữa hai màn lớn nhất, tính theo phần bề ngang của một màn (10 %). */
+export const WALL_MAX_GAP = 0.1
+
+type Page = { width: number; height: number }
+
+/**
+ * Bù viền: giữa hai màn đặt sát nhau có một khe (viền của hai màn). Phần hình nằm sau khe không màn nào phát, nên vật
+ * đi qua khe vẫn thẳng hàng như nhìn qua khung cửa sổ. `gap` là bề rộng khe theo phần bề ngang của một màn; khe ngang
+ * và khe dọc rộng bằng nhau trên trang. Trả về cỡ ô và khe theo điểm ảnh của trang (chưa làm tròn).
+ */
+export function wallMetrics(page: Page, columns: number, rows: number, gap = 0): { tileWidth: number; tileHeight: number; gapPx: number } {
+  const tileWidth = page.width / (columns + (columns - 1) * gap)
+  const gapPx = gap * tileWidth
+  const tileHeight = Math.max(1, (page.height - (rows - 1) * gapPx) / rows)
+  return { tileWidth, tileHeight, gapPx }
 }
 
-/** Cỡ trang để mỗi ô đúng một màn Full HD cùng chiều với trang (ngang 1920 × 1080, dọc 1080 × 1920). */
-export function wallPageSize(page: { width: number; height: number }, columns: number, rows: number): { width: number; height: number } {
-  const tile = tileSize(page, columns, rows)
-  // Ô đã đúng tỉ lệ màn thì giữ chiều của ô; chưa thì theo chiều của trang (trang ngang cho màn ngang).
-  const portrait = tileFitsScreen(page, columns, rows) ? tile.height > tile.width : page.height > page.width
-  return { width: columns * (portrait ? 1080 : 1920), height: rows * (portrait ? 1920 : 1080) }
+/** Các ô của màn ghép trên một trang, có tính khe viền. Không có khe thì giống `wallTiles`. */
+export function wallTilesOn(page: Page, columns: number, rows: number, gap = 0): WallTile[] {
+  if (!(gap > 0)) return wallTiles(columns, rows)
+  const { tileWidth, tileHeight, gapPx } = wallMetrics(page, columns, rows, gap)
+  return wallTiles(columns, rows).map((t) => ({
+    ...t,
+    region: { x: ((t.column - 1) * (tileWidth + gapPx)) / page.width, y: ((t.row - 1) * (tileHeight + gapPx)) / page.height, w: tileWidth / page.width, h: tileHeight / page.height },
+  }))
+}
+
+/** Cỡ một ô trên trang, theo điểm ảnh. */
+export function tileSize(page: Page, columns: number, rows: number, gap = 0): { width: number; height: number } {
+  const { tileWidth, tileHeight } = wallMetrics(page, columns, rows, gap)
+  return { width: Math.round(tileWidth), height: Math.round(tileHeight) }
+}
+
+/** Cỡ trang để mỗi ô đúng một màn Full HD cùng chiều với trang (ngang 1920 × 1080, dọc 1080 × 1920), cộng các khe viền. */
+export function wallPageSize(page: Page, columns: number, rows: number, gap = 0): { width: number; height: number } {
+  const { tileWidth, tileHeight } = wallMetrics(page, columns, rows, gap)
+  // Ô đã gần tỉ lệ màn (lệch dưới 10 %, ví dụ vừa đổi khe viền) thì giữ chiều của ô; chưa thì theo chiều của trang
+  // (trang ngang cho màn ngang).
+  const ratio = tileWidth / tileHeight
+  const near = (screen: number): boolean => Math.abs(ratio - screen) / screen < 0.1
+  const portrait = near(9 / 16) ? true : near(16 / 9) ? false : page.height > page.width
+  const width = portrait ? 1080 : 1920
+  const height = portrait ? 1920 : 1080
+  const gapPx = Math.round(gap * width)
+  return { width: columns * width + (columns - 1) * gapPx, height: rows * height + (rows - 1) * gapPx }
 }
 
 /** Ô có đúng tỉ lệ màn 16:9 hoặc 9:16 (lệch dưới 1 %), nên lên màn không méo, không viền. */
-export function tileFitsScreen(page: { width: number; height: number }, columns: number, rows: number): boolean {
-  const tile = tileSize(page, columns, rows)
-  const ratio = tile.width / tile.height
+export function tileFitsScreen(page: Page, columns: number, rows: number, gap = 0): boolean {
+  const { tileWidth, tileHeight } = wallMetrics(page, columns, rows, gap)
+  const ratio = tileWidth / tileHeight
   return Math.abs(ratio - 16 / 9) < 0.018 || Math.abs(ratio - 9 / 16) < 0.006
 }
 

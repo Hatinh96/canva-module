@@ -107,9 +107,8 @@ export class FrameComposer {
     ctx.fillStyle = entered.bars
     ctx.fillRect(0, 0, frame.width, frame.height)
     if (this.options.region) {
-      // One screen of a wall: the page is larger than the frame and the frame shows the region.
-      const { x, y, width, height } = entered.place
-      ctx.drawImage(bitmap, Math.round(x), Math.round(y), Math.round(width), Math.round(height))
+      // One screen of a wall: the bitmap is the region of the page (see `enter`), which has the frame's shape.
+      ctx.drawImage(bitmap, 0, 0, frame.width, frame.height)
       ctx.restore()
       return
     }
@@ -153,7 +152,9 @@ export class FrameComposer {
     this.entered = null
     const { frame, fit, region } = this.options
     const { rect, scale } = region ? placeRegion(segment.size, frame, region) : placePage(segment.size, frame, fit)
-    const renderer = await createFrameRenderer(segment.page, segment.size, this.options.loadContext, { multiplier: scale, media: this.options.media })
+    // One screen of a wall: only its part of the page is drawn, at the scale that makes it cover the frame.
+    const window = region ? { x: region.x * segment.size.width, y: region.y * segment.size.height, w: region.w * segment.size.width, h: region.h * segment.size.height } : undefined
+    const renderer = await createFrameRenderer(segment.page, segment.size, this.options.loadContext, { multiplier: scale, media: this.options.media, window })
     if (this.disposed) {
       renderer.dispose()
       throw new DOMException('Export cancelled', 'AbortError')

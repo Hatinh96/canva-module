@@ -45,6 +45,11 @@ export interface FrameRendererOptions {
   media?: ClipMediaFactory
   /** A clip's picture changed on its own (a seek landed while the clock stood still): draw the frame again. */
   onMediaFrame?: () => void
+  /**
+   * Draw only this part of the page (page px): the bitmap is the window, not the page. One screen of a video wall needs
+   * its own part only, so nothing of the rest of the page is rasterised or composed for it.
+   */
+  window?: { x: number; y: number; w: number; h: number }
 }
 
 export interface FrameRenderer {
@@ -451,14 +456,15 @@ export async function createFrameRenderer(page: DocPage, size: PageDims, ctx: Lo
   background?.object.set({ strokeWidth: 0 })
   const layers: Layer[] = []
   const pageRect: Rect = { x: 0, y: 0, w: size.width, h: size.height }
+  const seen: Rect = options.window ? intersect(options.window, pageRect) : pageRect
   const reach: Rect = { x: -size.width * OFF_PAGE_MARGIN, y: -size.height * OFF_PAGE_MARGIN, w: size.width * (1 + 2 * OFF_PAGE_MARGIN), h: size.height * (1 + 2 * OFF_PAGE_MARGIN) }
 
   let run: FabricObject[] = []
   const flushRun = (first: boolean): void => {
     if (!first && run.length === 0) return
-    let region = pageRect
+    let region = seen
     if (!first) {
-      region = intersect(unionRect(run.map((o) => boundsOf(o, shadowPad(o)))), pageRect)
+      region = intersect(unionRect(run.map((o) => boundsOf(o, shadowPad(o)))), seen)
     }
     const tile = region.w > 0 && region.h > 0 ? placeTile(run, first ? background : null, region, m) : null
     if (tile) layers.push({ kind: 'static', tile })
@@ -478,7 +484,8 @@ export async function createFrameRenderer(page: DocPage, size: PageDims, ctx: Lo
     const centre = obj.getCenterPoint()
     const box: Box = { cx: centre.x, cy: centre.y, w: obj.getScaledWidth(), h: obj.getScaledHeight(), angle: obj.angle ?? 0 }
     const pad = shadowPad(obj)
-    const region = intersect(boundsOf(obj, pad), reach)
+    // A clip that does not move is only ever seen inside the window; an animated object may travel into it.
+    const region = intersect(boundsOf(obj, pad), isAnimated(doc) ? reach : seen)
     const kinds = unitKinds(doc)
     const boxes = new Map<SplitBy, UnitBox[]>()
     for (const by of kinds) {
@@ -508,8 +515,10 @@ export async function createFrameRenderer(page: DocPage, size: PageDims, ctx: Lo
   })
   flushRun(first)
 
-  const width = Math.max(1, Math.round(size.width * m))
-  const height = Math.max(1, Math.round(size.height * m))
+  const width = Math.max(1, Math.round(seen.w * m))
+  const height = Math.max(1, Math.round(seen.h * m))
+  const originX = Math.round(seen.x * m)
+  const originY = Math.round(seen.y * m)
   const canvas = createCanvas(width, height)
   const surface = context2d(canvas)
   const animated = layers.filter((l): l is AnimatedLayer => l.kind === 'animated')
@@ -539,6 +548,7 @@ export async function createFrameRenderer(page: DocPage, size: PageDims, ctx: Lo
       surface.setTransform(1, 0, 0, 1, 0, 0)
       surface.globalAlpha = 1
       surface.clearRect(0, 0, width, height)
+      surface.setTransform(1, 0, 0, 1, -originX, -originY)
       let next = 0
       for (const layer of layers) {
         if (layer.kind === 'static') drawPlaced(surface, layer.tile)
