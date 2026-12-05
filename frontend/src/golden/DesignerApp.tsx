@@ -17,6 +17,9 @@ import { channelsToChoose, libraryTakes, sendToLibrary, type Channel } from './l
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
 import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
 import { takeWallExport, type WallExport } from './wall'
+import { linkPlaylist, linkedDesign, measureProgramAssets, playlistOfDesign, programToDocument, takeImportRequest } from './importProgram'
+import { resolveLibrarySrc } from './media'
+import { resolveLibraryVideoSrc } from './videos'
 import { catalogTemplates } from './catalog'
 import { ago, copyTitle, findDesigns, newestFirst } from './home'
 import './designer.css'
@@ -269,6 +272,30 @@ function Home({ open }: { open(id: string): void }) {
       setBusy(false)
     }
   }
+  // "Sửa bố cục" của một danh sách phát trong CMS: mở thiết kế đã làm cho nó, hoặc chuyển bố cục cũ thành thiết kế mới.
+  const imported = useRef(false)
+  useEffect(() => {
+    if (imported.current) return
+    imported.current = true
+    const request = takeImportRequest()
+    if (!request) return
+    void run(async () => {
+      const linked = request.playlistId ? linkedDesign(request.playlistId) : null
+      if (linked) {
+        const found = await store.get(linked).then(
+          () => true,
+          () => false,
+        )
+        if (found) return open(linked)
+      }
+      const sizes = await measureProgramAssets(request.program, request.assets, (src) => resolveLibrarySrc(store.advertiserId, src) ?? resolveLibraryVideoSrc(store.advertiserId, src))
+      const made = programToDocument(request.program, sizes)
+      const design = (await store.create({ title: request.playlistName || made.title, document: made.document })).design
+      if (request.playlistId) linkPlaylist(request.playlistId, design.id, request.playlistName || made.title)
+      open(design.id)
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const start = (title: string, width: number, height: number) =>
     run(async () => open((await store.create({ title, document: createBlankDocument(width, height) })).design.id))
   const useTemplate = (template: TemplateSummary) =>
@@ -536,6 +563,7 @@ const LIBRARY = advertiserId ? 'Tệp của tôi' : 'Kho tệp'
 function Exported({ files, download, close, wall }: { files: readonly ExportFile[]; download(): void; close(): void; wall: WallExport | null }) {
   const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done'; assets: string[] } | { step: 'failed'; message: string }>({ step: 'ask' })
   const fit = files.filter((file) => libraryTakes(file.blob))
+  const [playlist] = useState(() => playlistOfDesign(new URLSearchParams(location.search).get('id')))
   // With "Tất cả kênh" selected in the CMS the file still goes into one channel: the person picks it here.
   const [channels, setChannels] = useState<Channel[]>([])
   const [channel, setChannel] = useState('')
@@ -596,9 +624,14 @@ function Exported({ files, download, close, wall }: { files: readonly ExportFile
               Chọn màn cho từng ô
             </button>
           )}
+          {state.step === 'done' && embedded && !advertiserId && !wall && playlist && (
+            <button type="button" className="gd-primary" title="Mở danh sách phát này với tệp vừa lưu làm bản mới" onClick={() => tell({ open: 'program', assets: state.assets, playlistId: playlist.playlistId })}>
+              Cập nhật “{playlist.name || 'danh sách phát'}”
+            </button>
+          )}
           {state.step === 'done' && embedded && !advertiserId && !wall && (
             <>
-              <button type="button" className="gd-primary" title="Chọn màn rồi phát tệp vừa lưu" onClick={() => tell({ open: 'play', assets: state.assets })}>
+              <button type="button" className={playlist ? undefined : 'gd-primary'} title="Chọn màn rồi phát tệp vừa lưu" onClick={() => tell({ open: 'play', assets: state.assets })}>
                 Phát lên màn
               </button>
               <button type="button" title="Tạo danh sách phát có tệp vừa lưu" onClick={() => tell({ open: 'program', assets: state.assets })}>

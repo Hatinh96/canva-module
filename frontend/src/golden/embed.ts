@@ -15,7 +15,7 @@ export type EmbedNews =
   | { library: number }
   | { open: 'library' }
   /** The files just saved into Kho tệp: `play` opens the CMS's send window with them, `program` a new playlist. */
-  | { open: 'play' | 'program'; assets: string[] }
+  | { open: 'play' | 'program'; assets: string[]; /** `program` only: the playlist these files are a new version of. */ playlistId?: string }
   /** One file per screen of a video wall, in screen order (left to right, top to bottom): the CMS asks which screen takes which. */
   | { open: 'wall'; assets: string[]; columns: number; rows: number; name: string; durationMs: number }
 
