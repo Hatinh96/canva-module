@@ -16,7 +16,8 @@ import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type Des
 import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
 import './designer.css'
 
-const EditorApp = lazy(() => import('@/editor').then((m) => ({ default: m.EditorApp })))
+// Bảng riêng của Golden (Bố cục vùng) đăng ký sau các bảng có sẵn, cùng lúc trình biên tập được nạp.
+const EditorApp = lazy(() => import('@/editor').then(async (m) => (await import('./ZonesPanel'), { default: m.EditorApp })))
 
 /** Sizes of the screens Golden CMS plays on, then the common social formats. */
 const SIZES: { label: string; hint: string; width: number; height: number }[] = [
