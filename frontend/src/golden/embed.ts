@@ -16,6 +16,8 @@ export type EmbedNews =
   | { open: 'library' }
   /** The files just saved into Kho tệp: `play` opens the CMS's send window with them, `program` a new playlist. */
   | { open: 'play' | 'program'; assets: string[] }
+  /** One file per screen of a video wall, in screen order (left to right, top to bottom): the CMS asks which screen takes which. */
+  | { open: 'wall'; assets: string[]; columns: number; rows: number; name: string; durationMs: number }
 
 /** Inside the CMS page: asked for by the address and really inside a frame of the same origin. */
 export function isEmbedded(search: string = location.search): boolean {

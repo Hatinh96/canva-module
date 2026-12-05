@@ -31,6 +31,24 @@ export interface VideoOptions {
   dither: boolean
   /** Seconds each page is held (after it has built up); `null` = every page keeps its own time (5 s when it has none). */
   pageSeconds: number | null
+  /**
+   * Only this part of every page goes into the video, and it takes the whole frame (one screen of a video wall). The
+   * numbers are fractions of the page, 0..1; absent = the whole page.
+   */
+  region?: PageRegion
+}
+
+export interface PageRegion {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** A region lies inside the page and is not empty. */
+export function isValidRegion(r: PageRegion): boolean {
+  const ok = (n: number): boolean => Number.isFinite(n) && n >= 0 && n <= 1
+  return ok(r.x) && ok(r.y) && ok(r.w) && ok(r.h) && r.w > 0 && r.h > 0 && r.x + r.w <= 1 + 1e-9 && r.y + r.h <= 1 + 1e-9
 }
 
 export const VIDEO_FORMATS: readonly VideoFormat[] = ['mp4', 'webm', 'gif']
@@ -130,6 +148,7 @@ export function isValidVideoOptions(options: VideoOptions): boolean {
     Number.isInteger(options.loops) &&
     options.loops >= 0 &&
     options.loops <= MAX_LOOPS &&
-    (options.pageSeconds === null || (Number.isFinite(options.pageSeconds) && options.pageSeconds >= PAGE_SECONDS_RANGE.min && options.pageSeconds <= PAGE_SECONDS_RANGE.max))
+    (options.pageSeconds === null || (Number.isFinite(options.pageSeconds) && options.pageSeconds >= PAGE_SECONDS_RANGE.min && options.pageSeconds <= PAGE_SECONDS_RANGE.max)) &&
+    (options.region === undefined || isValidRegion(options.region))
   )
 }

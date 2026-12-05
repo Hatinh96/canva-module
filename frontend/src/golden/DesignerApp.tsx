@@ -14,6 +14,7 @@ import { createGoldenAdapter } from './adapter'
 import { channelsToChoose, libraryTakes, sendToLibrary, type Channel } from './library'
 import { CmsError, createCmsStore, createMemoryStore, type DesignStore, type DesignSummary } from './api'
 import { isEmbedded, isFlushRequest, saveNews, tell } from './embed'
+import { takeWallExport, type WallExport } from './wall'
 import './designer.css'
 
 // Bảng riêng của Golden (Bố cục vùng) đăng ký sau các bảng có sẵn, cùng lúc trình biên tập được nạp.
@@ -315,7 +316,7 @@ const LIBRARY = advertiserId ? 'Tệp của tôi' : 'Kho tệp'
  * After an export: the files go into the CMS library (ready to put on screens) or to the computer.
  * The library takes PNG, JPG, WebP, MP4 and WebM; a PDF, SVG, GIF or ZIP can only be downloaded.
  */
-function Exported({ files, download, close }: { files: readonly ExportFile[]; download(): void; close(): void }) {
+function Exported({ files, download, close, wall }: { files: readonly ExportFile[]; download(): void; close(): void; wall: WallExport | null }) {
   const [state, setState] = useState<{ step: 'ask' } | { step: 'sending'; done: number; fraction: number } | { step: 'done'; assets: string[] } | { step: 'failed'; message: string }>({ step: 'ask' })
   const fit = files.filter((file) => libraryTakes(file.blob))
   // With "Tất cả kênh" selected in the CMS the file still goes into one channel: the person picks it here.
@@ -339,7 +340,7 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
       const assets: string[] = []
       for (const [index, file] of fit.entries()) {
         setState({ step: 'sending', done: index, fraction: 0 })
-        assets.push(await sendToLibrary(advertiserId, file.blob, libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null))
+        assets.push(await sendToLibrary(advertiserId, file.blob, wall ? libraryName(file.filename, `${openTitle} · ô ${index + 1}`, 0, 1) : libraryName(file.filename, openTitle, index, fit.length), (fraction) => setState({ step: 'sending', done: index, fraction }), channel || null))
       }
       setState({ step: 'done', assets })
       tell({ library: fit.length })
@@ -351,7 +352,7 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
   return (
     <div className="gd-veil" role="presentation">
       <div className="gd-dialog" role="dialog" aria-modal="true" aria-label="Tệp đã xuất">
-        <h2>{files.length === 1 ? files[0].filename : `${files.length} tệp đã xuất`}</h2>
+        <h2>{wall ? `Màn ghép ${wall.columns} × ${wall.rows}: ${files.length} ô` : files.length === 1 ? files[0].filename : `${files.length} tệp đã xuất`}</h2>
         {state.step === 'sending' && <p role="status">Đang lưu vào {LIBRARY}… {fit.length > 1 ? `${state.done + 1}/${fit.length} · ` : ''}{Math.round(state.fraction * 100)}%</p>}
         {state.step === 'done' && <p role="status">Đã lưu vào {LIBRARY}{embedded ? '.' : '. Mở CMS để phát lên màn.'}</p>}
         {state.step === 'failed' && <p className="gd-alert" role="alert">{state.message}</p>}
@@ -373,7 +374,12 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
             </button>
           )}
           {/* Staff: the saved files go straight on to screens through the CMS's own send window, or into a new playlist. */}
-          {state.step === 'done' && embedded && !advertiserId && (
+          {state.step === 'done' && embedded && !advertiserId && wall && state.assets.length === wall.columns * wall.rows && (
+            <button type="button" className="gd-primary" title="Chọn màn nhận từng ô rồi gửi" onClick={() => tell({ open: 'wall', assets: state.assets, columns: wall.columns, rows: wall.rows, name: wall.name, durationMs: wall.durationMs })}>
+              Chọn màn cho từng ô
+            </button>
+          )}
+          {state.step === 'done' && embedded && !advertiserId && !wall && (
             <>
               <button type="button" className="gd-primary" title="Chọn màn rồi phát tệp vừa lưu" onClick={() => tell({ open: 'play', assets: state.assets })}>
                 Phát lên màn
@@ -398,9 +404,9 @@ function Exported({ files, download, close }: { files: readonly ExportFile[]; do
 
 export function DesignerApp() {
   const [id, setId] = useState(() => new URLSearchParams(location.search).get('id'))
-  const [exported, setExported] = useState<{ files: readonly ExportFile[]; download(): void } | null>(null)
+  const [exported, setExported] = useState<{ files: readonly ExportFile[]; download(): void; wall: WallExport | null } | null>(null)
   useEffect(() => {
-    setExportSink((files, download) => setExported({ files, download }))
+    setExportSink((files, download) => setExported({ files, download, wall: takeWallExport(files) }))
     return () => setExportSink(null)
   }, [])
   useEffect(() => {
@@ -420,7 +426,7 @@ export function DesignerApp() {
   return (
     <>
       {id ? <Editor id={id} back={() => go(null)} /> : <Home open={go} />}
-      {exported && <Exported files={exported.files} download={exported.download} close={() => setExported(null)} />}
+      {exported && <Exported files={exported.files} download={exported.download} wall={exported.wall} close={() => setExported(null)} />}
     </>
   )
 }

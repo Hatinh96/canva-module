@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest'
+import { isValidRegion } from '@/editor/engine/export/video/options'
+import { placeRegion, regionSize } from '@/editor/engine/export/video/geometry'
+import { WALL_GRIDS, announceWallExport, takeWallExport, tileFitsScreen, wallPageSize, wallTiles } from './wall'
+
+describe('wallTiles', () => {
+  it('đánh số trái sang phải, trên xuống dưới và phủ kín trang', () => {
+    for (const [columns, rows] of WALL_GRIDS) {
+      const tiles = wallTiles(columns, rows)
+      expect(tiles.map((t) => t.number)).toEqual(Array.from({ length: columns * rows }, (_, i) => i + 1))
+      expect(tiles.every((t) => isValidRegion(t.region))).toBe(true)
+      expect(tiles.reduce((sum, t) => sum + t.region.w * t.region.h, 0)).toBeCloseTo(1, 9)
+    }
+    expect(wallTiles(2, 2)[2]).toEqual({ number: 3, row: 2, column: 1, region: { x: 0, y: 0.5, w: 0.5, h: 0.5 } })
+  })
+
+  it('cỡ trang gợi ý cho mỗi ô một màn Full HD', () => {
+    expect(wallPageSize({ width: 1920, height: 1080 }, 2, 1)).toEqual({ width: 3840, height: 1080 })
+    expect(wallPageSize({ width: 1920, height: 1080 }, 2, 2)).toEqual({ width: 3840, height: 2160 })
+    expect(wallPageSize({ width: 1080, height: 1920 }, 3, 1)).toEqual({ width: 3240, height: 1920 })
+    expect(tileFitsScreen({ width: 3840, height: 1080 }, 2, 1)).toBe(true)
+    expect(tileFitsScreen({ width: 1920, height: 1080 }, 2, 1)).toBe(false)
+    expect(tileFitsScreen({ width: 3840, height: 2160 }, 2, 2)).toBe(true)
+  })
+
+  it('hộp tệp đã xuất chỉ nhận màn ghép của đúng lượt xuất', () => {
+    const files = [1, 2]
+    announceWallExport(files, { columns: 2, rows: 1, name: 'a', durationMs: 5000 })
+    expect(takeWallExport([1, 2])).toBeNull()
+    announceWallExport(files, { columns: 2, rows: 1, name: 'a', durationMs: 5000 })
+    expect(takeWallExport(files)).toEqual({ columns: 2, rows: 1, name: 'a', durationMs: 5000 })
+    expect(takeWallExport(files)).toBeNull()
+  })
+})
+
+describe('vùng của trang trong khung video', () => {
+  it('ô 2 của màn ghép 2 × 1 lấp đúng khung, trang lệch sang trái một khung', () => {
+    const page = { width: 3840, height: 1080 }
+    const region = wallTiles(2, 1)[1].region
+    expect(regionSize(page, region)).toEqual({ width: 1920, height: 1080 })
+    expect(placeRegion(page, { width: 1920, height: 1080 }, region)).toEqual({ rect: { x: -1920, y: 0, width: 3840, height: 1080 }, scale: 1 })
+  })
+
+  it('ô không cùng tỉ lệ khung thì phủ kín, không kéo méo', () => {
+    const placed = placeRegion({ width: 1920, height: 1080 }, { width: 960, height: 1080 }, { x: 0, y: 0, w: 0.5, h: 1 })
+    expect(placed.scale).toBe(1)
+    expect(placed.rect).toEqual({ x: 0, y: 0, width: 1920, height: 1080 })
+  })
+
+  it('vùng ngoài trang bị từ chối', () => {
+    expect(isValidRegion({ x: 0.6, y: 0, w: 0.5, h: 1 })).toBe(false)
+    expect(isValidRegion({ x: 0, y: 0, w: 0, h: 1 })).toBe(false)
+  })
+})

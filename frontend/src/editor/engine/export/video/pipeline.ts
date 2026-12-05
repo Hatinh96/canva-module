@@ -28,7 +28,7 @@ import { etaMs } from './estimate'
 import { GifTooLargeError } from './gifProtocol'
 import { FORMAT_RULES, type VideoOptions, isValidVideoOptions } from './options'
 import { FrameCursor, type FramePlan, frameCount, frameDurationUs, frameTimestampUs, gifDelayCs, repeatsPrevious } from './schedule'
-import { frameSize } from './geometry'
+import { frameSize, regionSize } from './geometry'
 import { Slicer, waitForQueue } from './slicer'
 import { clipSoundOf, compileTimeline, slotDurationsMs } from './timeline'
 import { AUDIO_RATE, type Deps, type Prepared, type VideoJob, type VideoProgress, type VideoResult, type VideoWarning, fileNameFor } from './types'
@@ -50,7 +50,7 @@ export function prepare(document: DoryDocument, pages: readonly { page: DocPage;
   const sized = pages.map((p) => ({ ...p, size: pageSize(document, p.page) }))
   const timeline = compileTimeline(sized, { pageSeconds: options.pageSeconds })
   if (timeline.totalMs > FORMAT_RULES[options.format].maxMs) throw new VideoExportError('too-long', 'The video is longer than this format allows.')
-  const frame = frameSize(sized[0].size, options.resolution, options.format)
+  const frame = frameSize(regionSize(sized[0].size, options.region), options.resolution, options.format)
   const audible = readTracks(document).some(isAudible) || clipSoundOf(timeline).length > 0
   return { timeline, frame, frames: frameCount(timeline.totalMs, options.fps), hasSound: options.format !== 'gif' && options.audio && audible }
 }
@@ -152,7 +152,7 @@ async function runWebCodecs(job: VideoJob, prepared: Prepared, plan: Extract<Enc
       failure ??= error
     },
   })
-  const composer = new FrameComposer({ frame, fit: options.fit, loadContext: job.host.loadContext, readback: false, media: exportSources })
+  const composer = new FrameComposer({ frame, fit: options.fit, loadContext: job.host.loadContext, readback: false, media: exportSources, region: options.region })
   try {
     encoder.configure(plan.video.config)
     const cursor = new FrameCursor(timeline, fps)
@@ -214,7 +214,7 @@ async function runGif(job: VideoJob, prepared: Prepared, deps: Deps, startedAt: 
   const framesStartAt = { value: deps.now() }
   const report = progressReporter(job, deps, startedAt, framesStartAt, { sound: 0, finishing: 0.03 })
   const sink = await createGifSink({ width: frame.width, height: frame.height, loops: options.loops, dither: options.dither, maxBytes: GIF_MAX_BYTES }, deps.gifWorker)
-  const composer = new FrameComposer({ frame, fit: options.fit, loadContext: job.host.loadContext, readback: true, media: exportSources })
+  const composer = new FrameComposer({ frame, fit: options.fit, loadContext: job.host.loadContext, readback: true, media: exportSources, region: options.region })
   try {
     const cursor = new FrameCursor(timeline, fps)
     const slicer = new Slicer()

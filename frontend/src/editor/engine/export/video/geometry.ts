@@ -4,7 +4,7 @@
  */
 import type { DocPage } from '@/types/document'
 import { parseColor, rgbaToHex } from '../../colors'
-import { FORMAT_RULES, type FitMode, type Resolution, type VideoFormat } from './options'
+import { FORMAT_RULES, type FitMode, type PageRegion, type Resolution, type VideoFormat } from './options'
 
 export interface Size {
   width: number
@@ -55,6 +55,22 @@ export function placePage(page: Size, frame: Size, mode: FitMode): { rect: Rect;
   const nearly = (a: number, b: number): boolean => Math.abs(a - b) <= 1
   if (nearly(width, frame.width) && nearly(height, frame.height)) return { rect: { x: 0, y: 0, width: frame.width, height: frame.height }, scale }
   return { rect: { x: (frame.width - width) / 2, y: (frame.height - height) / 2, width, height }, scale }
+}
+
+/** The size in px of a region of a page (the whole page when there is none). */
+export function regionSize(page: Size, region?: PageRegion): Size {
+  return region ? { width: Math.max(1, Math.round(page.width * region.w)), height: Math.max(1, Math.round(page.height * region.h)) } : page
+}
+
+/**
+ * Where a page goes so that `region` of it covers the frame: the page is scaled until the region is at least as large
+ * as the frame (the same on both axes, nothing is stretched) and moved so that the region's centre is the frame's.
+ */
+export function placeRegion(page: Size, frame: Size, region: PageRegion): { rect: Rect; scale: number } {
+  const scale = Math.max(frame.width / (page.width * region.w), frame.height / (page.height * region.h))
+  const cx = (region.x + region.w / 2) * page.width * scale
+  const cy = (region.y + region.h / 2) * page.height * scale
+  return { rect: { x: frame.width / 2 - cx, y: frame.height / 2 - cy, width: page.width * scale, height: page.height * scale }, scale }
 }
 
 /** True when the page covers the frame exactly, so its bitmap can be handed to the encoder without a copy. */

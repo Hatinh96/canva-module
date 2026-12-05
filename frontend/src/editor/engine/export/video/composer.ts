@@ -16,8 +16,8 @@ import { drawTransition } from '../../../animation/transitionRenderer'
 import { type ClipLook, drawWithLook } from '../../../clips/look'
 import { parseColor } from '../../colors'
 import type { LoadContext } from '../../serialization'
-import { type Rect, type Size, barColour, coversFrame, placePage } from './geometry'
-import type { FitMode } from './options'
+import { type Rect, type Size, barColour, coversFrame, placePage, placeRegion } from './geometry'
+import type { FitMode, PageRegion } from './options'
 import type { FramePlan } from './schedule'
 import type { Segment } from './timeline'
 
@@ -29,6 +29,8 @@ export interface ComposerOptions {
   readback: boolean
   /** Where video clips get their pictures (each frame waits for the exact one); without it clips show their poster. */
   media?: ClipMediaFactory
+  /** Only this part of every page is drawn, over the whole frame (one screen of a video wall). */
+  region?: PageRegion
 }
 
 interface Entered {
@@ -104,6 +106,13 @@ export class FrameComposer {
     ctx.globalCompositeOperation = 'source-over'
     ctx.fillStyle = entered.bars
     ctx.fillRect(0, 0, frame.width, frame.height)
+    if (this.options.region) {
+      // One screen of a wall: the page is larger than the frame and the frame shows the region.
+      const { x, y, width, height } = entered.place
+      ctx.drawImage(bitmap, Math.round(x), Math.round(y), Math.round(width), Math.round(height))
+      ctx.restore()
+      return
+    }
     if (this.options.fit === 'blur' && !entered.covers) {
       const cover = Math.max(frame.width / bitmap.width, frame.height / bitmap.height)
       const w = bitmap.width * cover
@@ -142,14 +151,14 @@ export class FrameComposer {
     }
     if (previous) previous.renderer.dispose()
     this.entered = null
-    const { frame, fit } = this.options
-    const { rect, scale } = placePage(segment.size, frame, fit)
+    const { frame, fit, region } = this.options
+    const { rect, scale } = region ? placeRegion(segment.size, frame, region) : placePage(segment.size, frame, fit)
     const renderer = await createFrameRenderer(segment.page, segment.size, this.options.loadContext, { multiplier: scale, media: this.options.media })
     if (this.disposed) {
       renderer.dispose()
       throw new DOMException('Export cancelled', 'AbortError')
     }
-    const covers = coversFrame(rect, frame)
+    const covers = !region && coversFrame(rect, frame)
     const entered: Entered = { segment, renderer, place: rect, bars: barColour(segment.page), covers, direct: covers && isOpaquePage(segment.page) }
     this.entered = entered
     if (segment.transition) {
