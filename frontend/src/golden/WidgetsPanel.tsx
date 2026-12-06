@@ -15,7 +15,7 @@ import styles from '@/editor/toolbar/sections/sections.module.css'
 import { EMBED_TYPE, isEmbedded, tell } from './embed'
 import { GoldenWidget } from './GoldenWidget'
 import { openDesign } from './openDesign'
-import { WIDGET_KIND_ID, WIDGET_KINDS, WIDGET_OPACITY, WIDGET_QR, WIDGET_TEXT_MAX, WIDGET_TICKER, linkWidgets, newWidget, readWidget, startFrame, widgetHint, widgetLabel, widgetsNews, type WidgetKind, type WidgetSpec } from './widgets'
+import { WIDGET_FONTS, WIDGET_KIND_ID, WIDGET_KINDS, WIDGET_OPACITY, WIDGET_PLATE_OPACITY, WIDGET_QR, WIDGET_RADIUS, WIDGET_TEXT_MAX, WIDGET_TEXT_SCALE, WIDGET_TICKER, widgetFontLabel, linkWidgets, newWidget, readWidget, startFrame, widgetHint, widgetLabel, widgetsNews, type WidgetKind, type WidgetSpec } from './widgets'
 
 const HISTORY = 'Thêm tiện ích'
 const ICON: Record<WidgetKind, typeof CloudSun> = { weather: CloudSun, clock: Clock3, ticker: MoveHorizontal, text: Type, qr: QrCode }
@@ -184,8 +184,18 @@ function WidgetSection() {
       {spec.style.plate === 'solid' && (
         <ColorTool label="Màu nền" value={{ type: 'solid', color: spec.style.plateColor }} testId="gd-widget-plate" onChange={(fill) => (fill.type === 'solid' && /^#[0-9a-f]{6}$/i.test(fill.color) ? style('plateColor', { plateColor: fill.color }) : undefined)} />
       )}
-      <PopoverTool label="Độ đậm" trigger={<span className={ed.textButton}>{spec.style.opacity}%</span>} width={240} testId="gd-widget-opacity">
-        <Slider label="Độ đậm" value={spec.style.opacity} min={WIDGET_OPACITY.min} max={WIDGET_OPACITY.max} display={`${spec.style.opacity}%`} onChange={(opacity) => style('opacity', { opacity })} />
+      <PopoverTool label="Phông, cỡ chữ, bo góc, độ đậm" trigger={<span className={ed.textButton}>Kiểu</span>} width={288} testId="gd-widget-style">
+        {spec.kind !== 'qr' && (
+          <>
+            <Segmented label="Phông" value={spec.style.font} options={WIDGET_FONTS.map((value) => ({ value, label: widgetFontLabel[value] }))} onChange={(font) => style('font', { font })} />
+            <Slider label="Cỡ chữ" value={spec.style.textScale} min={WIDGET_TEXT_SCALE.min} max={WIDGET_TEXT_SCALE.max} display={`${spec.style.textScale}%`} onChange={(textScale) => style('textScale', { textScale })} />
+            <Slider label="Bo góc" value={spec.style.radius} min={WIDGET_RADIUS.min} max={WIDGET_RADIUS.max} display={`${spec.style.radius}%`} onChange={(radius) => style('radius', { radius })} />
+          </>
+        )}
+        {spec.style.plate === 'solid' && (
+          <Slider label="Độ đậm nền" value={spec.style.plateOpacity} min={WIDGET_PLATE_OPACITY.min} max={WIDGET_PLATE_OPACITY.max} display={`${spec.style.plateOpacity}%`} onChange={(plateOpacity) => style('plateOpacity', { plateOpacity })} />
+        )}
+        <Slider label="Độ đậm cả khối" value={spec.style.opacity} min={WIDGET_OPACITY.min} max={WIDGET_OPACITY.max} display={`${spec.style.opacity}%`} onChange={(opacity) => style('opacity', { opacity })} />
       </PopoverTool>
       <PublishButton />
     </>

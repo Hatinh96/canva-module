@@ -18,7 +18,10 @@ describe('khối tiện ích', () => {
     for (const kind of WIDGET_KINDS) expect(readWidget(newWidget(kind))).toEqual(newWidget(kind))
     expect(readWidget(null)).toBeNull()
     expect(readWidget({ kind: 'live' })).toBeNull()
-    expect(readWidget({ kind: 'clock', params: { format: 'x', showDate: 1 }, style: { opacity: 5, plate: 'glass', color: 'red' } })).toEqual({ kind: 'clock', params: { format: '24h', showDate: false }, style: { opacity: 20, plate: 'none', plateColor: '#000000', color: '#ffffff' } })
+    expect(readWidget({ kind: 'clock', params: { format: 'x', showDate: 1 }, style: { opacity: 5, plate: 'glass', color: 'red' } })).toEqual({ kind: 'clock', params: { format: '24h', showDate: false }, style: { opacity: 20, plate: 'none', plateColor: '#000000', color: '#ffffff', plateOpacity: 100, radius: 0, font: 'sans', textScale: 100 } })
+    // Phông, cỡ chữ, bo góc, độ đậm nền: ngoài khoảng thì ép về khoảng, phông lạ thành không chân.
+    expect(readWidget({ kind: 'text', style: { plateOpacity: 5, radius: 80, font: 'comic', textScale: 12.4 } })?.style).toMatchObject({ plateOpacity: 10, radius: 50, font: 'sans', textScale: 40 })
+    expect(readWidget({ kind: 'text', style: { plateOpacity: 40, radius: 25, font: 'serif', textScale: 60 } })?.style).toMatchObject({ plateOpacity: 40, radius: 25, font: 'serif', textScale: 60 })
     expect(readWidget({ kind: 'ticker', params: { lines: Array(30).fill('a'.repeat(300)), speed: 9 } })?.params).toMatchObject({ speed: 5 })
     expect(readWidget({ kind: 'ticker', params: { lines: Array(30).fill('a'.repeat(300)) } })?.params.lines).toHaveLength(20)
     expect(readWidget({ kind: 'text', params: { text: 'x'.repeat(200) } })?.params.text).toHaveLength(120)

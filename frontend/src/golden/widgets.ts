@@ -20,12 +20,26 @@ export interface WidgetParams {
   speed?: number
   text?: string
 }
+/** Phông có sẵn trên hộp phát (Android): không chân, có chân, đều nét, hẹp. */
+export const WIDGET_FONTS = ['sans', 'serif', 'mono', 'condensed'] as const
+export type WidgetFont = (typeof WIDGET_FONTS)[number]
+export const widgetFontLabel: Record<WidgetFont, string> = { sans: 'Không chân', serif: 'Có chân', mono: 'Đều nét', condensed: 'Hẹp' }
+export const WIDGET_PLATE_OPACITY = { min: 10, max: 100 } as const
+export const WIDGET_RADIUS = { min: 0, max: 50 } as const
+export const WIDGET_TEXT_SCALE = { min: 40, max: 100 } as const
 export interface WidgetStyle {
   /** 20–100. */
   opacity: number
   plate: 'none' | 'solid'
   plateColor: string
   color: string
+  /** 10–100: độ đậm của riêng nền (`opacity` là của cả khối). */
+  plateOpacity: number
+  /** 0–50: bo góc, tính theo phần trăm cạnh ngắn của khung. Mã QR luôn vuông góc. */
+  radius: number
+  font: WidgetFont
+  /** 40–100: cỡ chữ, theo phần trăm của cỡ lớn nhất còn vừa khung. */
+  textScale: number
 }
 export interface WidgetSpec {
   kind: WidgetKind
@@ -69,8 +83,11 @@ export function startParams(kind: WidgetKind): WidgetParams {
   }
 }
 
+const whole = (value: unknown, range: { min: number; max: number }, otherwise: number): number =>
+  typeof value === 'number' && Number.isFinite(value) ? within(Math.round(value), range.min, range.max) : otherwise
+
 export function startStyle(kind: WidgetKind): WidgetStyle {
-  return { opacity: 100, plate: kind === 'ticker' || kind === 'text' ? 'solid' : 'none', plateColor: '#000000', color: '#ffffff' }
+  return { opacity: 100, plate: kind === 'ticker' || kind === 'text' ? 'solid' : 'none', plateColor: '#000000', color: '#ffffff', plateOpacity: 100, radius: 0, font: 'sans', textScale: 100 }
 }
 
 export const newWidget = (kind: WidgetKind): WidgetSpec => ({ kind, params: startParams(kind), style: startStyle(kind) })
@@ -101,6 +118,10 @@ export function readWidget(raw: unknown): WidgetSpec | null {
       plate: s.plate === 'solid' || s.plate === 'none' ? s.plate : base.plate,
       plateColor: colour(s.plateColor, base.plateColor),
       color: colour(s.color, base.color),
+      plateOpacity: whole(s.plateOpacity, WIDGET_PLATE_OPACITY, base.plateOpacity),
+      radius: whole(s.radius, WIDGET_RADIUS, base.radius),
+      font: (WIDGET_FONTS as readonly unknown[]).includes(s.font) ? (s.font as WidgetFont) : base.font,
+      textScale: whole(s.textScale, WIDGET_TEXT_SCALE, base.textScale),
     },
   }
   if (typeof r.overlayId === 'string' && /^[A-Za-z0-9._:-]{1,80}$/.test(r.overlayId)) spec.overlayId = r.overlayId

@@ -9,8 +9,27 @@ import { WIDGET_KIND_ID, readWidget, widgetLabel, widgetWords, type WidgetSpec }
 
 const FONT = 'Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
 
-function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, wanted: number, maxWidth: number): number {
-  ctx.font = `${weight} ${wanted}px ${FONT}`
+/** Phông trình duyệt vẽ thay cho phông của hộp phát (sans-serif, serif, monospace, sans-serif-condensed của Android). */
+const FACE: Record<WidgetSpec['style']['font'], string> = {
+  sans: FONT,
+  serif: 'Georgia, "Times New Roman", serif',
+  mono: 'ui-monospace, Consolas, "Courier New", monospace',
+  condensed: '"Roboto Condensed", "Arial Narrow", sans-serif',
+}
+
+function roundedPath(ctx: CanvasRenderingContext2D, left: number, top: number, width: number, height: number, radius: number): void {
+  const r = Math.max(0, Math.min(radius, width / 2, height / 2))
+  ctx.beginPath()
+  ctx.moveTo(left + r, top)
+  ctx.arcTo(left + width, top, left + width, top + height, r)
+  ctx.arcTo(left + width, top + height, left, top + height, r)
+  ctx.arcTo(left, top + height, left, top, r)
+  ctx.arcTo(left, top, left + width, top, r)
+  ctx.closePath()
+}
+
+function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, wanted: number, maxWidth: number, face = FONT): number {
+  ctx.font = `${weight} ${wanted}px ${face}`
   const width = ctx.measureText(text).width
   return width > maxWidth && width > 0 ? Math.max(6, (wanted * maxWidth) / width) : wanted
 }
@@ -46,9 +65,17 @@ export function paintWidget(ctx: CanvasRenderingContext2D, spec: WidgetSpec, wid
   const { style } = spec
   ctx.save()
   ctx.globalAlpha *= style.opacity / 100
+  // Bo góc theo cạnh ngắn; mã QR giữ góc vuông (nền trắng là vùng trống của mã). Nội dung bị cắt theo khung, như Player.
+  const face = FACE[style.font] ?? FONT
+  const k = style.textScale / 100
+  roundedPath(ctx, left, top, width, height, spec.kind === 'qr' ? 0 : (Math.min(width, height) * style.radius) / 100)
+  ctx.clip()
   if (style.plate === 'solid') {
+    ctx.save()
+    ctx.globalAlpha *= style.plateOpacity / 100
     ctx.fillStyle = style.plateColor
     ctx.fillRect(left, top, width, height)
+    ctx.restore()
   }
   const pad = Math.min(width, height) * 0.12
   ctx.fillStyle = style.color
@@ -72,16 +99,13 @@ export function paintWidget(ctx: CanvasRenderingContext2D, spec: WidgetSpec, wid
     }
   } else if (spec.kind === 'ticker') {
     const words = widgetWords(spec)
-    ctx.beginPath()
-    ctx.rect(left, top, width, height)
-    ctx.clip()
-    ctx.font = `600 ${Math.max(6, height * 0.55)}px ${FONT}`
+    ctx.font = `600 ${Math.max(6, height * 0.55 * k)}px ${face}`
     ctx.textAlign = 'left'
     ctx.fillText(words, left + pad, 0)
   } else {
     const words = widgetWords(spec)
-    const size = fitFont(ctx, words, 700, height * 0.58, width - 2 * pad)
-    ctx.font = `700 ${size}px ${FONT}`
+    const size = fitFont(ctx, words, 700, height * 0.58 * k, width - 2 * pad, face)
+    ctx.font = `700 ${size}px ${face}`
     ctx.textAlign = 'center'
     ctx.fillText(words, 0, 0)
   }
