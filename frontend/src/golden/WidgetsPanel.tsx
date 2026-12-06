@@ -184,7 +184,7 @@ function WidgetSection() {
       {spec.style.plate === 'solid' && (
         <ColorTool label="Màu nền" value={{ type: 'solid', color: spec.style.plateColor }} testId="gd-widget-plate" onChange={(fill) => (fill.type === 'solid' && /^#[0-9a-f]{6}$/i.test(fill.color) ? style('plateColor', { plateColor: fill.color }) : undefined)} />
       )}
-      <PopoverTool label="Phông, cỡ chữ, bo góc, độ đậm" trigger={<span className={ed.textButton}>Kiểu</span>} width={288} testId="gd-widget-style">
+      <PopoverTool label="Phông, cỡ chữ, bo góc, độ đậm" trigger={<span className={ed.textButton}>Kiểu</span>} width={328} testId="gd-widget-style">
         {spec.kind !== 'qr' && (
           <>
             <Segmented label="Phông" value={spec.style.font} options={WIDGET_FONTS.map((value) => ({ value, label: widgetFontLabel[value] }))} onChange={(font) => style('font', { font })} />
