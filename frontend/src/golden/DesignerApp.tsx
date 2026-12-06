@@ -9,7 +9,7 @@ import type { EditorAdapter, EditorHandle } from '@/types/adapter'
 import type { DoryDocument } from '@/types/document'
 import type { TemplateCategory, TemplateSummary } from '@/types/api'
 import { migrateDocument } from '@/editor/engine/migrations'
-import { createBlankDocument } from '@/lib/document'
+import { createBlankDocument, newId } from '@/lib/document'
 import { setExportSink } from '@/editor/engine/export/exporter'
 import type { ExportFile } from '@/editor/engine/export/registry'
 import { createGoldenAdapter } from './adapter'
@@ -23,10 +23,12 @@ import { resolveLibraryVideoSrc } from './videos'
 import { catalogTemplates } from './catalog'
 import { ago, copyTitle, findDesigns, newestFirst } from './home'
 import { blend } from './blend'
+import { openDesign } from './openDesign'
+import { WIDGET_PAGE_COLOUR, isWidgetKind, widgetDoc, widgetLabel, type WidgetKind } from './widgets'
 import './designer.css'
 
-// Bảng riêng của Golden (Bố cục vùng) đăng ký sau các bảng có sẵn, cùng lúc trình biên tập được nạp.
-const EditorApp = lazy(() => import('@/editor').then(async (m) => (await import('./ZonesPanel'), { default: m.EditorApp })))
+// Bảng riêng của Golden (Bố cục vùng, Tiện ích) đăng ký sau các bảng có sẵn, cùng lúc trình biên tập được nạp.
+const EditorApp = lazy(() => import('@/editor').then(async (m) => (await import('./ZonesPanel'), await import('./WidgetsPanel'), { default: m.EditorApp })))
 
 /** Sizes of the screens Golden CMS plays on, then the common social formats. */
 const SIZES: { label: string; hint: string; width: number; height: number }[] = [
@@ -48,8 +50,12 @@ const params = new URLSearchParams(location.search)
 const advertiserId = params.get('advertiser')
 const store: DesignStore = import.meta.env.DEV && params.has('mock') ? createMemoryStore(advertiserId) : createCmsStore(advertiserId)
 
+/** Trang Tiện ích của CMS mở Thiết kế với `widget=<loại>`: một thiết kế mới có sẵn khối đó, chỉ tạo một lần. */
+let widgetAsked: WidgetKind | null = isWidgetKind(params.get('widget')) ? (params.get('widget') as WidgetKind) : null
+
 function address(id: string | null): string {
   const next = new URLSearchParams(location.search)
+  next.delete('widget')
   if (id) next.set('id', id)
   else next.delete('id')
   const query = next.toString()
@@ -272,6 +278,18 @@ function Home({ open }: { open(id: string): void }) {
     if (imported.current) return
     imported.current = true
     const request = takeImportRequest()
+    const kind = widgetAsked
+    widgetAsked = null
+    if (!request && kind) {
+      void run(async () => {
+        const size = { width: Number(params.get('w')) || 1920, height: Number(params.get('h')) || 1080 }
+        const document = createBlankDocument(size.width, size.height)
+        // Nền tối thay cho nội dung đang phát: khối chữ trắng đọc được như trên màn.
+        document.pages[0] = { ...document.pages[0], background: { type: 'solid', color: WIDGET_PAGE_COLOUR }, objects: [widgetDoc(kind, { width: document.width, height: document.height }, newId())] }
+        open((await store.create({ title: `Tiện ích · ${widgetLabel[kind]}`, document })).design.id)
+      })
+      return
+    }
     if (!request) return
     void run(async () => {
       const linked = request.playlistId ? linkedDesign(request.playlistId) : null
@@ -461,6 +479,8 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
         revision = answer.design.revision
         setTitle(answer.design.title)
         openTitle = answer.design.title
+        openDesign.id = id
+        openDesign.title = answer.design.title
         setLoaded({
           document: answer.document,
           revision,
@@ -471,6 +491,7 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
     )
     return () => {
       gone = true
+      if (openDesign.id === id) openDesign.id = ''
     }
   }, [id])
 
@@ -517,6 +538,7 @@ function Session({ id, back, reload }: { id: string; back(): void; reload(): voi
         onTitleChange={(next) => {
           setTitle(next)
           openTitle = next
+          openDesign.title = next
         }}
         // The CMS page asks before leaving (another page, another channel, closing the tab) while a change is unsaved.
         onSaveStateChange={(state) => tell(saveNews(state.status))}

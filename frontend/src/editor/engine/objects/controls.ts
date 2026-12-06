@@ -90,6 +90,20 @@ export function customizeControls(obj: FabricObject): void {
       control.getActionName = () => 'scaleY'
     }
   }
+  // A live utility block (golden/widgets.ts) is drawn upright by the signage Player: no rotate handle. A QR stays
+  // square, so it keeps the corner handles only.
+  const widget = (obj as { widget?: { kind?: unknown } | null }).widget
+  if (widget && typeof widget === 'object') {
+    obj.set({ lockRotation: true, lockSkewingX: true, lockSkewingY: true, lockScalingFlip: true })
+    if (controls.mtr) controls.mtr.visible = false
+    if (widget.kind === 'qr') {
+      for (const name of EDGES) {
+        const control = controls[name]
+        if (control) control.visible = false
+      }
+    }
+    return
+  }
   const rotate = controls.mtr
   if (rotate) {
     rotate.offsetY = ROTATE_OFFSET

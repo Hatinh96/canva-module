@@ -60,6 +60,8 @@ export interface DocMeta {
   presetId?: string
   bleedPx?: number
   brandKitId?: string
+  /** CMS overlays this design's live utility blocks have made (golden/widgets.ts), blocks deleted since included. */
+  widgetOverlays?: string[]
 }
 
 export interface DoryDocument {

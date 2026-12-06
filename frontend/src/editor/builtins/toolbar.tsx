@@ -33,7 +33,7 @@ export function registerBuiltinToolbarSections(): void {
   registerToolbarSection({ id: 'placeholder', order: 10, appliesTo: (sel) => onlyKind(sel.kinds, 'placeholder') && sel.ids.length === 1, component: PlaceholderSection })
   registerToolbarSection({ id: 'group', order: 10, appliesTo: (sel) => onlyKind(sel.kinds, 'group') && sel.ids.length === 1, component: GroupSection })
   registerToolbarSection({ id: 'multi', order: 10, appliesTo: (sel) => sel.ids.length > 1, component: MultiSection })
-  registerToolbarSection({ id: 'flip', order: 60, appliesTo: (sel, state) => selected(sel.ids, state.ui.cropping) && !onlyKind(sel.kinds, 'text'), component: FlipRotateSection })
+  registerToolbarSection({ id: 'flip', order: 60, appliesTo: (sel, state) => selected(sel.ids, state.ui.cropping) && !onlyKind(sel.kinds, 'text') && !sel.kinds.includes('golden-widget'), component: FlipRotateSection })
   registerToolbarSection({ id: 'zorder', order: 70, appliesTo: (sel, state) => selected(sel.ids, state.ui.cropping) && !onlyKind(sel.kinds, 'text'), component: ZOrderSection })
   registerToolbarSection({ id: 'align', order: 80, appliesTo: (sel, state) => selected(sel.ids, state.ui.cropping), component: AlignSection })
   registerToolbarSection({ id: 'actions', order: 90, appliesTo: (sel, state) => selected(sel.ids, state.ui.cropping), component: ActionsSection })

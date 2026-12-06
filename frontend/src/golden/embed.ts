@@ -4,6 +4,8 @@
  * page what it shows and whether a change is still unsaved; opened on its own it goes back to that CMS page.
  */
 
+import type { WidgetsNews } from './widgets'
+
 export const EMBED_TYPE = 'golden-designer'
 
 /** What the Designer tells the CMS page that holds it. */
@@ -18,6 +20,8 @@ export type EmbedNews =
   | { open: 'play' | 'program'; assets: string[]; /** `program` only: the playlist these files are a new version of. */ playlistId?: string }
   /** One file per screen of a video wall, in screen order (left to right, top to bottom): the CMS asks which screen takes which. */
   | { open: 'wall'; assets: string[]; columns: number; rows: number; name: string; durationMs: number }
+  /** The live utility blocks of the open page (widgets.ts): the CMS asks which screens take them and makes its overlays. */
+  | WidgetsNews
 
 /** Inside the CMS page: asked for by the address and really inside a frame of the same origin. */
 export function isEmbedded(search: string = location.search): boolean {

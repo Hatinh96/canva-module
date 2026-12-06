@@ -43,9 +43,12 @@ export function safeMultiplier(width: number, height: number, wanted: number): n
   return Math.max(0.05, Math.min(wanted, bySide, byArea))
 }
 
-/** Unfilled placeholders are editing aids: they never appear in output. */
+/** A live utility block (golden/widgets.ts): the signage Player draws it on the screen, so no output carries it. */
+export const isLiveWidget = (o: DocObject): boolean => typeof o.widget === 'object' && o.widget !== null
+
+/** Unfilled placeholders are editing aids: they never appear in output. Neither do live utility blocks. */
 export function renderableObjects(objects: readonly DocObject[]): DocObject[] {
-  return objects.filter((o) => !(o.isPlaceholder === true && o.type !== 'image') && o.visible !== false)
+  return objects.filter((o) => !(o.isPlaceholder === true && o.type !== 'image') && o.visible !== false && !isLiveWidget(o))
 }
 
 /**
