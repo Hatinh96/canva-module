@@ -122,17 +122,19 @@ export function widgetWords(spec: WidgetSpec): string {
 /** Kích thước (px) và tâm của khối mới trên trang: cùng chỗ bắt đầu với Lớp phủ của CMS. */
 export function startFrame(kind: WidgetKind, page: { width: number; height: number }): { cx: number; cy: number; width: number; height: number } {
   const short = Math.min(page.width, page.height)
-  const margin = Math.round(short * 0.03)
-  const size = (w: number, h: number) => ({ width: Math.round(Math.min(page.width - 2 * margin, short * w)), height: Math.round(short * h) })
+  // Lề an toàn của Lớp phủ: 3% mỗi chiều của màn (không phải 3% cạnh ngắn cho cả hai chiều).
+  const mx = Math.ceil(page.width * 0.03)
+  const my = Math.ceil(page.height * 0.03)
+  const size = (w: number, h: number) => ({ width: Math.round(Math.min(page.width - 2 * mx, short * w)), height: Math.round(short * h) })
   const at = (corner: 'tl' | 'tr' | 'br', s: { width: number; height: number }) => ({
     ...s,
-    cx: corner === 'tl' ? margin + s.width / 2 : page.width - margin - s.width / 2,
-    cy: corner === 'br' ? page.height - margin - s.height / 2 : margin + s.height / 2,
+    cx: corner === 'tl' ? mx + s.width / 2 : page.width - mx - s.width / 2,
+    cy: corner === 'br' ? page.height - my - s.height / 2 : my + s.height / 2,
   })
   switch (kind) {
     case 'qr': return at('br', size(0.22, 0.22))
     case 'clock': return at('tr', size(0.32, 0.12))
-    case 'weather': return at('tl', size(0.64, 0.16))
+    case 'weather': return at('tl', size(0.36, 0.16))
     case 'ticker': { const height = Math.round(page.height * 0.08); return { width: page.width, height, cx: page.width / 2, cy: page.height - height / 2 } }
     default: { const s = { width: Math.round(page.width * 0.6), height: Math.round(page.height * 0.1) }; return { ...s, cx: page.width / 2, cy: Math.round(page.height * 0.78) } }
   }

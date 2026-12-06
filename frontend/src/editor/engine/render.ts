@@ -18,6 +18,8 @@ export interface RenderOptions {
   transparent?: boolean
   /** Print bleed in px: the picture also shows this much around the page (see `PageSvgOptions.bleed`). */
   bleed?: number
+  /** Also draw the live utility blocks: the editor's own pictures (the list thumbnail, the page strip). Never for an export. */
+  live?: boolean
 }
 
 export interface PageSvgOptions {
@@ -46,17 +48,20 @@ export function safeMultiplier(width: number, height: number, wanted: number): n
 /** A live utility block (golden/widgets.ts): the signage Player draws it on the screen, so no output carries it. */
 export const isLiveWidget = (o: DocObject): boolean => typeof o.widget === 'object' && o.widget !== null
 
-/** Unfilled placeholders are editing aids: they never appear in output. Neither do live utility blocks. */
-export function renderableObjects(objects: readonly DocObject[]): DocObject[] {
-  return objects.filter((o) => !(o.isPlaceholder === true && o.type !== 'image') && o.visible !== false && !isLiveWidget(o))
+/**
+ * Unfilled placeholders are editing aids: they never appear in output. Neither do live utility blocks, except in the
+ * editor's own pictures of a page (`live`).
+ */
+export function renderableObjects(objects: readonly DocObject[], live = false): DocObject[] {
+  return objects.filter((o) => !(o.isPlaceholder === true && o.type !== 'image') && o.visible !== false && (live || !isLiveWidget(o)))
 }
 
 /**
  * What a still of the page shows: the page as it starts. The later parts of a split video clip only come in when it is
  * their turn, so they are left out (the part before them shows).
  */
-export function stillObjects(objects: readonly DocObject[]): DocObject[] {
-  return renderableObjects(objects).filter((o) => o.videoHideBefore !== true)
+export function stillObjects(objects: readonly DocObject[], live = false): DocObject[] {
+  return renderableObjects(objects, live).filter((o) => o.videoHideBefore !== true)
 }
 
 /**
@@ -70,6 +75,7 @@ async function buildStaticCanvas(
   ctx: LoadContext,
   transparent: boolean,
   bleed = 0,
+  live = false,
 ): Promise<StaticCanvas> {
   const frameWidth = width + 2 * bleed
   const frameHeight = height + 2 * bleed
@@ -81,7 +87,7 @@ async function buildStaticCanvas(
     skipOffscreen: false,
   })
   const [objects, background] = await Promise.all([
-    deserializeObjects(stillObjects(page.objects), ctx),
+    deserializeObjects(stillObjects(page.objects, live), ctx),
     transparent ? Promise.resolve(null) : buildBackground(page.background, frameWidth, frameHeight, (s) => ctx.resolveSrc(s)),
   ])
   installBackground(canvas, background, frameWidth, frameHeight)
@@ -132,7 +138,7 @@ export async function renderPageToCanvas(
   options: RenderOptions,
 ): Promise<HTMLCanvasElement> {
   const bleed = options.bleed ?? 0
-  const canvas = await buildStaticCanvas(page, size.width, size.height, ctx, options.transparent === true, bleed)
+  const canvas = await buildStaticCanvas(page, size.width, size.height, ctx, options.transparent === true, bleed, options.live === true)
   try {
     const frame = { width: size.width + 2 * bleed, height: size.height + 2 * bleed }
     const m = safeMultiplier(frame.width, frame.height, options.multiplier)

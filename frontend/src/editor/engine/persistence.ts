@@ -268,7 +268,7 @@ export class PersistenceController {
     if (this.thumbnailPage === first) return undefined
     try {
       const size = pageSize(doc, first)
-      const canvas = await renderPageToCanvas(first, size, this.engine.loadContext, { multiplier: Math.min(1, THUMBNAIL_WIDTH / size.width) })
+      const canvas = await renderPageToCanvas(first, size, this.engine.loadContext, { multiplier: Math.min(1, THUMBNAIL_WIDTH / size.width), live: true })
       return await canvasToBlob(canvas, 'image/webp', 0.85)
     } catch {
       return undefined

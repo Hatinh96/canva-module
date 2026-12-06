@@ -124,7 +124,7 @@ export class PageSnapshots {
 
   private async render(page: DocPage, size: { width: number; height: number }, key: string): Promise<string> {
     const multiplier = Math.min(1, SNAPSHOT_WIDTH / size.width)
-    const canvas = await renderPageToCanvas(page, size, this.ctx(), { multiplier })
+    const canvas = await renderPageToCanvas(page, size, this.ctx(), { multiplier, live: true })
     if (this.disposed) return ''
     const blob = await canvasToBlob(canvas, 'image/webp', 0.85)
     const url = URL.createObjectURL(blob)

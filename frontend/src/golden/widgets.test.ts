@@ -44,6 +44,11 @@ describe('khối tiện ích', () => {
     }
     const qr = startFrame('qr', PAGE)
     expect(qr.width).toBe(qr.height)
+    // Khối ở góc giữ lề an toàn 3% của Lớp phủ ở cả hai chiều: không có cảnh báo "Sát mép".
+    for (const kind of ['weather', 'clock', 'qr'] as const) {
+      const box = widgetBox(kind, { left: startFrame(kind, PAGE).cx - startFrame(kind, PAGE).width / 2, top: startFrame(kind, PAGE).cy - startFrame(kind, PAGE).height / 2, width: startFrame(kind, PAGE).width, height: startFrame(kind, PAGE).height }, PAGE)!
+      expect(Math.min(box.xBp, box.yBp, 10000 - box.xBp - box.wBp, 10000 - box.yBp - box.hBp)).toBeGreaterThanOrEqual(300)
+    }
   })
 
   it('đổi khung trên trang sang phần vạn: cắt phần ngoài trang, QR giữ vuông', () => {
@@ -91,5 +96,7 @@ describe('khối tiện ích', () => {
     const doc = docWith('weather')
     doc.pages[0].objects.push({ id: 'r', type: 'rect' })
     expect(renderableObjects(doc.pages[0].objects).map((o) => o.id)).toEqual(['r'])
+    // Ảnh thu nhỏ của trang trong trình thiết kế thì có khối.
+    expect(renderableObjects(doc.pages[0].objects, true).map((o) => o.id)).toEqual(['w0', 'r'])
   })
 })

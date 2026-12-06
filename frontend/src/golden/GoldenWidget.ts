@@ -1,7 +1,7 @@
 /**
  * Khối tiện ích trên trang (xem widgets.ts): một khung chữ nhật tự vẽ hình xem trước của tiện ích. Chữ không bị kéo
  * méo khi đổi cỡ khung (vẽ theo cỡ thật của khung, không theo tỉ lệ phóng). Loại `golden-widget` giữ `widget` khi lưu.
- * Khối không vào bản xuất (engine/render.ts) và không có tay xoay (engine/objects/controls.ts): Player vẽ khung thẳng.
+ * Khối không vào bản xuất (engine/render.ts; ảnh thu nhỏ của trang thì có) và không có tay xoay (engine/objects/controls.ts): Player vẽ khung thẳng.
  */
 import { classRegistry, Rect } from 'fabric'
 import { registerObjectKind } from '@/editor/extensions'
@@ -40,7 +40,7 @@ function paintQr(ctx: CanvasRenderingContext2D, x: number, y: number, side: numb
 }
 
 /** Vẽ hình xem trước vào khung `width` × `height` có tâm ở gốc toạ độ. */
-export function paintWidget(ctx: CanvasRenderingContext2D, spec: WidgetSpec, width: number, height: number): void {
+export function paintWidget(ctx: CanvasRenderingContext2D, spec: WidgetSpec, width: number, height: number, outline = true): void {
   const left = -width / 2
   const top = -height / 2
   const { style } = spec
@@ -86,6 +86,7 @@ export function paintWidget(ctx: CanvasRenderingContext2D, spec: WidgetSpec, wid
     ctx.fillText(words, 0, 0)
   }
   ctx.restore()
+  if (!outline) return
   // Viền đứt: chỉ để thấy khung trong trình thiết kế.
   ctx.save()
   ctx.setLineDash([6, 4])
@@ -114,7 +115,8 @@ export class GoldenWidget extends Rect {
     const sy = Math.abs(scaling.y) || 1
     ctx.save()
     ctx.scale(1 / sx, 1 / sy)
-    paintWidget(ctx, spec, this.width * sx, this.height * sy)
+    // Viền đứt chỉ có trên trang đang sửa; ảnh thu nhỏ của trang (canvas tĩnh) không vẽ viền.
+    paintWidget(ctx, spec, this.width * sx, this.height * sy, typeof (this.canvas as { getActiveObject?: unknown } | undefined)?.getActiveObject === 'function')
     ctx.restore()
   }
 }
